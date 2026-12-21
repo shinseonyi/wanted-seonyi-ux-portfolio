@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BetterFit — Seonyi Shin</title>
+  <meta name="description" content="BetterFit: 개인 운동 기록 CSV로 지난주와 이번 주 운동량을 비교하고, 나의 운동 리듬·스타일·루틴을 발견하게 돕는 운동 기록 분석 모바일 웹앱.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t;
+      try {t = localStorage.getItem('ss-theme');} catch (e) { }
+      if (!t) {t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';}
+      document.documentElement.dataset.theme = t;
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) {m.setAttribute('content', t === 'dark' ? '#121212' : '#ffffff');}
+    })();
+  </script>
+  <style>
+    @font-face {font-family: 'Pretendard'; font-weight: 300; font-display: swap; src: url('fonts/Pretendard-Light.subset.woff2') format('woff2');}
+    @font-face {font-family: 'Pretendard'; font-weight: 400; font-display: swap; src: url('fonts/Pretendard-Regular.subset.woff2') format('woff2');}
+    @font-face {font-family: 'Pretendard'; font-weight: 500; font-display: swap; src: url('fonts/Pretendard-Medium.subset.woff2') format('woff2');}
+    @font-face {font-family: 'Pretendard'; font-weight: 600; font-display: swap; src: url('fonts/Pretendard-SemiBold.subset.woff2') format('woff2');}
+    @font-face {
+      font-family: 'Inter'; font-weight: 300 700; font-display: swap; src: url('fonts/Inter-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      color-scheme: light;
+      --point: #31afee;
+      --point-deep: #009ae7;
+      --bg: #ffffff;
+      --text: #111111;
+      --text-2: #555555;
+      --text-3: #999999;
+      --title: #333333;
+      --meta: #8e8e93;
+      --line: #eeeeee;
+      --line-soft: rgba(17, 17, 17, .04);
+      --surface: #fafafa;
+      --card: #ffffff;
+      --tag-bg: #fafafa;
+      --tag-text: #999999;
+      --light-blue: #f4f5f6;
+      --nav-glass: rgba(255, 255, 255, .7);
+      --ease-gather: cubic-bezier(.22, .61, .36, 1);
+      --nav-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+      --shot-line: transparent;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      --latin: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --gutter: clamp(20px, 8.34vw, 120px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #121212; --text: #f2f2f2; --text-2: #bdbdbd; --text-3: #8a8a8a; --title: #e4e4e4; --meta: #8e8e93;
+        --line: #2a2a2a; --line-soft: rgba(255, 255, 255, .06); --surface: #1a1a1a; --card: #161616;
+        --tag-bg: #222222; --tag-text: #9a9a9a; --light-blue: #1e1e1e; --point: #31afee; --point-deep: #5cc4f5;
+        --nav-glass: rgba(28, 28, 28, .7); --nav-shadow: 0 3px 10px rgba(0, 0, 0, .4); --shot-line: transparent;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121212; --text: #f2f2f2; --text-2: #bdbdbd; --text-3: #8a8a8a; --title: #e4e4e4; --meta: #8e8e93;
+      --line: #2a2a2a; --line-soft: rgba(255, 255, 255, .06); --surface: #1a1a1a; --card: #161616;
+      --tag-bg: #222222; --tag-text: #9a9a9a; --light-blue: #1e1e1e; --point: #31afee; --point-deep: #5cc4f5;
+      --nav-glass: rgba(28, 28, 28, .7); --nav-shadow: 0 3px 10px rgba(0, 0, 0, .4); --shot-line: transparent;
+    }
+
+    *, *::before, *::after {box-sizing: border-box}
+    html {scroll-behavior: smooth; scroll-padding-top: 104px}
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-weight: 400; line-height: 1.6; letter-spacing: -0.02em;
+      word-break: keep-all; -webkit-font-smoothing: antialiased;
+    }
+    img, video {display: block; max-width: 100%}
+    a {color: inherit}
+    h1, h2, h3, p, ul, ol, dl, dd, figure {margin: 0; padding: 0}
+    ul, ol {list-style: none}
+    :focus-visible {outline: 2px solid var(--point); outline-offset: 3px; border-radius: 4px}
+
+    .inner {width: min(1360px, calc(100% - 2 * var(--gutter))); margin-inline: auto}
+
+    /* ---- top bar ---- */
+    .lnb {
+      position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: 72px;
+      transition: transform .3s ease, background-color .2s ease, box-shadow .2s ease;
+      padding: 0 max(var(--gutter), calc((100% - 1360px) / 2));
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .lnb-controls {display: flex; align-items: center; gap: 30px}
+    .lnb.stuck {background: var(--nav-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--nav-shadow)}
+    .lnb.hide {transform: translateY(-100%)}
+    @media (prefers-reduced-motion: reduce) {.lnb {transition: none}}
+    .icon-btn {display: grid; place-items: center; min-width: 16px; height: 30px; padding: 0; border: 0; background: transparent; color: var(--text); cursor: pointer; transition: color .2s ease}
+    .icon-btn:hover {color: var(--point)}
+    .back {display: inline-flex; align-items: center; gap: 8px; height: 30px; text-decoration: none; font-weight: 500; font-size: 15px; color: var(--text-2); white-space: nowrap; transition: color .2s ease}
+    .back:hover {color: var(--point)}
+    .lang-btn {font-family: var(--latin); font-weight: 600; font-size: 13px; line-height: 1}
+    .icon-btn .moon {display: none}
+    :root[data-theme="dark"] .icon-btn .sun {display: none}
+    :root[data-theme="dark"] .icon-btn .moon {display: block}
+    /* ---- table of contents: fixed in the left margin, body stays centered ---- */
+    .toc {display: none}
+    @media (min-width: 1360px) {
+      .inner {width: min(1360px, calc(100% - 400px))}
+      .lnb {padding-inline: max(200px, calc((100% - 1360px) / 2))}
+      .toc {display: block; position: fixed; z-index: 5; top: 120px; left: 24px; width: 168px; max-height: calc(100vh - 144px); overflow-y: auto}
+      .toc-title {margin-bottom: 12px; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--meta)}
+      .toc ol {border-left: 1px solid var(--line)}
+      .toc a {display: block; padding: 8px 12px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; font-size: 14px; color: var(--text-2); transition: color .2s ease, border-color .2s ease}
+      .toc a:hover {color: var(--point)}
+      .toc a.on {border-left-color: var(--point); color: var(--point-deep); font-weight: 600}
+    }
+    /* ---- floating TOP / BOTTOM buttons ---- */
+    .fab {position: fixed; z-index: 40; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 8px}
+    .to-top {
+      display: none; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+      background: var(--nav-glass); box-shadow: var(--nav-shadow); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      color: var(--text); cursor: pointer; transition: color .2s ease, border-color .2s ease;
+    }
+    .to-top.show {display: grid; animation: fabin .25s ease}
+    .to-top:hover {color: var(--point); border-color: var(--point)}
+    @keyframes fabin {from {opacity: 0; transform: translateY(8px)} to {opacity: 1; transform: none}}
+    @media (prefers-reduced-motion: reduce) {.to-top.show {animation: none}}
+    @media (max-width: 900px) {
+      .lnb {height: 64px}
+      .lnb-controls {gap: 20px}
+    }
+
+    /* ---- hero ---- */
+    .hero {padding: 152px 0 48px}
+    .tags {display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px}
+    .tag {padding: 4px 12px; border-radius: 4px; background: var(--tag-bg); color: var(--tag-text); font-weight: 500; font-size: 15px}
+    h1 {font-weight: 500; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.2; color: var(--title)}
+    .lead {margin-top: 16px; font-size: clamp(18px, 2vw, 24px); color: var(--text-2)}
+    .meta {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line)}
+    .meta dt {font-size: 14px; font-weight: 600; color: var(--meta); margin-bottom: 6px}
+    .meta dd {font-size: 16px; color: var(--text)}
+    .meta a {color: var(--point-deep); text-decoration: none; font-weight: 500}
+    .meta a:hover {text-decoration: underline}
+    .video {padding-bottom: 24px}
+    .caption {margin-top: 12px; font-size: 15px; color: var(--meta)}
+
+    /* ---- sections ---- */
+    section.block {padding: 80px 0; border-top: 1px solid var(--line)}
+    .eyebrow {font-family: var(--latin); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: var(--point-deep); margin-bottom: 12px}
+    h2 {font-weight: 500; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; color: var(--title); max-width: 24em}
+    .sec-lead {margin-top: 16px; max-width: 56em; font-size: 18px; color: var(--text-2)}
+    .grid {display: grid; gap: 24px; margin-top: 40px}
+    .g3 {grid-template-columns: repeat(3, minmax(0, 1fr))}
+    .g2 {grid-template-columns: repeat(2, minmax(0, 1fr))}
+    .g4 {grid-template-columns: repeat(4, minmax(0, 1fr))}
+    .card {padding: 28px; border: 2px solid var(--line); border-radius: 16px; background: var(--card)}
+    .card h3 {font-weight: 600; font-size: 20px; color: var(--title)}
+    .card p {margin-top: 8px; font-size: 16px; color: var(--text-2)}
+    .card .pk-cap {margin: 0 0 8px; font-size: 14px; color: var(--meta)}
+    .card.is-pos {border-color: var(--point)}
+    .note {margin-top: 16px; font-size: 14px; color: var(--meta)}
+    .note.foot {font-size: 13px; line-height: 1.6}
+    .steps {counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px}
+    .steps li {counter-increment: s; padding-top: 20px; border-top: 2px solid var(--line)}
+    .steps li::before {content: "0" counter(s); display: block; margin-bottom: 8px; font-family: var(--latin); font-weight: 600; font-size: 14px; color: var(--meta)}
+    .steps strong {display: block; font-weight: 600; font-size: 18px; color: var(--title)}
+    .steps span {display: block; margin-top: 6px; font-size: 15px; color: var(--text-2)}
+    .check {margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px}
+    .check.one {grid-template-columns: minmax(0, 1fr)}
+    .check li {position: relative; padding: 12px 0 12px 28px; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--text)}
+    .check li::before {content: ""; position: absolute; left: 0; top: 21px; width: 12px; height: 12px; border-radius: 50%; background: var(--title)}
+    .check b {margin-right: 6px; color: var(--title)}
+    .sub {margin-top: 56px; font-weight: 600; font-size: 20px; color: var(--title)}
+    .decision {margin-top: 24px; padding: 28px; border-radius: 16px; background: var(--light-blue)}
+    .decision h3 {font-weight: 600; font-size: 18px; color: var(--title)}
+    .decision ul {margin-top: 12px; display: grid; gap: 8px}
+    .decision li {font-size: 16px; color: var(--text-2); padding-left: 16px; position: relative}
+    .decision li::before {content: "·"; position: absolute; left: 4px; color: var(--meta); font-weight: 600}
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px;
+      background: linear-gradient(to bottom, var(--point), var(--point-deep)); color: var(--on-point); text-decoration: none; font-weight: 600; font-size: 16px;
+    }
+    .demo-act {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px}
+
+    /* ---- screens ---- */
+    .shots {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; margin-top: 40px; align-items: start}
+    .shot img {width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 28px rgba(13, 20, 34, .14), 0 2px 6px rgba(13, 20, 34, .08)}
+    :root[data-theme="dark"] .shot img {box-shadow: 0 10px 28px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4)}
+    .shot figcaption {margin-top: 14px}
+    .shot figcaption strong {display: block; font-weight: 600; font-size: 17px; color: var(--title)}
+    .shot figcaption span {display: block; margin-top: 4px; font-size: 14px; color: var(--text-2)}
+
+    @media (max-width: 1180px) {
+      .meta, .g4 {grid-template-columns: repeat(2, minmax(0, 1fr))}
+    }
+    @media (max-width: 900px) {
+      .hero {padding-top: 116px}
+      section.block {padding: 56px 0}
+      .g3, .steps, .check {grid-template-columns: 1fr}
+      .shots {grid-template-columns: repeat(2, minmax(0, 1fr))}
+    }
+    @media (max-width: 560px) {
+      .meta, .g2, .g4 {grid-template-columns: 1fr}
+      .card, .decision {padding: 20px}
+      .tag {font-size: 14px}
+      .sec-lead {font-size: 16px}
+      .shots {gap: 32px 16px}
+      .btn {width: 100%}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {scroll-behavior: auto}
+      * {transition: none !important}
+    }
+
+    /* PDF 포트폴리오 바로가기: 10px 라운드 */
+    .hero-act {margin-top: 28px}
+    .btn.pdf-btn {border: 0; border-radius: 10px; cursor: pointer; font-family: inherit}
+    .pdf-dlg {width: min(480px, calc(100% - 40px)); padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--text)}
+    .pdf-dlg::backdrop {background: rgba(17, 17, 17, .4)}
+    .pdf-dlg .pdf-body {display: flex; flex-direction: column; gap: 16px; padding: 32px}
+    .pdf-dlg .pdf-label {color: var(--meta); font-weight: 600; font-size: 15px}
+    .pdf-dlg h3 {font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: var(--title)}
+    .pdf-dlg p {color: var(--text-2); line-height: 1.7}
+    .pdf-dlg form {margin: 0; display: flex; justify-content: flex-end}
+    .pdf-dlg .btn {min-height: 0; padding: 10px 24px; width: auto; border: 0; cursor: pointer; font-family: inherit}
+
+    /* 강조색 위 글자색(라이트=흰색, 다크=어두운 색) */
+    :root {--on-point: #fff}
+    /* 다크 모드 강조색: 슈퍼문 — 흰색·은회색 달빛 */
+    :root[data-theme="dark"] {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e;}
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e;}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="lnb" id="lnb">
+    <a class="back" href="index.html#projects">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span data-ko="프로젝트로 돌아가기" data-en="Back to Projects">프로젝트로 돌아가기</span>
+    </a>
+    <div class="lnb-controls">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드로 변경">
+        <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M7.99996 1.3328V2.66624M7.99996 13.3338V14.6672M3.28604 3.28608L4.22612 4.22616M11.7737 11.7737L12.7138 12.7138M1.33276 8H2.6662M13.3337 8H14.6672M4.22612 11.7737L3.28604 12.7138M12.7138 3.28608L11.7737 4.22616M10.6668 8C10.6668 9.47288 9.47284 10.6669 7.99996 10.6669C6.52709 10.6669 5.33308 9.47288 5.33308 8C5.33308 6.52712 6.52709 5.33312 7.99996 5.33312C9.47284 5.33312 10.6668 6.52712 10.6668 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13.5 9.4A5.8 5.8 0 0 1 6.6 2.5a5.8 5.8 0 1 0 6.9 6.9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="English mode"><span id="langIcon">A</span></button>
+    </div>
+  </header>
+
+
+  <main>
+    <nav class="toc" aria-label="목차">
+      <p class="toc-title">목차</p>
+      <ol>
+        <li><a href="#top">소개</a></li>
+        <li><a href="#background">01 배경</a></li>
+        <li><a href="#solution">02 해결</a></li>
+        <li><a href="#design">03 디자인 포인트</a></li>
+        <li><a href="#screens">04 화면</a></li>
+        <li><a href="#tech">05 기술</a></li>
+        <li><a href="#demo">06 시연</a></li>
+      </ol>
+    </nav>
+    <!-- 초안: 문구는 index.html BetterFit 카드와 prototype/betterfit/index.html 화면 기준. 개인 프로젝트(사용자 확인). 기간·사용자 수치·결과는 소스에 없어 (확인 필요) -->
+    <section class="hero" id="top">
+      <div class="inner">
+        <div class="tags"><span class="tag">Dashboard Design</span></div>
+        <h1 data-ko="BetterFit - 운동 기록 분석 · 운동 리듬 발견 모바일 웹앱" data-en="BetterFit - Workout log analysis and rhythm discovery web app">BetterFit - 운동 기록 분석 · 운동 리듬 발견 모바일 웹앱</h1>
+        <p class="lead">개인 운동 기록으로 지난주와 이번 주 운동량을 비교하고,<br>나의 운동 리듬·스타일·루틴을 발견하게 돕는 서비스입니다.</p>
+        <dl class="meta">
+          <div><dt>형태</dt><dd>모바일 웹앱 프로토타입<br>샘플 데이터로 동작</dd></div>
+          <div><dt>구성</dt><dd>개인 프로젝트</dd></div>
+          <div><dt>기간</dt><dd>정리 중입니다.<!-- (확인 필요) 작업 기간 --></dd></div>
+          <div><dt>도구</dt><dd>Flask · pandas<br>JavaScript · Claude Code</dd></div>
+        </dl>
+        <div class="hero-act"><button class="btn pdf-btn" type="button" data-pdf-open aria-haspopup="dialog">PDF 포트폴리오 바로가기</button></div>
+      </div>
+    </section>
+
+    <section class="video">
+      <div class="inner">
+        <img src="images/betterfit.webp" width="1104" height="700" alt="BetterFit 모바일 화면: 이번 주 기록, 운동 리듬, 운동 기록 목록" style="width:100%;height:auto;border-radius:16px">
+        <p class="caption">&ldquo;어제의 나, 지난주의 나와 비교하면, 조금이라도 달라진 나를 볼 수 있어요.&rdquo;</p>
+      </div>
+    </section>
+
+    <section class="block" id="background">
+      <div class="inner">
+        <p class="eyebrow">01 BACKGROUND</p>
+        <h2 style="white-space: pre-line" data-ko="어제의 나, 지난주의 나와&#10;비교하고 싶다" data-en="I want to compare myself&#10;with yesterday and last week">어제의 나, 지난주의 나와
+비교하고 싶다</h2>
+        <p class="sec-lead">사용자의 행동을 이끌어내는 UX 대시보드를 어떻게 디자인할지 고민하며 만든 프로젝트입니다.<br>어제의 나와 오늘의 나, 지난주의 나와 이번 주의 나를 비교하면서 조금이라도 달라진 나를 볼 수 있게 만들고 싶었어요.</p>
+        <div class="grid g3">
+          <div class="card"><p class="pk-cap">고민 1</p><h3>숫자에서 끝나지 않기</h3><p>숫자를 보여 주는 데서 끝나지 않고, 다음 행동으로 이어지게 하는 대시보드가 필요했습니다.</p></div>
+          <div class="card"><p class="pk-cap">고민 2</p><h3>남이 아니라 나와 비교하기</h3><p>남과의 비교가 아니라 어제의 나, 지난주의 나와 비교해 &lsquo;달라진 나&rsquo;를 보여 주고 싶었습니다.</p></div>
+          <div class="card"><p class="pk-cap">고민 3</p><h3>평가와 경쟁 없이</h3><p>점수를 매기거나 겨루지 않고 &lsquo;비교와 발견&rsquo;에만 집중하기로 했습니다.</p></div>
+        </div>
+        <!-- (확인 필요) 리서치·인터뷰·시장 자료가 있다면 여기에 추가. 지금은 소스에 없어 넣지 않음 -->
+      </div>
+    </section>
+
+    <section class="block" id="solution">
+      <div class="inner">
+        <p class="eyebrow">02 SOLUTION</p>
+        <h2 data-ko="기록을 넣으면, 비교와 발견이 따라온다" data-en="Log it, then compare and discover">기록을 넣으면, 비교와 발견이 따라온다</h2>
+        <p class="sec-lead">개인 운동 기록 CSV를 바탕으로 지난주와 이번 주 운동량을 비교하고, 나의 운동 리듬·스타일·루틴을 발견하게 돕는 모바일 웹앱입니다.</p>
+        <div class="grid g3">
+          <div class="card"><p class="pk-cap">홈 · 운동 기록</p><h3>오늘과 이번 주를 한눈에</h3><p>날짜별로 오늘의 운동 시간과 종목을 보고, 이번 주 합계가 지난주보다 얼마나 달라졌는지 바로 확인합니다. 운동 기록 탭에서는 종목별로 걸러 목록으로 봅니다.</p></div>
+          <div class="card"><p class="pk-cap">운동 루틴</p><h3>지난주와 이번 주 비교</h3><p>종목별 운동 사이클, 종목별 변화, 시간 비중과 강도 분포로 지난주에서 이번 주로 무엇이 달라졌는지 보여 줍니다. 나의 운동 스타일과 루틴 확인·설정도 이 탭에 있습니다.</p></div>
+          <div class="card"><p class="pk-cap">운동 리듬</p><h3>한 주의 리듬을 내 기준으로</h3><p>한 주를 언제 시작하고 끝낼지 직접 정하고, 주차별 운동 시간과 이번 주 목표, 돌아보기·다음 주 계획으로 리듬을 이어 갑니다.</p></div>
+        </div>
+        <div class="decision">
+          <h3>이어지는 흐름</h3>
+          <ul>
+            <li>기록하기: 홈의 &lsquo;기록 추가하기&rsquo;로 종목, 시간, 강도를 남깁니다. 운동을 하지 못한 날도 &lsquo;쉬어간 날&rsquo;로 기록할 수 있습니다.</li>
+            <li>비교하기: 지난주와 이번 주를 함께 보거나 하나씩 나누어 봅니다.</li>
+            <li>발견하기: 자주 운동한 요일과 종목, 시간, 강도를 묶어 나의 운동 스타일과 루틴을 제안합니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="design">
+      <div class="inner">
+        <p class="eyebrow">03 DESIGN POINTS</p>
+        <h2 data-ko="숫자로 끝나지 않고, 다음 행동으로" data-en="Not just numbers, but the next step">숫자로 끝나지 않고, 다음 행동으로</h2>
+        <p class="sec-lead">대시보드가 숫자를 보여 주는 데서 멈추지 않도록, 화면마다 다음에 할 일을 함께 두었습니다.</p>
+        <div class="grid g3">
+          <div class="card is-pos"><p class="pk-cap">POINT 1</p><h3>숫자 다음에 행동</h3><p>기록이 없으면 &lsquo;기록 추가하기&rsquo;, 비교할 주가 없으면 안내 문구, 이번 주가 끝나지 않았으면 &lsquo;함께 분석해 드릴게요&rsquo;처럼 다음 행동이나 기다릴 이유를 알려 줍니다.</p></div>
+          <div class="card"><p class="pk-cap">POINT 2</p><h3>비교와 발견, 평가 없음</h3><p>남과 겨루지 않고 어제의 나, 지난주의 나와만 비교합니다. 쉬어간 날에도 &ldquo;쉬는 것도 리듬의 일부예요.&rdquo;라고 말합니다.</p></div>
+          <div class="card"><p class="pk-cap">POINT 3</p><h3>빈칸은 0이 아니라 &lsquo;기록 없음&rsquo;</h3><p>칼로리를 비워 두면 0으로 바꾸지 않고 &lsquo;기록 없음&rsquo;으로 보여 줍니다. 입력창에도 &lsquo;비우면 기록 없음&rsquo;이라고 미리 알려 줍니다.</p></div>
+        </div>
+        <ul class="check one" style="margin-top:32px">
+          <li><b>기록 없음</b>기록이 없는 종목이나 기간은 빈 그래프 대신 &lsquo;기록 없음&rsquo;, &lsquo;이 기간에는 기록이 없어요&rsquo;로 분명히 말합니다.</li>
+          <li><b>첫 기록</b>비교할 이전 기록이 없을 때는 &lsquo;새 기록&rsquo;, &lsquo;첫 기록이라 비교할 기록이 없어요&rsquo;로 보여 줍니다.</li>
+          <li><b>내 기준</b>주의 시작 요일과 루틴 방식(요일 고정형, 요일별 부위, 순서대로)을 직접 고를 수 있습니다.</li>
+        </ul>
+        <p class="note foot">서비스는 의료적 진단이나 처방을 대신하지 않는다고 화면 하단에 밝혀 두었습니다.</p>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <div class="inner">
+        <p class="eyebrow">04 SCREENS</p>
+        <h2 data-ko="앱 화면" data-en="App screens">앱 화면</h2>
+        <p class="sec-lead">프로토타입 화면을 그대로 캡처했습니다. 샘플 데이터(2026.10.13~11.06) 기준이고, 오늘은 11월 4일 수요일로 맞춰 두었어요.</p>
+        <div class="shots">
+          <figure class="shot"><img src="images/betterfit/home.webp" width="560" height="1100" loading="lazy" decoding="async" alt="BetterFit 홈 화면: 11월 4일 오늘 기록 2시간 55분, 걷기·수영·요가 목록과 이번 주 6시간 25분"><figcaption><strong>홈</strong><span>오늘의 기록과 이번 주 합계를 먼저 봐요.</span></figcaption></figure>
+          <figure class="shot"><img src="images/betterfit/compare.webp" width="560" height="1100" loading="lazy" decoding="async" alt="BetterFit 비교 화면: 종목별 운동 사이클과 지난주에서 이번 주로 달라진 종목별 변화"><figcaption><strong>지난주 vs 이번 주</strong><span>종목별로 무엇이 얼마나 달라졌는지 봐요.</span></figcaption></figure>
+          <figure class="shot"><img src="images/betterfit/norecord.webp" width="560" height="1100" loading="lazy" decoding="async" alt="BetterFit 종목별 시간 비중과 강도 분포 화면: 근력과 걷기는 기록 없음으로 표시"><figcaption><strong>기록 없음 표시</strong><span>기록이 없는 종목은 0이 아니라 기록 없음으로 보여요.</span></figcaption></figure>
+          <figure class="shot"><img src="images/betterfit/rhythm.webp" width="560" height="1100" loading="lazy" decoding="async" alt="BetterFit 운동 리듬 화면: 주간 리듬 설정, 이번 주 목표와 돌아보기, 주차별 운동 시간"><figcaption><strong>운동 리듬</strong><span>한 주의 시작과 끝을 내 기준으로 정해요.</span></figcaption></figure>
+          <figure class="shot"><img src="images/betterfit/list.webp" width="560" height="1100" loading="lazy" decoding="async" alt="BetterFit 운동 기록 목록 화면: 날짜별로 묶인 수영, 자전거, 요가, 걷기 기록과 종목 필터"><figcaption><strong>운동 기록 목록</strong><span>날짜별 기록을 종목별로 걸러 봐요.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tech">
+      <div class="inner">
+        <p class="eyebrow">05 TECH</p>
+        <h2 data-ko="사용한 도구" data-en="Tools">사용한 도구</h2>
+        <p class="sec-lead">기록 CSV를 분석하는 부분과 모바일 화면을 만드는 부분을 나누어 만들었습니다.</p>
+        <div class="grid g3">
+          <div class="card"><p class="pk-cap">분석</p><h3>Flask · pandas</h3><p>운동 기록 CSV를 읽어 주간 합계와 비교를 계산합니다.<!-- (확인 필요) 서버가 맡는 범위의 정확한 구분 --></p></div>
+          <div class="card"><p class="pk-cap">화면</p><h3>JavaScript</h3><p>모바일 웹앱 화면과 탭 이동, 기록 추가 시트를 구현했습니다.</p></div>
+          <div class="card"><p class="pk-cap">개발 도구</p><h3>Claude Code</h3><p>Claude Code와 함께 프로토타입을 만들었습니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="demo">
+      <div class="inner">
+        <p class="eyebrow">06 DEMO</p>
+        <h2 data-ko="직접 써 보기" data-en="Try it yourself">직접 써 보기</h2>
+        <p class="sec-lead">샘플 데이터(2026.10.13~11.06)를 기준으로, 시연 화면의 &lsquo;오늘&rsquo;을 11월 4일 수요일로 맞춰 두었어요.<br>모바일 화면 크기에 맞춘 프로토타입이라 휴대폰에서 열면 가장 잘 보입니다.</p>
+        <div class="demo-act"><a class="btn" href="prototype/betterfit/index.html" target="_blank" rel="noopener">BetterFit 프로토타입 열기</a></div>
+        <p class="note foot">프로토타입의 &lsquo;오늘&rsquo; 날짜는 시연용으로 고정되어 있습니다. 결과나 사용자 반응은 아직 정리하지 않았습니다.<!-- (확인 필요) 사용자 반응·결과가 있으면 추가 --></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="fab">
+    <button class="to-top" id="toTop" type="button" aria-label="맨 위로" data-ko-label="맨 위로" data-en-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 10l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <button class="to-top" id="toBottom" type="button" aria-label="맨 아래로" data-ko-label="맨 아래로" data-en-label="Go to bottom">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('themeToggle');
+      function sync() {
+        var dark = root.dataset.theme === 'dark';
+        btn.setAttribute('aria-label', dark ? '라이트 모드로 변경' : '다크 모드로 변경');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) {m.setAttribute('content', dark ? '#121212' : '#ffffff');}
+      }
+      btn.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {localStorage.setItem('ss-theme', root.dataset.theme);} catch (e) { }
+        sync();
+      });
+      sync();
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', function () {navigator.serviceWorker.register('sw.js').catch(function () { });});
+      }
+    })();
+
+    (function () {
+      var langBtn = document.getElementById('langToggle'), langIcon = document.getElementById('langIcon');
+      function applyLang(lang) {
+        document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+        document.querySelectorAll('[data-ko][data-en]').forEach(function (el) {
+          el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-ko');
+        });
+        ['toTop', 'toBottom'].forEach(function (id) {
+          var tt = document.getElementById(id);
+          if (tt) tt.setAttribute('aria-label', tt.getAttribute(lang === 'en' ? 'data-en-label' : 'data-ko-label'));
+        });
+        langIcon.textContent = lang === 'en' ? '가' : 'A';
+        langBtn.setAttribute('aria-label', lang === 'en' ? '한국어 모드' : 'English mode');
+        try {localStorage.setItem('ss-lang', lang);} catch (e) { }
+      }
+      var saved = 'ko';
+      try {saved = localStorage.getItem('ss-lang') || 'ko';} catch (e) { }
+      applyLang(saved);
+      langBtn.addEventListener('click', function () {applyLang(document.documentElement.lang === 'en' ? 'ko' : 'en');});
+    })();
+
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.toc a'));
+      var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function spy() {
+        var y = 136, cur = 0;
+        secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= y) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      }
+      window.addEventListener('scroll', spy, {passive: true});
+      window.addEventListener('resize', spy);
+      spy();
+    })();
+
+    (function () {
+      var up = document.getElementById('toTop'), down = document.getElementById('toBottom'), bar = document.getElementById('lnb');
+      var last = window.scrollY;
+      function upd() {
+        var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+        up.classList.toggle('show', y > 600);
+        down.classList.toggle('show', h > 800 && y < h - 300);
+        if (y <= 8) {bar.classList.remove('hide', 'stuck');}
+        else {
+          bar.classList.add('stuck');
+          if (y > last + 4 && y > 120) {bar.classList.add('hide');}
+          else if (y < last - 4) {bar.classList.remove('hide');}
+        }
+        last = y;
+      }
+      window.addEventListener('scroll', upd, {passive: true}); window.addEventListener('resize', upd); upd();
+      bar.addEventListener('focusin', function () {bar.classList.remove('hide');});
+      up.addEventListener('click', function () {window.scrollTo({top: 0, behavior: 'smooth'});});
+      down.addEventListener('click', function () {window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'smooth'});});
+    })();
+  </script>
+  <script src="cursor-dot.js" defer></script>
+  <dialog class="pdf-dlg" id="pdfDialog" aria-labelledby="pdfTitle">
+    <div class="pdf-body">
+      <span class="pdf-label">PDF 포트폴리오</span>
+      <h3 id="pdfTitle">준비중입니다.</h3>
+      <p>해당 작업은 현재 정리 중입니다. 곧 업데이트할 예정입니다.</p>
+      <form method="dialog"><button class="btn">확인</button></form>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var d = document.getElementById('pdfDialog');
+      if (!d || typeof d.showModal !== 'function') return;
+      document.querySelectorAll('[data-pdf-open]').forEach(function (b) {b.addEventListener('click', function () {d.showModal();});});
+      d.addEventListener('click', function (e) {if (e.target === d) d.close();});
+    })();
+  </script>
+    <script>
+    /* 홈에서 들어왔으면 링크 이동 대신 '뒤로가기'로 돌아간다 (스크롤 위치 유지, 첫 화면 인트로 없음) */
+    (function () {
+      var a = document.querySelector('a.back');
+      if (!a) return;
+      a.addEventListener('click', function (e) {
+        try {
+          var r = new URL(document.referrer);
+          if (r.origin === location.origin && (r.pathname === '/' || /\/index\.html$/.test(r.pathname)) && history.length > 1) {e.preventDefault(); history.back();}
+        } catch (err) { }
+      });
+    })();
+    </script>
+</body>
+
+</html>

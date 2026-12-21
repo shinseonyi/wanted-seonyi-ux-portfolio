@@ -1,0 +1,13 @@
+.vercel
+node_modules
+.env
+.env.*
+*.mp4
+Thumbs.db
+.DS_Store
+
+.vercel
+
+# 공개하지 않는 페이지
+donghaeng.html
+images/donghaeng-thumb.webp
