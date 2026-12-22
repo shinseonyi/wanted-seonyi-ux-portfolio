@@ -1,46 +1,66 @@
 # Seonyi Shin — UX/UI · 콘텐츠 디자이너 포트폴리오
 
-헬스케어와 교육 도메인을 중심으로 준비하는 UX/UI·콘텐츠 디자이너의 포트폴리오 사이트입니다.
-채용 담당자가 짧은 시간에 "어떤 사람이고, 어떻게 결정했는지"를 볼 수 있도록, 프로젝트를 문제 → 판단 → 과정 → 결과 순서의 케이스로 정리합니다.
+> **Good Attitude, Better Decisions.**
+> 과정을 살피고 더 나은 결정을 돕는 일, 그 바탕에 논리적 다정함을 잊지 않겠습니다.
 
-> 상태: 3차 프로젝트 진행 중인 **초안**입니다. 아직 없는 내용은 `정리 중`·`준비중`으로 표시했고, 수치는 지어내지 않았습니다.
+**[포트폴리오 보러 가기 →](https://wanted-seonyi-ux-portfolio.vercel.app)**
 
-## 구성
+## 프로젝트
 
-| 화면 | 파일 | 상태 |
-| --- | --- | --- |
-| 첫 화면 · 소개 · 이력서 · 프로젝트 | `index.html` `about.html` `resume.html` `projects.html` | 초안 |
-| 케이스 — Spacelog | `spacelog.html` | 정리본 (사용 후 수치 없음) |
-| 케이스 — BetterFit (최종 프로젝트) | `betterfit.html` | 초안 |
-| 케이스 — Career Route | `yeokjeon.html` | 초안 (개발 진행 중) |
-| CareLink · 동행 | 프로젝트 목록에만 | 준비 중 |
+| Spacelog | BetterFit | Career Route |
+| :---: | :---: | :---: |
+| <img src="images/spacelog/spacelog.webp" alt="Spacelog" width="260"> | <img src="images/betterfit/betterfit.webp" alt="BetterFit" width="260"> | <img src="images/career-route/career-route.webp" alt="Career Route" width="260"> |
+| 흩어진 기록을 모으고 쉽게 찾는 서비스 | 지난주의 나와 비교하는 운동 기록 앱 | 경험을 기록하고 목표를 관리하는 서비스 |
+| 팀 · 팀장 | 최종 프로젝트 | 개인 · 개발 중 |
+| [케이스](https://wanted-seonyi-ux-portfolio.vercel.app/spacelog.html) · [서비스](https://web-ten-delta-98.vercel.app) | [케이스](https://wanted-seonyi-ux-portfolio.vercel.app/betterfit.html) · [프로토타입](https://wanted-seonyi-ux-portfolio.vercel.app/prototype/betterfit/index.html) | [케이스](https://wanted-seonyi-ux-portfolio.vercel.app/career-route.html) |
 
-문서: [brand.md](brand.md) · [DESIGN.md](DESIGN.md) · [역량 매트릭스](docs/역량매트릭스.md) · [위임 로그](docs/위임로그/신선이.md) · [제출서](제출서.md)
+CareLink와 동행은 프로젝트 페이지에 목록으로만 있습니다(준비중).
 
-## 사이트 제작 방법
+## 문서
 
-- 빌드 도구 없이 HTML · CSS · JavaScript만 씁니다. 파일마다 스타일과 스크립트가 들어 있고, 경로는 모두 상대경로입니다.
-- 글꼴은 Pretendard, Plus Jakarta Sans, Instrument Serif를 `fonts/`에 직접 담았습니다(외부 글꼴 서비스를 쓰지 않습니다).
-- 라이트·다크 모드를 지원하고, 선택은 브라우저에 저장합니다.
-- 서비스 워커(`sw.js`)가 정적 파일을 캐시합니다. 이미지·글꼴 같은 정적 파일을 바꾸면 `sw.js`의 `VERSION`을 올립니다.
-- 로컬에서 볼 때는 서버를 띄웁니다: `python -m http.server 8000` 후 `http://localhost:8000`
+| 문서 | 내용 |
+| --- | --- |
+| [brand.md](brand.md) | 나는 어떤 사람인가 |
+| [DESIGN.md](DESIGN.md) | 색·글꼴·반응형 규칙 |
+| [역량 매트릭스](docs/역량매트릭스.md) | 역량과 근거 |
+| [위임 로그](docs/위임로그/신선이.md) | AI에게 맡긴 일과 내 판단 |
+| [최종 프로젝트 기획](docs/최종프로젝트_기획_BetterFit.md) | BetterFit 기획 |
+| [발표 자료](docs/발표자료_신선이.pptx) | 발표 PPT |
+| [제출서](제출서.md) | 3차 프로젝트 제출 정보 |
 
 ## AI 사용 지도
 
-실제로 한 작업만 적습니다. 자세한 기록은 [위임 로그](docs/위임로그/신선이.md)에 있습니다.
+실제로 한 작업만 적었습니다.
 
-| 작업 영역 | 사용 도구 | 사람이 결정한 것 |
+| 작업 | 도구 | 내가 결정한 것 |
 | --- | --- | --- |
-| 공개용 사이트 분리 (개인정보 제거, 새 저장소·배포) | Claude Code | 공개·제외할 페이지, 새 저장소로 시작 |
-| 화면 구현과 반응형 수정 | Claude Code | 배치, 색, 글자 크기, 움직임 |
-| 로고·파비콘 적용 | Claude Code, Figma 커넥터 | 로고 원본, 강조색, 위치와 크기 |
-| Spacelog 시안·화면정의서 (팀 프로젝트) | Claude Design, `/def` 점검 스킬 | 점검 결과 확인과 수정 |
+| 공개용 사이트 분리와 배포 | Claude Code | 공개·제외할 페이지, 새 저장소로 시작 |
+| 화면 구현·반응형·폴더 정리 | Claude Code | 배치, 색, 글자 크기, 움직임 |
+| 로고·파비콘 적용 | Claude Code, Figma 커넥터 | 로고 원본, 색, 위치와 크기 |
+| Career Route 화면 캡처 | Claude Code | 넣을 메뉴, 글꼴, 예시 문구 |
+| Spacelog 시안·화면정의서 (팀) | Claude Design, `/def` 점검 스킬 | 점검 결과 확인과 수정 |
 | Spacelog 행성·우주인 이미지 | ChatGPT 이미지 생성 | 에셋 스타일 |
-| 디자인 규칙·브랜드 문서 초안 | Claude Code | 문구와 규칙의 원본 (검토 필요) |
-| Career Route 화면 이미지 (시안 캡처. 상단 `취업 관리` 메뉴, 제목 글꼴, 예시 문구는 캡처할 때만 바꿈) | Claude Code | 넣을 메뉴, 글꼴, 예시 문구 처리 |
-| AI가 틀린 사례와 수정 | — | [위임 로그](docs/위임로그/신선이.md) 참고 |
+| 디자인 규칙·브랜드 문서 초안 | Claude Code | 문구와 규칙의 원본 |
 
-## 개인정보와 보안
+## 만든 방법
 
-- 전화번호, 주소, 생년월일, 다른 사람의 실명, API 키·토큰은 저장소와 사이트에 넣지 않습니다.
-- 이전 포트폴리오의 git 이력은 가져오지 않고 새 저장소로 시작했습니다.
+- HTML · CSS · JavaScript, 빌드 도구 없음
+- 글꼴(Pretendard, Plus Jakarta Sans, Instrument Serif)은 `fonts/`에 직접 포함
+- 라이트·다크 모드, PC·모바일 대응, 서비스 워커 캐시
+
+```
+├── index · about · resume · projects .html
+├── spacelog · betterfit · career-route .html  # 케이스
+├── assets/          # 공통 스타일·스크립트
+├── images/          # 프로젝트별 이미지
+├── prototype/       # BetterFit 프로토타입
+├── screen-definition/   # Spacelog 화면정의서
+└── docs/            # 역량 매트릭스, 위임 로그
+```
+
+로컬에서 보기: `python -m http.server 8000` → `http://localhost:8000`
+
+## 원칙
+
+- 확인하지 않은 수치와 성과는 쓰지 않습니다.
+- 전화번호, 주소, 생년월일, 타인의 실명, 키·토큰은 넣지 않습니다.

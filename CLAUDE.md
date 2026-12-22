@@ -3,7 +3,7 @@
 UX/UI·콘텐츠 디자이너 포트폴리오(3차 프로젝트 제출용). 빌드 도구 없는 정적 사이트.
 
 ## 구조
-- `index.html` 첫 화면·소개·프로젝트 카드 / `yeokjeon.html`·`spacelog.html`·`betterfit.html` 케이스 페이지
+- `index.html` 첫 화면·프로젝트 카드 / `about.html`·`resume.html`·`projects.html` / `career-route.html`·`spacelog.html`·`betterfit.html` 케이스 페이지
 - `fonts/` `icons/` `images/` `prototype/betterfit/` `screen-definition/`(Spacelog 화면정의서)
 - `assets/css/`·`assets/js/` 공통 스타일·스크립트. 이미지는 `images/<프로젝트>/`. `_unused/`는 안 쓰는 파일 보관(올리지 않음).
 - `sw.js` 서비스 워커. 정적 파일을 바꾸면 `VERSION`을 올리고, 새 파일은 `CORE`에 넣는다.
@@ -18,4 +18,4 @@ UX/UI·콘텐츠 디자이너 포트폴리오(3차 프로젝트 제출용). 빌�
 - 사용자가 직접 지시하기 전에는 커밋·푸시·배포(`vercel deploy`)를 하지 않는다. 수정은 로컬에서만 하고, 올릴지는 사용자가 정한다.
 
 ## 디자인 토큰
-point `#31afee` / `#009ae7`, 글꼴 Pretendard·Inter, 브레이크포인트 1180 / 900 / 560px. (정식 규칙은 `DESIGN.md`에 정리 예정)
+point `#31afee` / `#009ae7`, 글꼴 Pretendard·Plus Jakarta Sans, 브레이크포인트 1180 / 900 / 560px. (정식 규칙은 `DESIGN.md`)

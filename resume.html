@@ -433,10 +433,10 @@
     body .hero-intro .hero-logo {width: 40px; filter: brightness(0) invert(.88)}
     :root[data-theme="dark"] body .hero-intro .hero-logo {filter: brightness(0) invert(.24)}
     @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) body .hero-intro .hero-logo {filter: brightness(0) invert(.24)}}
-    /* 로고: 하늘색 → 연회색 그라데이션 */
-    html body .hero-intro span.hero-logo {filter: none; background: linear-gradient(90deg, #a9dcf7 0%, #e0e0e0 100%); -webkit-mask: url('icons/favicon.svg') center / cover no-repeat; mask: url('icons/favicon.svg') center / cover no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact}
-    html:root[data-theme="dark"] body .hero-intro span.hero-logo {filter: none; background: linear-gradient(90deg, #a9dcf7 0%, #3d3d3d 100%)}
-    @media (prefers-color-scheme: dark) {html:root:not([data-theme="light"]) body .hero-intro span.hero-logo {filter: none; background: linear-gradient(90deg, #a9dcf7 0%, #3d3d3d 100%)}}
+    /* 로고: 연하늘색 */
+    html body .hero-intro span.hero-logo {filter: none; background: #a9dcf7; -webkit-mask: url('icons/favicon.svg') center / cover no-repeat; mask: url('icons/favicon.svg') center / cover no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact}
+    html:root[data-theme="dark"] body .hero-intro span.hero-logo {filter: none; background: #a9dcf7}
+    @media (prefers-color-scheme: dark) {html:root:not([data-theme="light"]) body .hero-intro span.hero-logo {filter: none; background: #a9dcf7}}
   </style>
   <link rel="stylesheet" href="assets/css/lnb-sub.css">
   <link rel="stylesheet" href="assets/css/type.css">
