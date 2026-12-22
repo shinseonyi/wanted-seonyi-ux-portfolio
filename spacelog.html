@@ -9,6 +9,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>
     (function () {
@@ -25,15 +26,13 @@
     @font-face {font-family: 'Pretendard'; font-weight: 400; font-display: swap; src: url('fonts/Pretendard-Regular.subset.woff2') format('woff2');}
     @font-face {font-family: 'Pretendard'; font-weight: 500; font-display: swap; src: url('fonts/Pretendard-Medium.subset.woff2') format('woff2');}
     @font-face {font-family: 'Pretendard'; font-weight: 600; font-display: swap; src: url('fonts/Pretendard-SemiBold.subset.woff2') format('woff2');}
-    @font-face {
-      font-family: 'Inter'; font-weight: 300 700; font-display: swap; src: url('fonts/Inter-latin.woff2') format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 300; font-display: swap; src: url('fonts/PlusJakartaSans-Light.ttf') format('truetype');}
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 600; font-display: swap; src: url('fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');}
 
     :root {
       color-scheme: light;
-      --point: #31afee;
-      --point-deep: #009ae7;
+      --point: var(--accent);
+      --point-deep: var(--accent);
       --bg: #ffffff;
       --text: #111111;
       --text-2: #555555;
@@ -52,7 +51,7 @@
       --nav-shadow: 0 3px 10px rgba(0, 0, 0, .08);
       --shot-line: rgba(17, 17, 17, .1);
       --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-      --latin: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --latin: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --gutter: clamp(20px, 8.34vw, 120px);
     }
 
@@ -78,7 +77,7 @@
     html {scroll-behavior: smooth; scroll-padding-top: 104px}
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      font-family: var(--sans); font-weight: 400; line-height: 1.6; letter-spacing: -0.02em;
+      font-family: var(--sans); font-weight: 400; line-height: 1.6; letter-spacing: round(-0.02em, 0.4px);
       word-break: keep-all; -webkit-font-smoothing: antialiased;
     }
     img, video {display: block; max-width: 100%}
@@ -105,6 +104,12 @@
     .icon-btn:hover {color: var(--point)}
     .back {display: inline-flex; align-items: center; gap: 8px; height: 30px; text-decoration: none; font-weight: 500; font-size: 15px; color: var(--text-2); white-space: nowrap; transition: color .2s ease}
     .back:hover {color: var(--point)}
+    .lnb-left {display: flex; align-items: center; gap: 32px}
+    .lnb-nav {display: flex; align-items: center; gap: 32px}
+    .lnb-nav a {text-decoration: none; font-weight: 500; font-size: 15px; color: var(--text-2); white-space: nowrap; transition: color .2s ease}
+    .lnb-nav a:hover, .lnb-nav a:focus-visible {color: var(--point)}
+    .lnb-left .back {font-weight: 600; color: var(--text)}
+    @media (max-width: 560px) {.lnb-left, .lnb-nav {gap: 14px} .lnb-nav a, .back {font-size: 14px} .lnb-left .back svg {display: none}}
     .lang-btn {font-family: var(--latin); font-weight: 600; font-size: 13px; line-height: 1}
     .icon-btn .moon {display: none}
     :root[data-theme="dark"] .icon-btn .sun {display: none}
@@ -115,7 +120,7 @@
       .inner {width: min(1360px, calc(100% - 400px))}
       .lnb {padding-inline: max(200px, calc((100% - 1360px) / 2))}
       .toc {display: block; position: fixed; z-index: 5; top: 120px; left: 24px; width: 168px; max-height: calc(100vh - 144px); overflow-y: auto}
-      .toc-title {margin-bottom: 12px; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--meta)}
+      .toc-title {margin-bottom: 12px; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: round(up, .04em, 0.4px); color: var(--meta)}
       .toc ol {border-left: 1px solid var(--line)}
       .toc a {display: block; padding: 8px 12px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; font-size: 14px; color: var(--text-2); transition: color .2s ease, border-color .2s ease}
       .toc a:hover {color: var(--point)}
@@ -157,7 +162,7 @@
 
     /* ---- sections ---- */
     section.block {padding: 80px 0; border-top: 1px solid var(--line)}
-    .eyebrow {font-family: var(--latin); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: var(--point-deep); margin-bottom: 12px}
+    .eyebrow {font-family: var(--latin); font-weight: 600; font-size: 14px; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep); margin-bottom: 12px}
     h2 {font-weight: 500; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; color: var(--title); max-width: 24em}
     .sec-lead {margin-top: 16px; max-width: 56em; font-size: 18px; color: var(--text-2)}
     .sec-lead a {color: var(--point-deep); text-decoration: underline; text-underline-offset: 3px}
@@ -260,7 +265,7 @@
     .ts-wrap .ts-row {grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 16px; padding: 16px 12px; border-bottom: 0; border-radius: 10px; cursor: pointer}
     .ts-wrap .ts-row + .ts-row {border-top: 1px solid rgba(255, 255, 255, .1)}
     .ts-wrap .ts-row:hover {background: rgba(255, 255, 255, .05)}
-    .ts-wrap .ts-row[aria-pressed="true"] {background: rgba(49, 175, 238, .16)}
+    .ts-wrap .ts-row[aria-pressed="true"] {background: rgba(0, 102, 204, .16)}
     .ts-wrap .ts-row:focus-visible {outline: 2px solid var(--point); outline-offset: -2px}
     .ts-new {display: inline-block; width: fit-content; margin-top: 2px; padding: 0 6px; border-radius: 4px; background: rgba(255, 255, 255, .14); color: #fff; font-size: 11px; font-weight: 500; line-height: 1.6}
     .ts-use {grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 12.5px; line-height: 1.5; color: #9a9a9a}
@@ -274,7 +279,7 @@
     .ts-tabs button:focus-visible {outline: 2px solid var(--point); outline-offset: 2px}
     .ts-shot {position: relative; line-height: 0; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--shot-line)}
     .ts-shot img {width: 100%; height: auto; display: block}
-    .ts-box {position: absolute; border: 1.5px solid var(--point); background: rgba(49, 175, 238, .12); border-radius: 4px; pointer-events: none}
+    .ts-box {position: absolute; border: 1.5px solid var(--point); background: rgba(0, 102, 204, .16); border-radius: 4px; pointer-events: none}
     .ts-box.r1 {border-style: dashed}
     .ts-wrap .ts-row.is-off {opacity: .3}
     .ts-wrap .ts-row.is-off:hover {opacity: .55}
@@ -341,7 +346,7 @@
     /* ---- 01 problem: tabs + cards ---- */
     .ptabs {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 32px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface)}
     .ptab {display: grid; gap: 2px; align-content: start; justify-items: start; min-height: 52px; padding: 8px 16px; text-align: left; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-2); font: inherit; font-size: 15px; line-height: 1.3; cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease}
-    .ptab small {font-family: var(--latin); font-weight: 600; font-size: 12px; letter-spacing: .04em; color: var(--meta)}
+    .ptab small {font-family: var(--latin); font-weight: 600; font-size: 12px; letter-spacing: round(up, .04em, 0.4px); color: var(--meta)}
     .ptab:hover {color: var(--point)}
     .card .pk-num.word {font-size: clamp(24px, 2.4vw, 30px); line-height: 1.3}
     @media (max-width: 480px) {.ptab {padding: 10px 10px; font-size: 14px}}
@@ -352,10 +357,10 @@
     .prow > .card {flex: 1 1 300px; min-width: 0}
     .prow > .pe-wide {flex: 2 1 400px}
     @media (hover: hover) {
-      #problem .prow > .card, #background .prow > .card {transition: transform .3s ease, box-shadow .3s ease}
-      #problem .prow > .card:hover, #background .prow > .card:hover {transform: translateY(-4px); box-shadow: var(--nav-shadow)}
+      #step1 .prow > .card {transition: transform .3s ease, box-shadow .3s ease}
+      #step1 .prow > .card:hover {transform: translateY(-4px); box-shadow: var(--nav-shadow)}
     }
-    @media (prefers-reduced-motion: reduce) {#problem .prow > .card, #background .prow > .card {transition: none} #problem .prow > .card:hover, #background .prow > .card:hover {transform: none}}
+    @media (prefers-reduced-motion: reduce) {#step1 .prow > .card {transition: none} #step1 .prow > .card:hover {transform: none}}
     .card .pk-cap, .card .pe-q {margin: 0; font-size: 14px; color: var(--meta)}
     .card .pk-num {margin: 8px 0 0; font-family: var(--latin); font-weight: 600; font-size: clamp(48px, 6vw, 64px); line-height: 1.05; color: var(--point-deep)}
     .card .pk-desc {margin: 16px 0 0; font-size: 16px}
@@ -390,7 +395,7 @@
     .pcmp-r .pi-v {text-align: right}
     .ins4 {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 8px}
     .ins {padding: 22px 20px; border-radius: 16px; background: color-mix(in srgb, var(--meta) 10%, transparent)}
-    .ins-l {margin: 0; font-family: var(--latin); font-weight: 600; font-size: 12px; letter-spacing: .04em; color: var(--point-deep)}
+    .ins-l {margin: 0; font-family: var(--latin); font-weight: 600; font-size: 12px; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep)}
     .ins h4 {margin: 0; font-weight: 600; font-size: 18px; line-height: 1.35; color: var(--title)}
     .ins h4 + p {margin: 20px 0 0; font-size: 15px; line-height: 1.65; color: var(--text-2)}
     .ins b {font-weight: 600; color: var(--point-deep)}
@@ -398,7 +403,7 @@
     .ins.on {border-color: var(--point)}
     .ins-btn {display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: auto; padding: 10px 14px; text-align: left; font: inherit; font-size: 14px; color: var(--text-2); background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease}
     .ins h4 + p {margin-bottom: 20px}
-    .ins-btn small {font-family: var(--latin); font-weight: 600; font-size: 12px; letter-spacing: .04em; color: var(--point-deep)}
+    .ins-btn small {font-family: var(--latin); font-weight: 600; font-size: 12px; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep)}
     .ins-btn span::after {content: " ↓"}
     .ins-btn:hover {border-color: var(--point); color: var(--point)}
     .ins-btn[aria-pressed="true"] {border-color: var(--point); background: var(--point); color: var(--on-point); font-weight: 600}
@@ -408,7 +413,7 @@
     @media (max-width: 1100px) {.ins4 {grid-template-columns: repeat(2, minmax(0, 1fr))}}
     @media (max-width: 640px) {.ins4 {grid-template-columns: 1fr}}
     .pins {margin-top: 16px; padding: 28px; border-radius: 16px; background: color-mix(in srgb, var(--meta) 10%, transparent)}
-    .pins-l {margin: 0; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--point-deep)}
+    .pins-l {margin: 0; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep)}
     .pins-row {display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 8px}
     .pins-row h4 {flex: 1 1 280px; margin: 0; font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; color: var(--title)}
     .pins-row p {flex: 1 1 320px; margin: 0; font-size: 16px; line-height: 1.7; color: var(--text-2)}
@@ -574,7 +579,7 @@
     #ongoing .g4 code {display: inline-block; margin-bottom: 12px; padding: 2px 10px; border-radius: 4px; background: var(--light-blue); color: var(--point-deep); font-family: var(--latin); font-weight: 600; font-size: 14px}
     .flow code {display: inline-block; margin-bottom: 12px; padding: 2px 10px; border-radius: 4px; background: var(--light-blue); color: var(--point-deep); font-family: var(--latin); font-weight: 600; font-size: 14px}
 
-    .next {display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 48px 0 96px; border-top: 1px solid var(--line)}
+    .next {display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 48px 0 96px}
     .btn {
       display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px;
       background: linear-gradient(to bottom, var(--point), var(--point-deep)); color: var(--on-point); text-decoration: none; font-weight: 600; font-size: 16px;
@@ -616,7 +621,7 @@
     .pdf-dlg::backdrop {background: rgba(17, 17, 17, .4)}
     .pdf-dlg .pdf-body {display: flex; flex-direction: column; gap: 16px; padding: 32px}
     .pdf-dlg .pdf-label {color: var(--meta); font-weight: 600; font-size: 15px}
-    .pdf-dlg h3 {font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: var(--title)}
+    .pdf-dlg h3 {font-weight: 500; font-size: 24px; letter-spacing: round(-0.02em, 0.4px); color: var(--title)}
     .pdf-dlg p {color: var(--text-2); line-height: 1.7}
     .pdf-dlg form {margin: 0; display: flex; justify-content: flex-end}
     .pdf-dlg .btn {min-height: 0; padding: 10px 24px; width: auto; border: 0; cursor: pointer; font-family: inherit}
@@ -628,20 +633,150 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e;}
     }
+    /* index 기준 정렬: 내용 폭 1200px, 좌우 끝을 푸터 라인에 맞춤 */
+    body main .inner {width: min(1200px, calc(100% - 2 * var(--gutter))); max-width: none; margin-inline: auto}
+    body main :is(.sec-lead, .note, .rs-p) {max-width: none}
+    @media (max-width: 1639px) {body .toc {display: none}} /* 1200px 본문 옆에 목차가 들어갈 자리가 없음 */
+    .pdf-link {padding: 0; border: 0; background: none; font: inherit; color: var(--accent); font-weight: 500; text-align: left; cursor: pointer; width: max-content; max-width: 100%}
+    .pdf-link:hover {text-decoration: underline}
+    .prow.prow3 {grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px}
+    @media (max-width: 900px) {.prow.prow3 {grid-template-columns: 1fr}}
+    /* 03 과정: 화면 이미지는 작게 */
+    body #concept .vwrap, body #system .sheet {max-width: 640px}
+    body #screens .shots {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px}
+    body #chatbot .shots {grid-template-columns: repeat(2, minmax(0, 240px)); gap: 16px}
+    body #recommend .shots {grid-template-columns: repeat(4, minmax(0, 200px)); gap: 16px}
+    body #views .shots {grid-template-columns: repeat(2, minmax(0, 400px)); gap: 16px}
+    body #process #panelAB .shots {max-width: 800px}
+    @media (max-width: 900px) {body #recommend .shots {grid-template-columns: repeat(2, minmax(0, 200px))}}
+    @media (max-width: 560px) {
+      body #screens .shots, body #views .shots {grid-template-columns: minmax(0, 1fr)}
+      body #chatbot .shots, body #recommend .shots {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px}
+    }
+    body #step2 .role-sub {margin-top: 56px; scroll-margin-top: 96px}
+    body #step2 .decision ul + h3 {margin-top: 24px}
+    body #step1 .decision.need {padding-block: 24px}
+    body #step1 .decision.need p {margin: 0}
+    body #step1 .inner > .pins, body #step1 .inner > .card.pe {margin-top: 16px}
+    body #step1 .prow3 .pk-ins {margin: 0; font-size: 14px; font-weight: 600; color: var(--accent)}
+    body #step1 .prow3 .pk-title {margin: 4px 0 24px; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.4px; word-break: keep-all}
+    /* 01 문제: 한 화면 요약 */
+    body #step1 {padding-block: 72px}
+    body #step1 .sm3 {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px}
+    body #step1 .sm4 {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px}
+    body #step1 .sm-card {padding: 24px; border: 1px solid var(--line); border-radius: 16px}
+    body #step1 .sm-title {margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -0.4px; word-break: keep-all; font-size: 18px !important}
+    body #step1 .sm-num {margin: 12px 0 4px; font-family: var(--latin, inherit); font-size: 48px; font-weight: 600; line-height: 1.1; color: var(--accent); font-size: 48px !important; font-weight: 600 !important; line-height: 1.1 !important; color: var(--accent) !important}
+    body #step1 .sm-desc {margin: 0; font-size: 14px; line-height: 1.6; word-break: keep-all; font-size: 14px !important}
+    body #step1 .sm-desc span {display: block; color: var(--meta)}
+    body #step1 .sm-fact {padding: 20px; border-radius: 16px; background: var(--surface)}
+    body #step1 .sm-label {margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); font-size: 14px !important; font-weight: 600 !important; color: var(--accent) !important}
+    body #step1 .sm-big {margin: 4px 0; font-size: 24px; font-weight: 600; line-height: 1.3; white-space: nowrap; font-size: 28px !important; font-weight: 600 !important; line-height: 1.3 !important}
+    body #step1 .sm-text {margin: 0; font-size: 14px; line-height: 1.6; word-break: keep-all; font-size: 14px !important}
+    body #step1 .decision.need {margin-top: 12px}
+    @media (max-width: 900px) {body #step1 .sm4 {grid-template-columns: repeat(2, minmax(0, 1fr))}}
+    @media (max-width: 700px) {body #step1 .sm3 {grid-template-columns: minmax(0, 1fr)} body #step1 {padding-block: 56px}}
+    /* 02 역할·판단: 요약 */
+    body #step2 .sm-label {margin: 24px 0 0; font-size: 14px !important; font-weight: 600 !important; color: var(--accent) !important}
+    body #step2 .sm3 {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px}
+    body #step2 .sm-card {padding: 24px; border: 1px solid var(--line); border-radius: 16px}
+    body #step2 .sm-title {margin: 0; font-size: 18px !important; font-weight: 600; line-height: 1.4; letter-spacing: -0.4px; word-break: keep-all}
+    body #step2 .sm-key {margin: 12px 0 4px; font-size: 32px !important; font-weight: 600 !important; line-height: 1.2 !important; color: var(--accent) !important}
+    body #step2 .sm-desc {margin: 0; font-size: 14px !important; line-height: 1.6; word-break: keep-all}
+    body #step2 .sm-list {margin: 12px 0 0; padding: 8px 24px; border-radius: 16px; background: var(--surface)}
+    body #step2 .sm-list > div {display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0}
+    body #step2 .sm-list > div + div {border-top: 1px solid var(--line)}
+    body #step2 .sm-list dt {font-size: 14px; font-weight: 600}
+    body #step2 .sm-list dd {margin: 0; font-size: 14px !important; line-height: 1.7; word-break: keep-all}
+    @media (max-width: 700px) {body #step2 .sm3, body #step2 .sm-list > div {grid-template-columns: minmax(0, 1fr)} body #step2 .sm-list > div {gap: 4px}}
+    /* 글 한 문단만 있는 상자는 위아래 여백을 같게 */
+    body .decision:has(> p:only-child) {padding-block: 24px}
+    body .decision > p:only-child {margin: 0}
+    body .decision:has(> ul:only-child) {padding-block: 28px}
+    body .decision > ul:only-child {margin: 0}
+    /* 03 과정 요약 카드 */
+    body #concept .sm3 {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px}
+    body #concept .sm-card {padding: 24px; border: 1px solid var(--line); border-radius: 16px}
+    body #concept .sm-title {margin: 0; font-size: 18px !important; font-weight: 600; line-height: 1.4; letter-spacing: -0.4px; word-break: keep-all}
+    body #concept .sm-key {margin: 12px 0 4px; font-size: 32px !important; font-weight: 600 !important; line-height: 1.2 !important; color: var(--accent) !important}
+    body #concept .sm-desc {margin: 0; font-size: 14px !important; line-height: 1.6; word-break: keep-all}
+    @media (max-width: 700px) {body #concept .sm3 {grid-template-columns: minmax(0, 1fr)}}
+    body #process .tpanel .ab-row {margin-top: 24px}
+    body #process .role-sub {margin-top: 64px}
+    body #concept .sm3 {grid-template-columns: repeat(2, minmax(0, 1fr))}
+    @media (max-width: 700px) {body #concept .sm3 {grid-template-columns: minmax(0, 1fr)}}
+    /* 03-1: 왼쪽 콘셉트, 오른쪽 설문·A/B */
+    body #concept .cols2 {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 48px}
+    body #concept .cols2 > div > h3 {margin-top: 0}
+    body #concept .cols2 .vwrap {margin-top: 32px; max-width: none}
+    body #concept .cols2 .toggles {margin-top: 24px}
+    body #concept .cols2 .sm3 {grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; margin-bottom: 40px}
+    body #concept .cols2 ul.check {grid-template-columns: minmax(0, 1fr); columns: 1}
+    body #concept #process > .tpanel {margin-top: 32px}
+    @media (max-width: 900px) {body #concept .cols2 {grid-template-columns: minmax(0, 1fr)}}
+    @media (max-width: 560px) {body #concept .cols2 .sm3 {grid-template-columns: minmax(0, 1fr)}}
+    /* 디자인 시스템: 행성·우주인 시트 나란히 */
+    body .sheet-pair {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; margin-top: 32px}
+    body .sheet-pair > figure.sheet {max-width: none; margin: 0}
+    @media (max-width: 700px) {body .sheet-pair {grid-template-columns: minmax(0, 1fr)}}
+    /* 04 결과 요약 */
+    body #step4 .sm3 {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px}
+    body #step4 .sm-card {padding: 24px; border: 1px solid var(--line); border-radius: 16px}
+    body #step4 .sm-title {margin: 0; font-size: 18px !important; font-weight: 600; line-height: 1.4; letter-spacing: -0.4px; word-break: keep-all}
+    body #step4 .sm-key {margin: 12px 0 4px; font-size: 32px !important; font-weight: 600 !important; line-height: 1.2 !important; color: var(--accent) !important}
+    body #step4 .sm-desc {margin: 0; font-size: 14px !important; line-height: 1.6; word-break: keep-all}
+    body #step4 .sm-list {margin: 12px 0 0; padding: 8px 24px; border-radius: 16px; background: var(--surface)}
+    body #step4 .sm-list > div {display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0}
+    body #step4 .sm-list > div + div {border-top: 1px solid var(--line)}
+    body #step4 .sm-list dt {font-size: 14px; font-weight: 600}
+    body #step4 .sm-list dd {margin: 0; font-size: 14px !important; line-height: 1.7; word-break: keep-all}
+    @media (max-width: 700px) {body #step4 .sm3, body #step4 .sm-list > div {grid-template-columns: minmax(0, 1fr)} body #step4 .sm-list > div {gap: 4px}}
+    body #intro-video video {width: 100%; border-radius: 24px; overflow: hidden}
+    @media (max-width: 560px) {body #intro-video video {border-radius: 12px}}
+    body #step6 a[href], body #step2 a[href] {color: var(--accent)}
+    /* 05 배운 점 */
+    body #step5 .learn {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px}
+    body #step5 .sm-card {padding: 24px; border: 1px solid var(--line); border-radius: 16px}
+    body #step5 .sm-card h3 {margin: 0 0 12px; font-size: 18px; font-weight: 600; line-height: 1.4; word-break: keep-all}
+    body #step5 .sm-card ul {margin: 0; padding-left: 18px}
+    body #step5 .sm-card li {font-size: 15px; line-height: 1.7; word-break: keep-all; list-style: disc}
+    body #step5 .sm-card li + li {margin-top: 8px}
+    @media (max-width: 700px) {body #step5 .learn {grid-template-columns: minmax(0, 1fr)}}
+    body #step5 .fund {width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 15px; line-height: 1.6; text-align: left; word-break: keep-all}
+    body #step5 .fund th, body #step5 .fund td {padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top}
+    body #step5 .fund thead th {background: var(--surface); font-size: 14px; font-weight: 600}
+    body #step5 .fund tbody th {width: 20%; font-weight: 600}
+    body #step5 .fund tbody td:nth-of-type(1) {width: 26%; color: var(--accent); font-weight: 600}
+    @media (max-width: 700px) {body #step5 .fund thead {display: none} body #step5 .fund, body #step5 .fund tbody, body #step5 .fund tr, body #step5 .fund th, body #step5 .fund td {display: block; width: auto !important} body #step5 .fund tr {padding: 14px 0; border-bottom: 1px solid var(--line)} body #step5 .fund th, body #step5 .fund td {padding: 2px 0; border: 0} body #step5 .fund td[data-l]::before {content: attr(data-l) ' · '}}
+    html body dialog#pdfDialog p, html body dialog p {font-size: 16px !important}
+    /* Spacelog 포인트: 시안 버튼의 파랑 */
+    html:root:root {--accent: #0066cc; --point: #0066cc; --point-deep: #0066cc; --on-point: #fff; --pf-brand: #0066cc; --pf-mid: #e8f2fc; --pf-edge: #0066cc}
+    html:root:root[data-theme="dark"] {--accent: #4da3ff; --point: #4da3ff; --point-deep: #4da3ff; --on-point: #06182d; --pf-brand: #e9ebef; --pf-mid: #1c1e22; --pf-edge: #1c1e22}
+    @media (prefers-color-scheme: dark) {html:root:root:not([data-theme="light"]) {--accent: #4da3ff; --point: #4da3ff; --point-deep: #4da3ff; --on-point: #06182d; --pf-brand: #e9ebef; --pf-mid: #1c1e22; --pf-edge: #1c1e22}}
+    body .lnb-nav a.on, body .lnb-nav a:hover {color: var(--point-deep)}
+    body .btn:not(.ghost) {background: var(--point); color: var(--on-point)}
+    body .pf-frame .f-ic:hover, body .pf-frame .f-ic:focus-visible {border-color: var(--point)}
   </style>
+  <link rel="stylesheet" href="assets/css/lnb-sub.css">
+  <link rel="stylesheet" href="assets/css/type.css">
 </head>
 
 <body>
   <header class="lnb" id="lnb">
-    <a class="back" href="index.html#projects">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      <span data-ko="프로젝트로 돌아가기" data-en="Back to Projects">프로젝트로 돌아가기</span>
-    </a>
+    <div class="lnb-left">
+      <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Seonyi Shin</span></a>
+      <nav class="lnb-nav" aria-label="주요 메뉴">
+      <a href="about.html" data-ko="소개" data-en="About">소개</a>
+      <a href="resume.html" data-ko="이력서" data-en="Resume">이력서</a>
+      <a href="projects.html" data-ko="프로젝트" data-en="Projects">프로젝트</a>
+    </nav>
+    </div>
     <div class="lnb-controls">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드로 변경">
         <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M7.99996 1.3328V2.66624M7.99996 13.3338V14.6672M3.28604 3.28608L4.22612 4.22616M11.7737 11.7737L12.7138 12.7138M1.33276 8H2.6662M13.3337 8H14.6672M4.22612 11.7737L3.28604 12.7138M12.7138 3.28608L11.7737 4.22616M10.6668 8C10.6668 9.47288 9.47284 10.6669 7.99996 10.6669C6.52709 10.6669 5.33308 9.47288 5.33308 8C5.33308 6.52712 6.52709 5.33312 7.99996 5.33312C9.47284 5.33312 10.6668 6.52712 10.6668 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
+        <circle cx="8" cy="8" r="2.7" stroke="currentColor" stroke-width="1.5" />
+        <path d="M8 1.3v1.4M8 13.3v1.4M3.3 3.3l1 1M11.7 11.7l1 1M1.3 8h1.4M13.3 8h1.4M4.3 11.7l-1 1M12.7 3.3l-1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
         <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M13.5 9.4A5.8 5.8 0 0 1 6.6 2.5a5.8 5.8 0 1 0 6.9 6.9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
         </svg>
@@ -673,154 +808,29 @@
           <div><dt>팀</dt><dd>TWUO · 디자인 2명, 개발 2명</dd></div>
           <div><dt>역할</dt><dd>팀장 · 개발자와 소통하며 디자인 방향성 점검 · Design.md 및 디자인 에셋 제작 · 화면정의서 총 점검 및 핸드오프 스킬 · 소개 영상</dd></div>
           <div><dt>도구</dt><dd>Claude Design · Playwright · ffmpeg · Pillow</dd></div>
-          <div><dt>링크</dt><dd class="links"><a href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 보기</a><span class="note">GitHub: [확인 필요] 공개 가능한 링크 정리 중</span></dd></div>
+          <div><dt>링크</dt><dd class="links"><a href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 보기</a><a href="https://github.com/elvinleeys/space-log" target="_blank" rel="noopener">GitHub</a><button class="pdf-link" type="button" data-pdf-open aria-haspopup="dialog">PDF 포트폴리오 보기</button></dd></div>
         </dl>
-        <div class="hero-act"><button class="btn pdf-btn" type="button" data-pdf-open aria-haspopup="dialog">PDF 포트폴리오 바로가기</button></div>
       </div>
     </section>
 
-    <section class="video">
-      <div class="inner">
-        <img src="images/spacelog.webp" alt="Spacelog 소개 영상 마지막 장면: 쌓일수록 커지던 고민, 이제 한 곳에서 풀어요." style="width:100%;height:auto;border-radius:16px">
-        <p class="caption">소개 영상은 개인정보 검수 후 공개합니다. [확인 필요]</p>
-      </div>
-    </section>
 
     <section class="block" id="step1">
       <div class="inner">
         <p class="eyebrow">01 PROBLEM</p>
-        <h2 data-ko="문제" data-en="Problem">문제</h2>
-        <p class="sec-lead">저장해 둔 기록을 다시 꺼내 쓰지 못하는 불편을 데스크 리서치와 설문으로 확인했습니다. 아래는 그 배경과 문제 정리입니다.</p>
-      </div>
-    </section>
-
-    <section class="block" id="background">
-      <div class="inner">
-        <p class="eyebrow">01-1 BACKGROUND</p>
-        <h2 data-ko="어떤 저장/기록 도구가 필요할까?" data-en="What kind of saving and recording tool do we need?">어떤 저장/기록 도구가 필요할까?</h2>
-        <p class="sec-lead">저장 행동 사례, AI에 대한 불안, 저장·찾기 부담, 비슷한 서비스를 데스크 리서치로 먼저 확인했습니다.<br>설문에 앞서 어떤 문제를 풀 만한지 가늠하는 단계였습니다. <a href="https://docs.google.com/spreadsheets/d/1QZ75KyIvh2lTdETfw7P1wt_7igC_KWR_RnsvrznsgmY/edit?gid=781692551#gid=781692551" target="_blank" rel="noopener noreferrer">↘ 데스크 리서치 사례</a></p>
-        <div class="ins4" role="list" aria-label="조사에서 얻은 인사이트">
-          <div class="ins" role="listitem"><h4>일단 저장하고, 확인은 나중에</h4><p><b>트렌드 코리아 2027</b>에서는 이런 경향을 &lsquo;저장인류&rsquo;라고 부릅니다. 선택한 뒤 저장하는 게 아니라, 일단 저장한 뒤 나중에 확인하는 경향이 큽니다. 문제에서 본 설문 결과와 같은 방향입니다.</p><button type="button" class="ins-btn" data-step="1" aria-controls="bp1" aria-pressed="true"><small>STEP 1</small><span>저장 행동</span></button></div>
-          <div class="ins" role="listitem"><h4>AI에 맡기되, 내 기록 안에서만</h4><p>우려하면서도 AI에 쌓이는 기록은 늘고 있습니다. 그래서 챗봇은 내 기록 안에서만 답하고, AI가 읽지 않았으면 하는 그룹은 직접 체크해 제외할 수 있게 했습니다.</p><button type="button" class="ins-btn" data-step="2" aria-controls="bp2" aria-pressed="false"><small>STEP 2</small><span>AI 불안</span></button></div>
-          <div class="ins" role="listitem"><h4>우리는 과연 제대로 저장하고 있을까?</h4><p>저장은 쌓이는데 다시 열어 보는 일은 드뭅니다. 우리가 한 설문에서도 <b>36명 중 31명(86%)</b>이 저장한 자료를 못 찾거나 오래 걸린 적이 있었습니다. 저장 자체가 아니라, <b>저장한 뒤가 문제입니다.</b></p><button type="button" class="ins-btn" data-step="3" aria-controls="bp3" aria-pressed="false"><small>STEP 3</small><span>저장·찾기 부담</span></button></div>
-          <div class="ins" role="listitem"><h4>MCP만으로는 차별점이 아니다</h4><p>Readray, Readwise Reader, Craft, SupaSidebar, Google Workspace도 외부 AI 연결을 지원하고, 가장 널리 쓰는 기록 도구인 Obsidian도 공식 CLI와 커뮤니티 플러그인으로 연결할 수 있습니다. 그래서 Spacelog는 사용자의 저장 자료를 <b>PC 수집앱으로 담고, 챗봇과 MCP로 내 기록 안에서 찾는 흐름</b>에 초점을 두었습니다.</p><button type="button" class="ins-btn" data-step="4" aria-controls="bp4" aria-pressed="false"><small>STEP 4</small><span>비슷한 서비스</span></button></div>
-        </div>
-        <div class="ppanel" id="bp1" role="region" aria-label="STEP 1">
-          <h3 class="sub tight grp-h">일단 저장하고, 다시 보지 않는다</h3>
-        <div class="prow">
-          <div class="card pk"><p class="pk-cap">캐릿 · Z세대 스크린샷 127장 모음 (2024)</p><p class="pk-num word">북마크 대신 캡처</p><p class="pk-desc">인스타그램 북마크는 다시 보지 않아 캡처를 택하고, 하루 10건 이상 캡처한다는 응답도 많았어요. 스크린샷은 분류하지 않고 쌓아 둔다고 해요.</p></div>
-          <div class="card pk"><p class="pk-cap">빙엄턴대 스크린샷 연구 · 892명 7개 실험 (2026)</p><p class="pk-num word">저장해 두면, 오히려 덜 기억한다</p><p class="pk-desc">작품 이미지를 보며 스크린샷을 찍은 사람이, 보기만 한 사람보다 잘 기억하지 못했어요. 찍은 뒤 다시 확인하지 않을 때 이 현상이 반복됐어요. (ZDNet Korea·하이닥, 2026.08)</p></div>
-          <div class="card pk"><p class="pk-cap">셋로그 · 2초 영상 기록 앱 (2026)</p><p class="pk-num word">일단 찍어 두면, 정리는 자동으로</p><p class="pk-desc">매시간 2~3초씩 영상을 올려 두면 하루 브이로그가 자동으로 만들어지는 앱이에요. 2026년 5월 월 이용자는 약 778만 명으로 추정돼요. (뉴시스, 와이즈앱·리테일 추정)</p></div>
-        </div>
-        </div>
-        <div class="ppanel" id="bp2" role="region" aria-label="STEP 2" hidden>
-          <h3 class="sub tight grp-h">AI는 불안하지만, 기록은 AI에 쌓인다</h3>
-        <div class="prow">
-          <div class="card pk"><p class="pk-cap">AI 개인정보 침해 우려 · 20~60대 1,000명</p><p class="pk-num">90.2%</p><p class="pk-desc">&lsquo;일반 사람들&rsquo;의 권리 침해가 걱정된다는 응답이 90.2%, &lsquo;나 자신&rsquo;은 88.7%예요. (한국언론진흥재단, 2025)</p></div>
-          <div class="card pk"><p class="pk-cap">생성형 AI 이용자 1,682명</p><p class="pk-num">77.7%</p><p class="pk-desc">개인정보를 입력해 본 경험이 있어요. 고민·건강·가족관계 같은 사적 정보가 65.5%예요. (한국언론진흥재단, 2026)</p></div>
-          <div class="card pk"><p class="pk-cap">개인·기밀 정보 입력 · 12개국 2,600여 명</p><p class="pk-num">30%</p><p class="pk-desc">생성형 AI 이용자 30%가 개인·기밀 정보를 입력했는데, 84%는 입력한 데이터가 공개될까 우려했어요. (Cisco, 2024)</p></div>
-        </div>
-        </div>
-        <div class="ppanel" id="bp3" role="region" aria-label="STEP 3" hidden>
-          <h3 class="sub tight grp-h">저장은 쌓이는데, 찾기는 여전히 어렵다</h3>
-        <div class="prow">
-          <div class="card pk"><p class="pk-cap">GQ Korea · 스마트폰 용량 정리 (2026.07)</p><p class="pk-num word">&lsquo;나중에 봐야지&rsquo;가 쌓인다</p><p class="pk-desc">사진 한 장, 캡처 한 번, &lsquo;나중에 봐야지&rsquo; 하고 저장한 영상이 쌓여 어느 순간 저장 공간을 집어삼킨다고 진단해요.</p></div>
-          <div class="card pk"><p class="pk-cap">경향신문 · 사진 관리법 (2025.02)</p><p class="pk-num word">지우지도 못하고, 또 저장한다</p><p class="pk-desc">&lsquo;저장 공간이 부족합니다&rsquo; 알림이 반복돼도 쌓인 사진을 지우지 못하고, 결국 또 다른 저장 공간을 찾아 나서요.</p></div>
-          <div class="card pk"><p class="pk-cap">위키트리 · 갤러리 정리 기사</p><p class="pk-num word">수천~수만 장, 찾을 수가 없다</p><p class="pk-desc">카페 사진, 맛집 간판, 계좌번호·쿠폰 캡처까지 갤러리가 가득 차도 필요할 때 찾지 못해요. 폴더 분류는 지속하기 어렵다며 검색 기능 활용을 권해요.</p></div>
-        </div>
-        </div>
-        <div class="ppanel is-map" id="bp4" role="region" aria-label="STEP 4" hidden>
-          <h3 class="sub tight grp-h">비슷한 서비스 14곳을 비교했다</h3>
-        <p class="note">구분은 핵심, 기능 벤치마크, 현재 대안, 간접 순서로 나눴습니다. &lsquo;확인 필요·확인 못 함&rsquo;은 공개 자료에서 확인하지 못한 항목입니다.<br>4사분면에서 위쪽일수록 저장한 자료 안에서 질문에 답하고, 아래쪽일수록 태그·분류·요약에 그치거나 AI가 없는 서비스입니다.</p>
-        <div class="vbar">
-          <div class="seg" role="group" aria-label="보기 방식">
-            <button type="button" class="seg-b" data-view="list" aria-pressed="false">목록</button>
-            <button type="button" class="seg-b" data-view="map" aria-pressed="true">4사분면</button>
-          </div>
-          <div class="chips" role="group" aria-label="구분 필터">
-            <button type="button" class="chip" data-cat="" aria-pressed="true">전체</button>
-            <button type="button" class="chip" data-cat="핵심" aria-pressed="false">핵심</button>
-            <button type="button" class="chip" data-cat="기능 벤치마크" aria-pressed="false">기능 벤치마크</button>
-            <button type="button" class="chip" data-cat="현재 대안" aria-pressed="false">현재 대안</button>
-            <button type="button" class="chip" data-cat="간접" aria-pressed="false">간접</button>
-          </div>
-        </div>
-        <div id="cmpList" hidden>
-        <div class="tbl-wrap">
-          <table class="tbl wide">
-            <colgroup><col style="width:7%"><col style="width:11%"><col style="width:18%"><col style="width:17%"><col style="width:12%"><col style="width:23%"><col style="width:12%"></colgroup>
-            <thead><tr><th>구분</th><th>서비스</th><th>저장 방법</th><th>AI 질문·요약</th><th>외부 AI 연결 (MCP)</th><th>Spacelog와 다른 점</th><th>출처</th></tr></thead>
-            <tbody>
-              <tr data-cat="핵심" data-n="1" data-short="Gemini Notebook" data-x="5" data-y="9"><td data-label="구분">핵심</td><td data-label="서비스">Gemini Notebook (구 NotebookLM)</td><td data-label="저장 방법">PDF·문서·웹 URL·공개 YouTube·Google Drive 파일을 소스로 올리거나 가져옴. Gemini 앱의 Notebooks와 소스가 자동으로 동기화됨. 공식 브라우저 확장은 확인 못 함. 현재 탭·하이라이트를 노트북에 보내는 서드파티 확장은 Chrome 웹스토어에 다수</td><td data-label="AI 질문·요약">올린 소스 기반 채팅(인라인 인용), 요약, 오디오 개요. 클라우드 컴퓨터로 코드 실행(AI Ultra·Workspace 일부)</td><td data-label="외부 AI 연결 (MCP)">공식 MCP는 확인 못 함. 기업용(Gemini Notebook for business)에 공개 API 제공 (v1alpha, Preview)</td><td data-label="Spacelog와 다른 점">노트북마다 소스를 직접 추가해야 함. 평소 저장하는 곳에서 바로 담는 수집 도구는 확인 못 함. 이용자 3,000만 명·조직 60만 곳 이상(Google, 2026.07)</td><td class="src" data-label="출처"><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener noreferrer">구글 블로그</a><br><a href="https://support.google.com/gemininotebook/answer/16215270?hl=en" target="_blank" rel="noopener noreferrer">도움말</a></td></tr>
-              <tr data-cat="핵심" data-n="2" data-short="Google 생태계" data-x="5.2" data-y="8"><td data-label="구분">핵심</td><td data-label="서비스">Google 생태계 (Gemini in Chrome · Drive · Keep)</td><td data-label="저장 방법">Chrome·Drive·Keep·노트북에 각각 저장. Chrome의 Gemini는 현재 탭과 열린 탭 최대 10개를 읽음. 페이지 저장·하이라이트·노트북 전송은 공식 도움말에서 확인 못 함</td><td data-label="AI 질문·요약">Chrome: 현재 탭 질문·요약, 방문한 페이지 검색(개인 계정·기록 동기화 필요). Drive: 자연어 파일 검색(Workspace·Google AI 요금제). Keep: Gemini로 노트 찾기·저장</td><td data-label="외부 AI 연결 (MCP)">공식 Workspace MCP 서버 정식 제공(2026.11): Gmail·Drive·Docs·Sheets·Slides·Calendar·Chat·Tasks, Keep은 준비 중. Claude 등에서 OAuth로 연결. Gemini Notebook·Chrome용 공식 MCP는 확인 못 함</td><td data-label="Spacelog와 다른 점">저장·검색 기능이 Chrome·Drive·Keep·노트북으로 나뉘어 있음. 한곳에 모아 찾는 공식 기능은 확인 못 함</td><td class="src" data-label="출처"><a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html" target="_blank" rel="noopener noreferrer">Workspace 블로그</a><br><a href="https://support.google.com/chrome/answer/16283624?hl=en" target="_blank" rel="noopener noreferrer">Chrome 도움말</a></td></tr>
-              <tr data-cat="핵심" data-n="3" data-short="Readray" data-x="8" data-y="6.9"><td data-label="구분">핵심</td><td data-label="서비스">Readray (구 LilysAI)</td><td data-label="저장 방법">PC 브라우저 확장·데스크톱 앱(Mac·Windows), 모바일은 공유 버튼으로 라이브러리에 저장</td><td data-label="AI 질문·요약">핵심 포인트·보고서를 먼저 만들어 줌. 원본 자료 기준으로 답한다고 설명</td><td data-label="외부 AI 연결 (MCP)">공식 MCP 서버. ChatGPT·Claude·Claude Code·Codex 등에 연결해 내 라이브러리를 읽게 하고, 읽기 전용 또는 노트 생성까지 허용 범위를 고름. 공개 API는 확인 못 함</td><td data-label="Spacelog와 다른 점">읽는 순간 이해를 돕는 데 초점. Spacelog는 저장한 뒤 다시 찾는 데 초점, 분류 없는 내용 검색</td><td class="src" data-label="출처"><a href="https://readray.ai/en/" target="_blank" rel="noopener noreferrer">공식 사이트</a><br><a href="https://docs.readray.ai/en/mcp-server" target="_blank" rel="noopener noreferrer">MCP 문서</a></td></tr>
-              <tr data-cat="기능 벤치마크" data-n="4" data-short="mymind" data-x="5.6" data-y="5"><td data-label="구분">기능 벤치마크</td><td data-label="서비스">mymind</td><td data-label="저장 방법">브라우저 확장, 모바일 앱</td><td data-label="AI 질문·요약">저장물 AI 요약, PDF 분석·요약</td><td data-label="외부 AI 연결 (MCP)">공개 API (2026.07, 2차 자료). MCP는 확인 못 함</td><td data-label="Spacelog와 다른 점">이미지·시각 자료 중심, 영어, 유료</td><td class="src" data-label="출처"><a href="https://mymind.com/pricing" target="_blank" rel="noopener noreferrer">요금제 페이지</a></td></tr>
-              <tr data-cat="기능 벤치마크" data-n="5" data-short="Readwise Reader" data-x="7.2" data-y="5.2"><td data-label="구분">기능 벤치마크</td><td data-label="서비스">Readwise Reader</td><td data-label="저장 방법">브라우저 확장, 모바일 공유</td><td data-label="AI 질문·요약">AI 요약, 하이라이트 복습</td><td data-label="외부 AI 연결 (MCP)">공식 MCP (OAuth). Claude·ChatGPT 등에서 하이라이트·문서 검색</td><td data-label="Spacelog와 다른 점">읽기·하이라이트 중심, 영어, 유료</td><td class="src" data-label="출처"><a href="https://readwise.io/mcp" target="_blank" rel="noopener noreferrer">MCP 페이지</a></td></tr>
-              <tr data-cat="기능 벤치마크" data-n="6" data-short="Notion" data-x="6.2" data-y="7.4"><td data-label="구분">기능 벤치마크</td><td data-label="서비스">Notion</td><td data-label="저장 방법">웹 클리퍼, 직접 작성</td><td data-label="AI 질문·요약">Notion AI</td><td data-label="외부 AI 연결 (MCP)">공식 MCP 제공 (이번에 다시 확인하지 않음)</td><td data-label="Spacelog와 다른 점">공유 스페이스 같은 함께 쓰는 공간을 참고하는 서비스. 저장보다 작성·정리 도구라 저장할 때 분류·정리 부담이 있음</td><td class="src" data-label="출처"><a href="https://www.notion.com" target="_blank" rel="noopener noreferrer">공식 사이트</a></td></tr>
-              <tr data-cat="기능 벤치마크" data-n="7" data-short="Craft" data-x="5.8" data-y="6.6"><td data-label="구분">기능 벤치마크</td><td data-label="서비스">Craft</td><td data-label="저장 방법">웹 클리퍼, Email to Craft</td><td data-label="AI 질문·요약">Craft Assistant (지식베이스 전체 검색)</td><td data-label="외부 AI 연결 (MCP)">공식 MCP. ChatGPT·Claude 구독으로 바로 연결</td><td data-label="Spacelog와 다른 점">문서·노트 작성이 중심인 도구지만, 웹 클리퍼와 Email to Craft로 수집도 되고 Assistant가 지식베이스 전체를 검색해 기능은 Spacelog와 가깝습니다. 수집이 중심이 아니라는 점이 다르며, PC에서 작업 화면 그대로 끌어다 담는 수집앱은 공식 자료에서 확인 못 함</td><td class="src" data-label="출처"><a href="https://support.craft.do/en/ai-assistant" target="_blank" rel="noopener noreferrer">공식 도움말</a><br><a href="https://support.craft.do/en/integrate/mcp" target="_blank" rel="noopener noreferrer">MCP 도움말</a></td></tr>
-              <tr data-cat="기능 벤치마크" data-n="8" data-short="Obsidian" data-x="7.5" data-y="2.4"><td data-label="구분">기능 벤치마크</td><td data-label="서비스">Obsidian</td><td data-label="저장 방법">공식 Web Clipper(무료·오픈소스, 주요 브라우저 지원)로 웹 페이지를 내 보관함의 Markdown 파일로 저장. 템플릿·하이라이트, 직접 작성</td><td data-label="AI 질문·요약">공식 AI 질문·요약 기능은 공식 사이트·도움말·변경 내역에서 확인 못 함. 커뮤니티 플러그인으로 보완</td><td data-label="외부 AI 연결 (MCP)">공식 MCP는 확인 못 함. 공식 CLI가 에이전트 도구의 보관함 접근용으로 안내됨(앱 실행 필요). 커뮤니티 플러그인으로 MCP 연결</td><td data-label="Spacelog와 다른 점">기록 저장이라고 하면 가장 먼저 떠오르는 도구라 기능 벤치마크로 올렸습니다. 노트가 로컬 Markdown 파일로 남고 클리퍼·검색·플러그인이 갖춰져 있어 저장 기능의 기준이 됩니다. 반면 AI 검색과 외부 AI 연결은 직접 설정해야 합니다. 팀 내 이탈 사례: 연결을 수동으로 해야 해서 결국 안 쓰게 됨. 개인 사용 무료, 동기화 월 $4(연 결제)·퍼블리시 월 $8(연 결제)</td><td class="src" data-label="출처"><a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">공식 사이트</a> · <a href="https://obsidian.md/clipper" target="_blank" rel="noopener noreferrer">Web Clipper</a> · <a href="https://obsidian.md/cli" target="_blank" rel="noopener noreferrer">CLI</a> · <a href="https://obsidian.md/pricing" target="_blank" rel="noopener noreferrer">가격</a></td></tr>
-              <tr data-cat="현재 대안" data-n="9" data-short="카카오톡" data-x="5" data-y="1"><td data-label="구분">현재 대안</td><td data-label="서비스">카카오톡 나에게 보내기</td><td data-label="저장 방법">공유 → 나와의 채팅. 링크는 제목·썸네일 카드로 표시</td><td data-label="AI 질문·요약">없음</td><td data-label="외부 AI 연결 (MCP)">없음</td><td data-label="Spacelog와 다른 점">구조적 정리 기능이 없음. Spacelog는 내용 색인·챗봇으로 찾기</td><td class="src" data-label="출처"><a href="https://www.kakaocorp.com/page/detail/8643" target="_blank" rel="noopener noreferrer">카카오 소식</a></td></tr>
-              <tr data-cat="현재 대안" data-n="10" data-short="PC 캡처" data-x="8.5" data-y="1"><td data-label="구분">현재 대안</td><td data-label="서비스">PC 캡처 (화면 캡처 단축키)</td><td data-label="저장 방법">단축키로 전체 화면이나 영역을 캡처해 이미지 파일로 저장. 별도 분류 없이 폴더에 쌓임</td><td data-label="AI 질문·요약">기본 캡처 기능에는 없음. 윈도우 리콜처럼 OS가 화면을 저장해 두고 검색하게 하는 기능은 별도(코파일럿+ PC)</td><td data-label="외부 AI 연결 (MCP)">해당 없음</td><td data-label="Spacelog와 다른 점">쌓아 두고 다시 보지 않는 경향이 있음(Z세대 스크린샷 사례). Spacelog는 저장한 기록을 그룹으로 모으고 챗봇으로 찾음</td><td class="src" data-label="출처"><a href="https://www.careet.net/1374" target="_blank" rel="noopener noreferrer">캐릿</a><br><a href="https://www.itworld.co.kr/article/3971549/" target="_blank" rel="noopener noreferrer">ITWorld</a></td></tr>
-              <tr data-cat="현재 대안" data-n="11" data-short="모바일 스크린샷" data-x="1.5" data-y="1.4"><td data-label="구분">현재 대안</td><td data-label="서비스">모바일 스크린샷</td><td data-label="저장 방법">기기 버튼으로 화면을 캡처하면 갤러리에 이미지로 저장됨. 맛집·쿠폰·계좌번호 같은 정보도 사진처럼 쌓임</td><td data-label="AI 질문·요약">기본 캡처 기능에는 없음</td><td data-label="외부 AI 연결 (MCP)">해당 없음</td><td data-label="Spacelog와 다른 점">갤러리가 수천~수만 장으로 차도 필요할 때 찾지 못하고, 폴더 분류는 이어가기 어려움(위키트리). Spacelog는 PC 수집앱에서 바로 담고 챗봇으로 찾음</td><td class="src" data-label="출처"><a href="https://www.careet.net/1374" target="_blank" rel="noopener noreferrer">캐릿</a><br><a href="https://www.wikitree.co.kr/articles/1160201" target="_blank" rel="noopener noreferrer">위키트리</a></td></tr>
-              <tr data-cat="간접" data-n="12" data-short="아이데온" data-x="4.2" data-y="5.4"><td data-label="구분">간접</td><td data-label="서비스">아이데온 (IDEON)</td><td data-label="저장 방법">모바일 앱(iOS·Android)에 링크·스크린샷을 카톡 ‘나에게 보내기’처럼 던져 저장. PC는 크롬 확장 프로그램으로 현재 탭을 한 번에 저장</td><td data-label="AI 질문·요약">AI가 요약·분류·태그를 자동으로 붙이고, 임시 저장한 글은 주 1회 알려 줌(‘소장’하지 않으면 자동 삭제). 크롬 확장은 키워드 검색. 저장한 내용에 AI에게 질문하는 기능은 확인 못 함</td><td data-label="외부 AI 연결 (MCP)">확인 못 함</td><td data-label="Spacelog와 다른 점">개발자가 직접 만든 모바일 중심 앱. PC는 크롬 확장뿐이고 규모가 작음(확장 이용자 57명). Spacelog는 PC 수집앱(설문 PC 83%)과 챗봇·MCP 찾기</td><td class="src" data-label="출처"><a href="https://apps.apple.com/kr/app/id6739609032" target="_blank" rel="noopener noreferrer">앱스토어</a><br><a href="https://chromewebstore.google.com/detail/ideon-extension/hkkhgapighbkejmjkffgmdajccfioidi" target="_blank" rel="noopener noreferrer">크롬 웹스토어</a><br><a href="https://nomadcoders.co/community/thread/10904" target="_blank" rel="noopener noreferrer">개발자 글</a></td></tr>
-              <tr data-cat="간접" data-n="13" data-short="SupaSidebar" data-x="9" data-y="3.4"><td data-label="구분">간접</td><td data-label="서비스">SupaSidebar</td><td data-label="저장 방법">탭·북마크·파일·앱을 사이드바에</td><td data-label="AI 질문·요약">AI 태깅 (소개 글 기준)</td><td data-label="외부 AI 연결 (MCP)">MCP 지원 (사이드바 검색·링크 열기)</td><td data-label="Spacelog와 다른 점">탭·북마크 정리 도구. 저장물 내용 색인과 AI 답변은 없음</td><td class="src" data-label="출처"><a href="https://supasidebar.com/whats-next" target="_blank" rel="noopener noreferrer">공식 사이트</a></td></tr>
-              <tr data-cat="간접" data-n="14" data-short="킵콘" data-x="1.5" data-y="5.2"><td data-label="구분">간접</td><td data-label="서비스">킵콘 (Keepcon)</td><td data-label="저장 방법">모바일 공유 버튼</td><td data-label="AI 질문·요약">영상 요약, 관심사 추천</td><td data-label="외부 AI 연결 (MCP)">확인 못 함</td><td data-label="Spacelog와 다른 점">맛집·여행 영상과 위치 추출 중심. Spacelog는 교육 자료(강의·실습·아티클)</td><td class="src" data-label="출처"><a href="https://apps.apple.com/kr/app/id6749855001" target="_blank" rel="noopener noreferrer">앱스토어</a></td></tr>
-</tbody>
-          </table>
-        </div>
-        </div>
-        <div id="cmpMap">
-          <div class="qmap">
-            <div class="qm-area" id="qmArea" role="img" aria-label="비슷한 서비스 위치도: 가로는 자료를 담는 곳(모바일 중심 또는 PC에서 바로 담기), 세로는 AI가 하는 일의 깊이">
-              <span class="qm-ql tl">모바일 중심 · AI가 질문에 답함</span><span class="qm-ql tr">PC에서 담기 · AI가 질문에 답함</span>
-              <span class="qm-ql bl">모바일 중심 · 분류·요약까지</span><span class="qm-ql br">PC에서 담기 · 분류·요약까지</span>
-            </div>
-          </div>
-          <ol class="qm-legend" id="qmLegend"></ol>
-        </div>
-        <div class="cc-col" id="ccCol">
-          <p class="cc-cap">서비스별 상세 · 눌러서 펼쳐 보기</p>
-          <div class="cc-list" id="ccList" role="region" aria-label="서비스별 상세 카드 목록" tabindex="0"></div>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="problem">
-      <div class="inner">
-        <p class="eyebrow">01-2 PROBLEM</p>
         <h2 data-ko="저장은 잘하는데, 꺼내진 못한다" data-en="We save well, but can't get things back out">저장은 잘하는데, 꺼내진 못한다</h2>
-        <p class="sec-lead">자료, 파일, 아티클, 프롬프트, 회의 기록 등 한꺼번에 쌓입니다.<br>과제나 업무, 새 프로젝트를 시작할 때 저장해 둔 자료를 다시 찾아야 하지만, 저장하는 곳이 흩어져 있습니다.</p>
-        <div class="ptabs" role="tablist" aria-label="문제 살펴보기">
-          <button type="button" class="ptab" role="tab" id="pt1" aria-controls="pp1" aria-selected="true" tabindex="0"><small>STEP 1</small><span>사용자 행동</span></button>
-          <button type="button" class="ptab" role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1"><small>STEP 2</small><span>기존의 한계</span></button>
-          <button type="button" class="ptab" role="tab" id="pt3" aria-controls="pp3" aria-selected="false" tabindex="-1"><small>STEP 3</small><span>대안 검토</span></button>
+        <p class="sec-lead">저장해 둔 기록을 다시 꺼내 쓰지 못하는 불편을 36명 설문으로 확인했습니다.</p>
+        <div class="sm3">
+          <div class="sm-card"><h3 class="sm-title">저장해 둬도 못 찾는다</h3><p class="sm-num">86%</p><p class="sm-desc">못 찾거나 오래 걸린 적 있음<span>36명 중 31명</span></p></div>
+          <div class="sm-card"><h3 class="sm-title">저장하고, 다시 열지 않는다</h3><p class="sm-num">94%</p><p class="sm-desc">최근 일주일 거의 안 열었거나 일부만 엶<span>36명 중 34명</span></p></div>
+          <div class="sm-card"><h3 class="sm-title">AI를 쓸 때도 저장 자료를 찾는다</h3><p class="sm-num">58%</p><p class="sm-desc">저장 자료를 찾아 AI에 붙인 적 있음<span>36명 중 21명</span></p></div>
         </div>
-        <div class="ppanel" id="pp1" role="tabpanel" aria-labelledby="pt1">
-          <h3 class="sub tight grp-h">저장해 둔 자료를 못 찾는다</h3>
-          <div class="prow">
-          <div class="card pk"><p class="pk-cap">36명 중 31명</p><p class="pk-num">86%</p><p class="pk-desc">저장해 둔 자료를 못 찾거나 오래 걸린 적이 있어요.</p><div class="pbar-stack" role="img" aria-label="못 찾거나 오래 걸린 정도"><span class="ps ps-a" style="flex:13"></span><span class="ps ps-b" style="flex:18"></span><span class="ps ps-c" style="flex:5"></span></div><ul class="pleg"><li><span class="pl"><i class="ps-a"></i>3번 이상</span><span class="pv">13명 · 36%</span></li><li><span class="pl"><i class="ps-b"></i>1~2번</span><span class="pv">18명 · 50%</span></li><li><span class="pl"><i class="ps-c"></i>없음</span><span class="pv">5명 · 14%</span></li></ul></div>
-          <div class="card pe"><p class="pe-q">못 찾은 가장 큰 이유 · 31명 응답</p><p class="pe-t">너무 많고, 어디 뒀는지 모른다</p><div class="pitems"><div class="pitem"><div class="pi-h"><p class="pi-l">저장한 게 너무 많아서</p><p class="pi-v"><b>52%</b><span>16명</span></p></div><div class="ptrack" role="img" aria-label="52%, 16명"><span class="pf" style="width:52%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">어디에 저장했는지 기억나지 않아서</p><p class="pi-v"><b>39%</b><span>12명</span></p></div><div class="ptrack" role="img" aria-label="39%, 12명"><span class="pf" style="width:39%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">제목이나 키워드가 기억나지 않아서</p><p class="pi-v"><b>10%</b><span>3명</span></p></div><div class="ptrack" role="img" aria-label="10%, 3명"><span class="pf" style="width:10%"></span></div></div></div></div>
-          </div>
-        <div class="pins"><p class="pins-l">니즈 확인</p><div class="pins-grid pins-top"><div><h4 class="pins-h">저장해둔 자료를 찾기 어렵지만 끝까지 찾았다</h4><div class="pins-list"><p class="pins-cap">못 찾았을 때 어떻게 했나 · 31명 응답</p><ul><li><b>24명</b><span>끝까지 찾았다 (77%)</span></li><li><b>5명</b><span>인터넷에서 다시 검색했다 (16%)</span></li><li><b>2명</b><span>포기했다 (6%)</span></li></ul></div></div><div class="pins-find"><p class="pf-q">우리가 어떻게 더 쉽게 찾게 도울까?</p><ul class="pf-mvp"><li><span class="ptag pins-mvp">MVP1 검색 경험</span><p>내용 준비 중</p></li><li><span class="ptag pins-mvp">MVP1 챗봇 가이드</span><p>내용 준비 중</p></li><li><span class="ptag pins-mvp">MVP1 기록 간 연결 강화</span><p>내용 준비 중</p></li></ul></div></div></div>
+        <div class="sm4">
+          <div class="sm-fact"><p class="sm-label">니즈</p><p class="sm-big">77%</p><p class="sm-text">못 찾아도 <b>끝까지 찾았다</b> (31명 중 24명)</p></div>
+          <div class="sm-fact"><p class="sm-label">악순환</p><p class="sm-big">72%</p><p class="sm-text">잊고 <b>다시 검색·저장</b>했다 (36명 중 26명)</p></div>
+          <div class="sm-fact"><p class="sm-label">AI 사용 여부</p><p class="sm-big">86 · 87%</p><p class="sm-text">AI를 <b>써도, 안 써도</b> 똑같이 못 찾았다</p></div>
+          <div class="sm-fact"><p class="sm-label">모아 보기</p><p class="sm-big">12명</p><p class="sm-text">모아 본 16명 중 12명이 <b>어려웠다</b></p></div>
         </div>
-        <div class="ppanel" id="pp2" role="tabpanel" aria-labelledby="pt2" hidden>
-          <h3 class="sub tight grp-h">흩어져 쌓이고, 다시 열지 않고, 또 저장한다</h3>
-          <div class="prow">
-          <div class="card pk"><p class="pk-cap">36명 중 34명</p><p class="pk-num">94%</p><p class="pk-desc">최근 일주일 저장한 자료를 거의 안 열었거나 일부만 열었어요.</p><div class="pbar-stack" role="img" aria-label="최근 일주일 동안 다시 열어 본 정도"><span class="ps ps-a" style="flex:14"></span><span class="ps ps-b" style="flex:20"></span><span class="ps ps-c" style="flex:2"></span></div><ul class="pleg"><li><span class="pl"><i class="ps-a"></i>거의 없다</span><span class="pv">14명 · 39%</span></li><li><span class="pl"><i class="ps-b"></i>일부</span><span class="pv">20명 · 56%</span></li><li><span class="pl"><i class="ps-c"></i>절반 이상</span><span class="pv">2명 · 6%</span></li></ul></div>
-          <div class="card pe pe-wide"><p class="pe-q">최근 한 달 저장한 곳 · 복수 선택, 36명</p><p class="pe-t">한 사람이 여러 곳에 나눠 저장한다</p><div class="pitems pitems-2"><div class="pitem"><div class="pi-h"><p class="pi-l">카카오톡 나에게</p><p class="pi-v"><b>81%</b><span>29명</span></p></div><div class="ptrack" role="img" aria-label="81%, 29명"><span class="pf hi" style="width:81%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">SNS 저장</p><p class="pi-v"><b>64%</b><span>23명</span></p></div><div class="ptrack" role="img" aria-label="64%, 23명"><span class="pf hi" style="width:64%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">스크린샷</p><p class="pi-v"><b>58%</b><span>21명</span></p></div><div class="ptrack" role="img" aria-label="58%, 21명"><span class="pf hi" style="width:58%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">노션</p><p class="pi-v"><b>53%</b><span>19명</span></p></div><div class="ptrack" role="img" aria-label="53%, 19명"><span class="pf hi" style="width:53%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">메모 앱</p><p class="pi-v"><b>31%</b><span>11명</span></p></div><div class="ptrack" role="img" aria-label="31%, 11명"><span class="pf" style="width:31%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">PC 폴더·클라우드</p><p class="pi-v"><b>31%</b><span>11명</span></p></div><div class="ptrack" role="img" aria-label="31%, 11명"><span class="pf" style="width:31%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">브라우저 북마크</p><p class="pi-v"><b>28%</b><span>10명</span></p></div><div class="ptrack" role="img" aria-label="28%, 10명"><span class="pf" style="width:28%"></span></div></div><div class="pitem"><div class="pi-h"><p class="pi-l">슬랙·디스코드</p><p class="pi-v"><b>11%</b><span>4명</span></p></div><div class="ptrack" role="img" aria-label="11%, 4명"><span class="pf" style="width:11%"></span></div></div></div><p class="pe-etc"><b>기타 각 1명</b> — 팀즈 나와의 채팅, ChatGPT, supasidebar, craft</p></div>
-          </div>
-        <div class="pins"><p class="pins-l">인사이트</p><div class="pins-grid pins-top"><div><h4 class="pins-h">잊고, 다시 검색하고, 또 저장한다</h4><p class="pins-sub">36명 중 <b>26명(72%)</b>이 저장한 걸 잊고 다시 검색하거나 다시 저장한 적이 있어요. <br> 못 찾으면 같은 자료를 또 찾고 또 저장하는 악순환입니다.</p><div class="pins-list pins-gap"><p class="pins-cap">저장한 걸 잊고 다시 검색하거나 저장한 적 · 36명 응답</p><ul><li><b>23명</b><span>1~2번 있다 (64%)</span></li><li><b>3명</b><span>3번 이상 있다 (8%)</span></li><li><b>9명</b><span>없다 (25%)</span></li><li><b>1명</b><span>잘 모르겠다 (3%)</span></li></ul></div></div><div class="pins-find"><p class="pf-q">우리는 어떻게 같은 자료를 또 찾고 또 저장하지 않게 도울까?</p><ul class="pf-mvp"><li><span class="ptag pins-mvp">MVP1 분류</span><p>내용 준비 중</p></li><li><span class="ptag pins-mvp">MVP1 트래킹</span><p>내용 준비 중</p></li></ul></div></div></div>
-        </div>
-        <div class="ppanel" id="pp3" role="tabpanel" aria-labelledby="pt3" hidden>
-          <h3 class="sub tight grp-h">AI 도구를 써도 자료는 여전히 흩어져 있다</h3>
-          <div class="prow">
-          <div class="card pk"><p class="pk-cap">36명 중 21명</p><p class="pk-num">58%</p><p class="pk-desc">AI에게 일을 맡기며 저장해 둔 자료를 찾아 붙인 적이 있어요.</p><div class="pbar-stack" role="img" aria-label="AI에 저장해 둔 자료를 찾아 붙인 횟수"><span class="ps ps-a" style="flex:12"></span><span class="ps ps-b" style="flex:9"></span><span class="ps ps-c" style="flex:15"></span></div><ul class="pleg"><li><span class="pl"><i class="ps-a"></i>3번 이상</span><span class="pv">12명 · 33%</span></li><li><span class="pl"><i class="ps-b"></i>1~2번</span><span class="pv">9명 · 25%</span></li><li><span class="pl"><i class="ps-c"></i>없음</span><span class="pv">15명 · 42%</span></li></ul></div>
-          <div class="card pe"><p class="pe-q">저장해 둔 자료를 못 찾거나 오래 걸린 적이 있다</p><p class="pe-t">AI를 써도, 안 써도 똑같이 못 찾는다</p><ul class="pkey"><li><i class="ps-a"></i>AI에 붙여 본 사람 (21명)</li><li><i class="ps-b"></i>붙인 적 없는 사람 (15명)</li></ul><div class="pcmps"><div class="pcmp"><p class="pcmp-n">한 번이라도</p><div class="pcmp-r"><div class="ptrack" role="img" aria-label="86%, 18명"><span class="pf hi" style="width:86%"></span></div><p class="pi-v"><b>86%</b><span>18명</span></p></div><div class="pcmp-r"><div class="ptrack" role="img" aria-label="87%, 13명"><span class="pf " style="width:87%"></span></div><p class="pi-v"><b>87%</b><span>13명</span></p></div></div><div class="pcmp"><p class="pcmp-n">3번 이상</p><div class="pcmp-r"><div class="ptrack" role="img" aria-label="43%, 9명"><span class="pf hi" style="width:43%"></span></div><p class="pi-v"><b>43%</b><span>9명</span></p></div><div class="pcmp-r"><div class="ptrack" role="img" aria-label="27%, 4명"><span class="pf " style="width:27%"></span></div><p class="pi-v"><b>27%</b><span>4명</span></p></div></div></div></div>
-          </div>
-        <div class="pins"><p class="pins-l">인사이트<span class="ptag pins-mvp">MVP1 AI 함께 볼 기록 추천</span></p><div class="pins-row"><h4>모아서 본 사람 대부분이 AI 사용자</h4><p>자료를 모아서 본 적 있는 16명 중 15명이 AI 사용자였고, 그중 12명이 모아 보기 어려웠다고 답했어요.</p></div><div class="pins-grid"><div class="pins-list"><p class="pins-cap">어려웠던 점 · 복수 선택</p><ul><li><b>6명</b><span>다시 가져오고 분류·정리하는 게 번거로웠다</span></li><li><b>5명</b><span>여러 앱·사이트·화면을 오가야 했다</span></li><li><b>4명</b><span>관련 기록이 어디 있는지 찾기 어려웠다</span></li></ul></div><div class="pins-find"><span class="ptag">인사이트 발견</span><p class="pf-q">우리 서비스는 어떻게 더 잘 모아서 보여줄까?</p><span class="ptag pf-ev">근거 발견</span><p>어려움이 없다고 답한 3명 중 2명은 ChatGPT·supasidebar·craft처럼 AI·전용 도구를 저장 장소로 쓰고, 최근 한 달 동안 자료를 못 찾은 적이 없었어요.</p><small>자료를 한곳에 모으면 어려움이 줄 수 있다는 단서입니다. (방향만 참고)</small></div></div></div>
-        </div>
-        <p class="note">설문 2026-11-26 · 응답 36명 · 과제 참가 39명 (출처: 팀 PRD)<br>비율은 소수점 첫째 자리에서 반올림해 합이 100%가 아닐 수 있습니다.</p>
+        <div class="decision need"><p>그래도 못 찾았던 31명 중 <b>24명(77%)은 끝까지 찾았습니다.</b> 찾으려는 니즈는 분명했고, 설문을 통해 AI를 써도 원하는 기록을 찾기 힘든 사용자들에게 더 쉽게 모아 보여 주는 것이 필요하다는 인사이트를 발견했습니다.</p></div>
       </div>
     </section>
 
@@ -828,25 +838,17 @@
       <div class="inner">
         <p class="eyebrow">02 ROLE &amp; DECISIONS</p>
         <h2 data-ko="내 역할과 판단" data-en="My role and decisions">내 역할과 판단</h2>
-        <p class="sec-lead">팀장으로 맡은 일은 아래와 같습니다. 내가 직접 내린 결정과 그 이유는 [확인 필요] 팀이 함께 정한 것과 구분해 새로 정리할 예정입니다.</p>
-        <div class="decision">
-          <h3>내가 맡은 일</h3>
-          <ul>
-            <li>팀장 · 디자인 2명, 개발 2명 팀 운영</li>
-            <li>개발자와 소통하며 디자인 방향성 점검</li>
-            <li>Design.md 및 디자인 에셋 제작</li>
-            <li>화면정의서 총 점검 및 핸드오프 스킬</li>
-            <li>소개 영상 제작</li>
-          </ul>
-          <p>내가 직접 내린 결정과 이유: [확인 필요]</p>
+        <div class="sm3">
+          <div class="sm-card"><h4 class="sm-title">시안 A를 발전시킨다</h4><p class="sm-key">22 / 39명</p><p class="sm-desc">A/B 테스트에서 A를 더 많이 골랐고, B의 장점을 더했습니다.</p></div>
+          <div class="sm-card"><h4 class="sm-title">AI 추천은 상세에서</h4><p class="sm-key">1순위</p><p class="sm-desc">네 가지 프로토타입을 비교했고, 저장 창 추천은 2순위입니다.</p></div>
+          <div class="sm-card"><h4 class="sm-title">색은 최소한으로</h4><p class="sm-key">눈이 편하게</p><p class="sm-desc">A/B 테스트 결론을 반영했습니다.</p></div>
         </div>
-      </div>
-    </section>
+        <dl class="sm-list">
+          <div><dt>그 밖의 결정</dt><dd>챗봇 FAQ 등록 · 리스트·보기 모드 전환 · Design.md와 에셋 스타일 제작</dd></div>
+          <div><dt>맡은 일</dt><dd>팀장(디자인 2명, 개발 2명) · 디자인팀과 개발팀의 의견 조율 · 디자인 방향성 점검 · Design.md와 에셋 제작 · 화면정의서 총 점검과 핸드오프 스킬 · 소개 영상</dd></div>
+        </dl>
 
-    <section class="block" id="docs">
-      <div class="inner">
-        <p class="eyebrow">02-1 TEAM &amp; DOCS</p>
-        <h2 data-ko="기능 담당과 화면정의서" data-en="Feature owners and the screen specification">기능 담당과 화면정의서</h2>
+        <h3 id="docs" class="sub role-sub" data-ko="기능 담당과 화면정의서" data-en="Feature owners and the screen specification">기능 담당과 화면정의서</h3>
         <p class="sec-lead">디자이너 2명(신선이, 팀원)이 기능·화면별로 나눠 맡았습니다. 화면정의서는 초안을 팀원이 작성한 후 총 검토를 맡는 방식으로 함께 작업했습니다.</p>
         <div class="toggles" role="group" aria-label="자료 보기">
           <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelOwner" data-target="panelOwner">기능 담당 구분</button>
@@ -928,31 +930,13 @@
       </div>
     </section>
 
-    <section class="block" id="handoff">
-      <div class="inner">
-        <p class="eyebrow">02-2 HANDOFF SKILL</p>
-        <h2 data-ko="Claude Design 결과를 팀 규칙에 맞춰 다시 확인하는 스킬" data-en="A skill that re-checks Claude Design output against team rules">Claude Design 결과를 팀 규칙에 맞춰 다시 확인하는 스킬</h2>
-        <p class="sec-lead">Claude Design이 만든 시안과 화면정의서를 그대로 쓰면 파일 이름, 캡처, 규칙이 어긋납니다. 이를 팀 규칙에 맞춰 점검하는 <code>/def</code> 스킬을 만들어 요청부터 점검까지 같은 순서로 하게 했습니다.</p>
-        <div class="flow">
-          <div class="card"><code>start</code><h3>준비</h3><p>담당 화면과 &lsquo;정의서 작업 목록&rsquo;에서 바꿀 화면을 고르고, 브랜치와 이슈를 정합니다.</p></div>
-          <div class="card"><code>ask</code><h3>요청</h3><p>&lsquo;이전 → 현재&rsquo;와 근거를 채운 Claude Design 요청문을 만듭니다.</p></div>
-          <div class="card"><code>check</code><h3>점검</h3><p>받은 파일을 점검표로 확인해 규칙 위반과 빠진 수정을 먼저 찾습니다.</p></div>
-        </div>
-        <p class="note">실제 적용: 캡처 107장, 에셋, design.md, 화면정의서를 점검해 규칙 위반 4건을 찾아 고친 뒤 저장소에 반영했습니다.</p>
-      </div>
-    </section>
-
     <section class="block" id="step3">
       <div class="inner">
         <p class="eyebrow">03 PROCESS</p>
         <h2 data-ko="과정" data-en="Process">과정</h2>
         <p class="sec-lead">설문과 A/B 시안으로 방향을 정하고, 핵심 흐름을 화면으로 풀어 디자인 시스템까지 정리했습니다.</p>
         <div class="decision">
-          <h3>사용한 도구</h3>
-          <ul>
-            <li>Claude Design · Playwright · ffmpeg · Pillow</li>
-          </ul>
-          <p>AI가 한 일과 내가 정한 일의 구분: [확인 필요]</p>
+          <p>Claude Design이 만든 시안과 화면정의서는 /def 스킬과 점검표로 직접 확인해 고쳤습니다. 행성과 우주인 캐릭터는 ChatGPT로 이미지를 생성해 에셋으로 정리했습니다.</p>
         </div>
       </div>
     </section>
@@ -961,10 +945,12 @@
       <div class="inner">
         <p class="eyebrow">03-1 DESIGN CONCEPT</p>
         <h2 data-ko="모두에게 자기만의 우주가 있다" data-en="Everyone has a universe of their own">모두에게 자기만의 우주가 있다</h2>
-        <p class="sec-lead">기록 하나하나가 별이 되고, 그룹은 행성이 됩니다. <br> 저장은 바탕화면의 우주인에게 끌어다 놓기만 하면 끝나고, 찾을 땐 List와 Space 두 가지 화면과 AI로 찾습니다.</p>
-        <h3 class="sub tight grp-h">왜 우주였을까</h3>
-        <p class="sec-lead">&lsquo;헤맨 만큼 내 땅&rsquo;이라는 말, 많이 들어보셨나요? <br> 기록하고 증명하는 것이 당연해진 지금, 우리에게 가장 중요한 기록은 무엇일까요? <br> 나는 무엇을 기록하고 있는지 계속해서 돌아보는 공간으로 Spacelog의 기록 세계 제안했습니다.</p>
-        <div class="vwrap" id="vwrap">
+        <p class="sec-lead">기록은 별, 그룹은 행성이 됩니다. 우주인에게 끌어다 놓아 저장하고, List·Space 화면과 AI로 찾습니다.</p>
+        <div class="cols2">
+          <div class="cols2-l">
+            <h3 class="sub tight grp-h">왜 우주였을까</h3>
+        <p class="sec-lead">내가 무엇을 기록하고 있는지 계속 돌아보는 공간이 되도록 우주 공간을 컨셉으로 잡았습니다.</p>
+            <div class="vwrap" id="vwrap">
           <div class="pv-bar">
             <div class="pv-seg" role="group" aria-label="보기 방식 바꾸기">
               <button type="button" class="pv-b" data-v="List" aria-pressed="true">List</button>
@@ -977,32 +963,59 @@
             <button type="button" class="pv-load" id="pvLoad">실제 화면 불러오기 <small>약 22MB</small></button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="block" id="process">
-      <div class="inner">
-        <p class="eyebrow">03-2 PROCESS</p>
-        <h2 style="white-space: pre-line" data-ko="설문으로 타겟을 정하고,&#10;A/B 시안을 비교해 방향을 정했습니다" data-en="We set the target with a survey and&#10;chose a direction by comparing A/B drafts">설문으로 타겟을 정하고,
-A/B 시안을 비교해 방향을 정했습니다</h2>
-        <p class="sec-lead">시안 A는 초기 space 모드를 제안했던 시안 B에서 space 모드를 디벨롭하고 list 모드를 추가 제안한 시안입니다.<br>방향성 점검과 구체적인 변경은 디자인 팀원과 개발자 두 분의 의견을 들으면서 통합해 나갔습니다.</p>
-        <div class="toggles" role="group" aria-label="설문 자료 보기">
-          <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelSurvey" data-target="panelSurvey">설문 페이지 보러가기</button>
-          <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelResult" data-target="panelResult">설문 결과 보러가기</button>
+          </div>
+          <div class="cols2-r">
+            <h3 class="sub role-sub" style="white-space: pre-line" data-ko="설문으로 타겟을 정하고,&#10;A/B 시안을 비교해 방향을 정했습니다" data-en="We set the target with a survey and&#10;chose a direction by comparing A/B drafts">설문으로 타겟을 정하고,
+A/B 시안을 비교해 방향을 정했습니다</h3>
+            <p class="sec-lead">시안 B의 Space 모드를 발전시키고 List 모드를 더한 것이 시안 A입니다.</p>
+            <div class="toggles" role="group" aria-label="설문과 시안 자료 보기">
+              <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelResult" data-target="panelResult">설문 결과 보러가기</button>
+              <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelAB" data-target="panelAB">A/B 시안 보기</button>
+            </div>
+            <div class="sm3">
+          <div class="sm-card"><h3 class="sm-title">찾기에 어려움을 느낀 사람은 A를 선택했다</h3><p class="sm-key">14 : 7</p><p class="sm-desc">다시 찾기 어려운 21명의 A·B 선택입니다. 참가자가 적어 방향만 참고합니다.</p></div>
+          <div class="sm-card"><h3 class="sm-title">색은 덜어 낸다</h3><p class="sm-key">B에서 발견</p><p class="sm-desc">색이 너무 많으면 오래 보기 불편할 수 있다는 점이 드러났습니다.</p></div>
         </div>
-
-        <div class="tpanel" id="panelSurvey" hidden>
-          <p class="note">시안 A와 B를 한 웹에서 차례로 써 보고 설문까지 하는 테스트 페이지입니다. 응답은 익명이고 3분 정도 걸립니다. 링크를 열면 실제 응답이 저장되니 눌러 보기만 해 주세요.</p>
-          <div class="g4">
-            <div class="card"><code>안내</code><h3>시작</h3><p>디자인 테스트라 최소한의 기능만 동작하며, PC 크롬에서 창을 넓게 두고 진행하도록 안내합니다.</p></div>
-            <div class="card"><code>태스크 6개</code><h3>A·B 각각 3개</h3><p>문서 보기에서 기록 찾기, 공간 보기에서 기록 찾기, 수집앱으로 저장하기. 첫 디자인에서는 마우스 튜토리얼이 먼저 나옵니다.</p></div>
-            <div class="card"><code>선택</code><h3>더 편한 디자인</h3><p>A와 B 중 하나를 고르고, 이유를 짧게 남깁니다(선택).</p></div>
-            <div class="card"><code>설문 13문항</code><h3>기록·저장 습관</h3><p>저장하는 곳, 못 찾은 경험, 다시 열어 본 정도, AI에게 자료를 붙인 경험을 묻습니다.</p></div>
+            <h3 class="sub">개선한 점</h3>
+        <ul class="check">
+          <li>시안 B의 깔끔한 목록창 레이아웃으로 통일</li>
+          <li>검색바를 쓸 때 강조 색상 테두리 적용</li>
+          <li>&lsquo;기록 넣기&rsquo; 버튼에 CTA 색과 &lsquo;끌어다 놓기·붙여넣기&rsquo; 문구 추가</li>
+          <li>목록 글자 대비를 올리고 그룹 색은 작은 점에만 사용</li>
+        </ul>
           </div>
         </div>
-
+        <div id="process">
         <div class="tpanel" id="panelResult" hidden>
           <p class="note">2026-11-26 24:00 마감 기준, 과제를 마친 39명 중 설문까지 낸 36명입니다. 응답은 익명입니다.</p>
+          <div class="ab-row">
+          <div>
+          <h3 class="sub">A/B 테스트가 말해 준 것</h3>
+          <div class="decision">
+            <h3>불리한 조건에서도 A가 선택된 이유</h3>
+            <ul>
+              <li>테스트는 여러 오류가 있는 상태에서 미흡한 조건으로 진행해 시안 A에 불리했지만, 근소한 5표 차이로 A 시안이 선택되었습니다.</li>
+              <li>기록을 볼 때 색상이 너무 많으면 오래 보기에 불편할 수 있다는 문제가 시안 B에서 드러났습니다.</li>
+            </ul>
+            <p>결론: 시안 A로 확정하고, 시안 B의 장점을 더해 개선합니다.</p>
+          </div>
+          <p class="note">설문 페이지의 방법 안내창이 제거되지 않았고, 목업 데이터가 설문 직전 오류로 더 어려운 그룹으로 바뀌었습니다.<br>찾기 과제도 같은 답을 찾는 A → B 순서로 진행돼, B에는 익숙해진 효과가 섞여 있습니다.</p>
+          </div>
+          <div>
+          <h3 class="sub">어떤 사람이 A를, 어떤 사람이 B를 골랐을까</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>분류</th><th>다시 보지 않은 이유</th><th>인원</th><th>A</th><th>B</th></tr></thead>
+              <tbody>
+                <tr class="grp-find"><td rowspan="2" class="grp">다시 찾는 데 어려움을 겪는 사람</td><td>저장한 사실을 잊어서</td><td>11</td><td>8</td><td>3</td></tr>
+                <tr class="grp-find"><td>찾기 어렵거나 귀찮아서</td><td>10</td><td>6</td><td>4</td></tr>
+                <tr><td class="grp">다시 볼 일이 없는 사람</td><td>다시 볼 일이 없어서</td><td>14</td><td>4</td><td>10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">다시 찾는 데 어려움이 있는 사람은 정돈된 A를, 다시 볼 일이 없는 사람은 한눈에 들어오고 귀여운 B를 더 편하게 느꼈을 수 있습니다. 다만 참가자가 적고 &lsquo;다시 보지 않은 이유&rsquo;는 하나만 고르는 문항이라 방향만 참고합니다. 직장인·교육생으로 나눠도 같은 방향이었고, 기타로 답한 1명은 뺐습니다.</p>
+          </div>
+        </div>
           <h3 class="sub tight">더 편한 디자인</h3>
           <div class="tbl-wrap">
             <table class="tbl">
@@ -1044,17 +1057,6 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
             </ul>
           </div>
         </div>
-
-        <ol class="steps">
-          <li><strong>설문과 타겟</strong><span>설문 결과를 분석해 교육생을 타겟으로 정했습니다.</span></li>
-          <li><strong>A/B 시안</strong><span>같은 기능을 다른 방식으로 그린 시안 A, B를 만들어 팀이 비교했습니다.</span></li>
-          <li><strong>방향 확정</strong><span>시안 A로 정하고, 시안 B에서 가져올 점과 고칠 점을 정리했습니다.</span></li>
-          <li><strong>디자인 개선</strong><span>수정 사항을 프로토타입과 화면정의서에 반영했습니다.</span></li>
-        </ol>
-
-        <div class="toggles" role="group" aria-label="A/B 시안 보기">
-          <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelAB" data-target="panelAB">A/B 시안 보기</button>
-        </div>
         <div class="tpanel" id="panelAB" hidden>
           <div class="shots">
             <figure class="shot"><img src="images/spacelog/ab-a.webp" width="1280" height="860" loading="lazy" decoding="async" alt="시안 A의 Space 화면. 어두운 우주에 그룹이 행성으로 떠 있고 왼쪽에 그룹 목록이 있다"><figcaption><strong>시안 A · Space</strong><span>어두운 우주에 그룹이 행성으로 떠 있고, 왼쪽에서 그룹을 골라 이동합니다.</span></figcaption></figure>
@@ -1063,54 +1065,13 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
             <figure class="shot"><img src="images/spacelog/ab-b-list.webp" width="1280" height="860" loading="lazy" decoding="async" alt="시안 B의 List 화면. 보라색 우주 배경의 홈에 우주로 들어가기 버튼, 행성 고르기, 기록 목록이 있다"><figcaption><strong>시안 B · List</strong><span>홈에서 기록 목록과 행성 고르기를 보고, &lsquo;우주로 들어가기&rsquo;로 우주에 들어갑니다.</span></figcaption></figure>
           </div>
         </div>
-
-        <div class="ab-row">
-          <div>
-          <h3 class="sub">A/B 테스트가 말해 준 것</h3>
-          <div class="decision">
-            <h3>불리한 조건에서도 A가 선택된 이유</h3>
-            <ul>
-              <li>테스트는 여러 오류가 있는 상태에서 미흡한 조건으로 진행해 시안 A에 불리했지만, 근소한 5표 차이로 A 시안이 선택되었습니다.</li>
-              <li>기록을 볼 때 색상이 너무 많으면 오래 보기에 불편할 수 있다는 문제가 시안 B에서 드러났습니다.</li>
-            </ul>
-            <p>결론: 시안 A로 확정하고, 시안 B의 장점을 더해 개선합니다.</p>
-          </div>
-          <p class="note">설문 페이지의 방법 안내창이 제거되지 않았고, 목업 데이터가 설문 직전 오류로 더 어려운 그룹으로 바뀌었습니다.<br>찾기 과제도 같은 답을 찾는 A → B 순서로 진행돼, B에는 익숙해진 효과가 섞여 있습니다.</p>
-          </div>
-          <div>
-          <h3 class="sub">어떤 사람이 A를, 어떤 사람이 B를 골랐을까</h3>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>분류</th><th>다시 보지 않은 이유</th><th>인원</th><th>A</th><th>B</th></tr></thead>
-              <tbody>
-                <tr class="grp-find"><td rowspan="2" class="grp">다시 찾는 데 어려움을 겪는 사람</td><td>저장한 사실을 잊어서</td><td>11</td><td>8</td><td>3</td></tr>
-                <tr class="grp-find"><td>찾기 어렵거나 귀찮아서</td><td>10</td><td>6</td><td>4</td></tr>
-                <tr><td class="grp">다시 볼 일이 없는 사람</td><td>다시 볼 일이 없어서</td><td>14</td><td>4</td><td>10</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">다시 찾는 데 어려움이 있는 사람은 정돈된 A를, 다시 볼 일이 없는 사람은 한눈에 들어오고 귀여운 B를 더 편하게 느꼈을 수 있습니다. 다만 참가자가 적고 &lsquo;다시 보지 않은 이유&rsquo;는 하나만 고르는 문항이라 방향만 참고합니다. 직장인·교육생으로 나눠도 같은 방향이었고, 기타로 답한 1명은 뺐습니다.</p>
-          </div>
         </div>
-
-        <h3 class="sub">개선한 점</h3>
-        <ul class="check">
-          <li>테스트 시작 전 시안 B의 깔끔한 목록창 레이아웃을 통일하여 적용했습니다.</li>
-          <li>클릭해서 찾기 어려워 검색을 많이 쓴다는 점을 반영해, 검색바를 쓸 때 강조 색상을 테두리에 적용했습니다.</li>
-          <li>검색어에 따라 나오는 목록이 어떤 그룹에 해당하는지 한눈에 보이도록 시각적 체계를 확립했습니다.</li>
-          <li>&lsquo;기록 넣기&rsquo; 버튼이 잘 안 보인다는 의견에 CTA 컬러를 적용하고 &lsquo;끌어다 놓기·붙여넣기&rsquo; 문구를 곁들였습니다. (시안 B 참고)</li>
-          <li>&lsquo;물어보기&rsquo; 버튼 옆에 &lsquo;기록을 찾아봐요&rsquo; 말풍선을 두고, X로 끌 수 있게 했습니다. (시안 B 반영)</li>
-          <li>테스트에서 진행한 A의 왼쪽 목록 창은 시안 B에서 시안 A로 적용해 통일했습니다. (시안 B 반영)</li>
-          <li>List의 목록 제목과 보조 글자 대비를 한 단계 올리고, 그룹 색은 작은 점에만 썼습니다.</li>
-          <li>목록 창이 열려 있을 때는 호버 효과를 없애 시선이 흩어지지 않게 했습니다.</li>
-          <li>강조 색상을 시선 흐름이 자연스럽도록 조절했습니다.</li>
-        </ul>
       </div>
     </section>
 
     <section class="block" id="screens">
       <div class="inner">
-        <p class="eyebrow">03-3 CORE FLOW 1 SAVE</p>
+        <p class="eyebrow">03-2 CORE FLOW 1 SAVE</p>
         <h2 data-ko="저장하고, 정리하고, 연결하는 흐름" data-en="The flow of saving, organizing and connecting">저장하고, 정리하고, 연결하는 흐름</h2>
         <div class="shots">
           <figure class="shot"><img src="images/spacelog/shot-save.webp" width="1368" height="772" loading="lazy" decoding="async" alt="웹 문서 위에서 우주인을 누르면 클립보드 붙여넣기, 메모, 화면 캡처, 파일선택 메뉴가 열린다"><figcaption><strong>수집앱 · 바로 저장</strong><span>어떤 화면에서든 우주인을 눌러 붙여넣기, 메모, 캡처, 파일로 저장합니다.</span></figcaption></figure>
@@ -1122,82 +1083,46 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
 
     <section class="block" id="chatbot">
       <div class="inner">
-        <p class="eyebrow">03-4 CORE FLOW 2 CHATBOT</p>
+        <p class="eyebrow">03-3 CORE FLOW 2 CHATBOT</p>
         <h2 data-ko="우주먼지, 내 기록 안에서만 답하는 챗봇" data-en="Space Dust, a chatbot that answers only from my records">우주먼지, 내 기록 안에서만 답하는 챗봇</h2>
-        <p class="sec-lead">&lsquo;물어보기&rsquo; 버튼으로 여는 챗봇의 이름은 우주먼지입니다. 기억이 안 나도 물어보면 내 기록에서 찾아 출처와 함께 답하고, 화면의 버튼을 안내할 때는 우주먼지가 그 버튼 옆으로 날아갑니다.<br>AI에 내 기록을 맡기는 것이 불안하다는 조사 결과(01 BACKGROUND)를 반영해, AI가 읽지 않았으면 하는 그룹은 설정에서 직접 골라 제외할 수 있게 했습니다.</p>
-        <p class="note foot">* 우주먼지는 FAQ와 챗봇 디자인을 뺀 나머지에서 시안 B의 레이아웃과 목록 창 구성을 따르고, 챗봇이 읽지 않을 그룹을 고르는 규칙을 적용했습니다.</p>
-        <div class="shots four">
-          <figure class="shot"><img src="images/spacelog/chat-new.webp" width="560" height="896" loading="lazy" decoding="async" alt="우주먼지 챗봇의 새 대화. 첫 인사와 추천 질문 칩, 입력창, 아래 FAQ·대화·설정 탭"><figcaption><strong>새 대화</strong><span>&lsquo;안녕하세요, 우주먼지예요. 무엇을 찾고 있나요?&rsquo; 인사와 추천 질문 칩으로 시작합니다.</span></figcaption></figure>
-          <figure class="shot"><img src="images/spacelog/chat-answer.webp" width="560" height="896" loading="lazy" decoding="async" alt="이번 주 기록 정리 질문에 핵심 한 줄과 요약으로 답하고 새 창으로 보기, 기록으로 저장 버튼이 붙은 화면"><figcaption><strong>답과 출처</strong><span>핵심 한 줄과 요약 세 개로 답하고, 바로 &lsquo;기록으로 저장&rsquo;하거나 이어서 물을 수 있습니다.</span></figcaption></figure>
-          <figure class="shot"><img src="images/spacelog/chat-faq.webp" width="560" height="896" loading="lazy" decoding="async" alt="자주 묻는 질문 아홉 개가 토글로 펼쳐지는 FAQ 화면"><figcaption><strong>자주 묻는 질문</strong><span>질문 9개를 누르면 답이 토글로 펼쳐집니다. 창은 내용만큼만 커집니다.</span></figcaption></figure>
-          <figure class="shot"><img src="images/spacelog/chat-set.webp" width="560" height="896" loading="lazy" decoding="async" alt="챗봇이 읽지 않을 그룹을 체크하는 설정 화면"><figcaption><strong>설정</strong><span>AI가 읽지 않았으면 하는 그룹을 직접 체크해 제외합니다.</span></figcaption></figure>
+        <p class="sec-lead">챗봇 우주먼지는 내 기록에서 찾아 출처와 함께 답합니다. AI가 읽지 않을 그룹은 설정에서 제외할 수 있습니다.</p>
+        <div class="shots">
+          <figure class="shot"><img src="images/spacelog/chat-answer.webp" width="560" height="896" loading="lazy" decoding="async" alt="이번 주 기록 정리 질문에 핵심 한 줄과 요약으로 답하고 새 창으로 보기, 기록으로 저장 버튼이 붙은 화면"><figcaption><strong>답과 출처</strong><span>핵심 한 줄과 요약으로 답하고, 바로 기록으로 저장할 수 있습니다.</span></figcaption></figure>
+          <figure class="shot"><img src="images/spacelog/chat-set.webp" width="560" height="896" loading="lazy" decoding="async" alt="챗봇이 읽지 않을 그룹을 체크하는 설정 화면"><figcaption><strong>설정</strong><span>AI가 읽지 않을 그룹을 직접 고릅니다.</span></figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="block" id="recommend">
       <div class="inner">
-        <p class="eyebrow">03-5 CORE FLOW 3 AI</p>
+        <p class="eyebrow">03-4 CORE FLOW 3 AI</p>
         <h2 data-ko="AI는 언제 그룹을 추천해야 할까" data-en="When should AI recommend a group?">AI는 언제 그룹을 추천해야 할까</h2>
-        <p class="sec-lead">기록을 넣을 때 어느 그룹에 둘지는 서비스의 핵심 플로우입니다. AI가 언제 추천해야 가장 자연스러운지 네 가지 방식을 프로토타입에 모두 만들어 비교했고, 개발자와 소통하며 방향을 점검했습니다.</p>
+        <p class="sec-lead">AI가 언제 추천해야 자연스러운지, 네 가지 방식을 프로토타입으로 비교했습니다.</p>
         <div class="shots four">
-          <figure class="shot"><img src="images/spacelog/ai-1.webp" width="560" height="672" loading="lazy" decoding="async" alt="파일을 넣으면 추천 그룹 제품 기획이 AI 추천 표시와 함께 미리 선택된 기록 넣기 창"><figcaption><strong>① 자동 추천</strong><span>파일을 넣으면 약 1.3초 뒤 추천 그룹이 미리 선택됩니다. 편하지만 기다림과 선택이 겹치는 타이밍 문제가 있습니다.</span></figcaption></figure>
-          <figure class="shot"><img src="images/spacelog/ai-2.webp" width="560" height="672" loading="lazy" decoding="async" alt="그룹 줄 옆에 AI 추천 버튼이 있는 기록 넣기 창"><figcaption><strong>② 버튼 추천</strong><span>그룹 줄 옆 &lsquo;AI 추천&rsquo; 버튼을 눌렀을 때만 추천합니다. 원할 때만 쓰지만 한 번 더 눌러야 합니다.</span></figcaption></figure>
-          <figure class="shot"><img src="images/spacelog/ai-3.webp" width="560" height="672" loading="lazy" decoding="async" alt="AI 추천 없이 분류 안 된 기록으로 저장하는 기록 넣기 창"><figcaption><strong>③ 상세에서 추천</strong><span>저장 창에는 추천이 없고, 저장한 뒤 기록 상세에서 추천받습니다. 저장이 가장 빠릅니다.</span></figcaption></figure>
-          <figure class="shot"><img src="images/spacelog/ai-4.webp" width="560" height="672" loading="lazy" decoding="async" alt="무엇을 넣을까요 질문에 파일 올리기와 메모 쓰기 두 카드가 있는 기록 넣기 창"><figcaption><strong>④ P0 최종 제안</strong><span>처음에 파일 올리기와 메모 쓰기를 고릅니다. 파일은 자동 추천하고, 메모는 저장 후 사용자가 직접 분류하지 않으면 미분류 그룹에서 &lsquo;AI 추천&rsquo; 버튼을 눌러 분류합니다. 디자인팀 추천안입니다.</span></figcaption></figure>
+          <figure class="shot"><img src="images/spacelog/ai-1.webp" width="560" height="672" loading="lazy" decoding="async" alt="파일을 넣으면 추천 그룹 제품 기획이 AI 추천 표시와 함께 미리 선택된 기록 넣기 창"><figcaption><strong>① 자동 추천</strong><span>미리 선택되지만 기다림과 선택이 겹칩니다.</span></figcaption></figure>
+          <figure class="shot"><img src="images/spacelog/ai-2.webp" width="560" height="672" loading="lazy" decoding="async" alt="그룹 줄 옆에 AI 추천 버튼이 있는 기록 넣기 창"><figcaption><strong>② 버튼 추천</strong><span>원할 때만 쓰지만 한 번 더 누릅니다.</span></figcaption></figure>
+          <figure class="shot"><img src="images/spacelog/ai-3.webp" width="560" height="672" loading="lazy" decoding="async" alt="AI 추천 없이 분류 안 된 기록으로 저장하는 기록 넣기 창"><figcaption><strong>③ 상세에서 추천</strong><span>저장한 뒤 추천받아 저장이 가장 빠릅니다.</span></figcaption></figure>
+          <figure class="shot"><img src="images/spacelog/ai-4.webp" width="560" height="672" loading="lazy" decoding="async" alt="무엇을 넣을까요 질문에 파일 올리기와 메모 쓰기 두 카드가 있는 기록 넣기 창"><figcaption><strong>④ P0 최종 제안</strong><span>파일은 자동 추천, 메모는 저장 후 추천하는 디자인팀 안입니다.</span></figcaption></figure>
         </div>
-        <div class="decision">
-          <h3>팀 의견</h3>
-          <ul>
-            <li>추천을 빼고 &lsquo;분류 안 된 기록&rsquo;에 넣어 두었다가 사용자가 고르게 하자</li>
-            <li>어디에 둬야 할지 막막할 때 추천이 있으면 좋겠다</li>
-            <li>처음엔 사용자가 고르고, 나중에 메뉴에서 분류가 맞는지 AI에게 맡기자</li>
-            <li>AI로 기록을 정리하는 흐름은 자연스러운 추세이니 넣자</li>
-          </ul>
-          <p>결과: 기록 상세의 &lsquo;AI 추천&rsquo;을 1순위로, 저장 창의 추천은 구현이 가능하면 2순위로 정했습니다. 최종 구현 방식은 개발자가 구현 사정을 보고 고릅니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="views">
-      <div class="inner">
-        <p class="eyebrow">03-6 CORE FLOW 4 LIST &amp; SPACE</p>
-        <h2 data-ko="같은 기록을, 문서처럼 또는 우주처럼" data-en="The same records, as a document or as a universe">같은 기록을, 문서처럼 또는 우주처럼</h2>
-        <p class="sec-lead">기록을 보는 방식은 두 가지이고 한 번에 전환됩니다. 화면 이름은 팀 동의를 받아 List와 Space로 통일했습니다.</p>
-        <div class="shots">
-          <figure class="shot"><img src="images/spacelog/view-list.webp" width="1368" height="770" loading="lazy" decoding="async" alt="기록이 표로 나열된 List 화면. 위에 검색과 기간 필터, 왼쪽에 그룹 목록"><figcaption><strong>List · 문서 보기</strong><span>제목, 종류, 그룹, 넣은 날을 한눈에 보고 체크해서 그룹 이동이나 삭제를 한 번에 합니다. 전체 보기와 그룹별 보기를 오갈 수 있습니다.</span></figcaption></figure>
-          <figure class="shot"><img src="images/spacelog/view-space.webp" width="1368" height="770" loading="lazy" decoding="async" alt="그룹이 행성으로 떠 있는 Space 화면. 행성마다 그룹 이름과 기록 수가 적혀 있다"><figcaption><strong>Space · 공간 보기</strong><span>그룹은 행성, 기록은 별이 됩니다. 행성에는 그룹 이름과 기록 수가 붙고, 방향키로 우주인을 움직여 둘러봅니다.</span></figcaption></figure>
-        </div>
-        <div class="decision">
-          <h3>보기를 나눈 이유 (가설, 검증 전)</h3>
-          <p>아직 개발 전이며, 보기 방식에 따라 편리하게 또는 몰입감 있게 확인할 수 있는 정보가 다르다고 판단해 나눴습니다. 사용자 검증은 아직 하지 않았습니다.</p>
-        </div>
-        <div class="grid g2 next-ideas">
-          <div class="card"><code>Space · 계획</code><h3>모아보기</h3><p>Space 모드에서 모아보기 기능을 임의의 태그와 그래픽으로 띄웁니다. 그룹 북마크를 태그와 별자리로 표현하는 느낌입니다.</p></div>
-          <div class="card"><code>추후</code><h3>관측소</h3><p>주간·월간·연간으로 확인하는 사용자 리포트입니다. 가장 많이 재활용된 기록 등을 보여 줘 내 기록을 결산해 볼 수 있습니다. MVP 방향에는 넣지 않았습니다.</p></div>
-        </div>
-        <ul class="check">
-          <li>검색과 기간(전체·오늘·이번 주·이번 달·직접 지정)은 두 화면에서 같게 동작합니다</li>
-          <li>왼쪽 그룹 목록은 두 화면이 공유해 그룹 색과 기록 수를 어디서나 확인합니다</li>
-          <li>분류되지 않은 기록은 회색 성운 모양 &lsquo;분류 안 된 기록&rsquo; 그룹에 모읍니다</li>
-          <li>Space에서 그룹 이름이 행성 위에 떠 있을 때는 화면이 움직이지 않게 고정합니다</li>
-        </ul>
+        <div class="decision"><p><b>결정:</b> 디자인팀과 개발팀의 의견을 조율해, 기록 상세의 &lsquo;AI 추천&rsquo;을 1순위, 저장 창의 추천을 2순위로 정했습니다.</p></div>
       </div>
     </section>
 
     <section class="block" id="system">
       <div class="inner">
-        <p class="eyebrow">03-7 DESIGN SYSTEM</p>
+        <p class="eyebrow">03-5 DESIGN SYSTEM</p>
         <h2 data-ko="검은 우주 위에 그룹 색 일곱 가지" data-en="Seven group colors on a black universe">검은 우주 위에 그룹 색 일곱 가지</h2>
-        <p class="sec-lead">List, Space 모드를 바꿀 때 이질감이 없도록 Design.md를 구축했고, 시안 하나하나가 아니라 같은 규칙으로 읽히도록 색, 글자, 에셋을 토큰으로 정리했습니다. 행성과 우주인 캐릭터는 ChatGPT로 이미지를 생성했습니다.</p>
-        <figure class="sheet">
+        <p class="sec-lead">두 모드가 이질감 없이 읽히도록 Design.md로 색, 글자, 에셋을 토큰으로 정리했습니다.</p>
+        <div class="sheet-pair">
+          <figure class="sheet">
           <img src="images/spacelog/planets-sheet.webp" width="1794" height="1023" loading="lazy" decoding="async" alt="그룹 행성 에셋 모양 5가지. 기본(공), 고리, 성운은 파랑, 주황, 보라, 분홍, 초록, 빨강, 하늘 일곱 색이고, 성운에는 회색이 더 있으며, 지구와 탐사선이 있다">
           <figcaption><strong>그룹 행성 · 모양 5가지</strong><em class="who">ChatGPT로 생성 · 100% 직접 진행</em><span>기본, 고리, 성운, 지구, 탐사선 중 그룹마다 모양을 고릅니다. 기본·고리·성운은 색 7가지를 입히고, 회색 성운은 &lsquo;분류 안 된 기록&rsquo; 전용입니다.</span></figcaption>
         </figure>
-        <figure class="sheet">
+          <figure class="sheet">
           <img src="images/spacelog/astronaut-sheet.webp" width="1730" height="1500" loading="lazy" decoding="async" alt="우주인 캐릭터 23가지 자세: 서기, 떠다니기, 날기, 기울기, 달리기를 앞, 옆, 뒤에서 본 모습">
           <figcaption><strong>우주인 캐릭터 · 자세 23가지</strong><em class="who">ChatGPT로 생성 · 100% 직접 진행</em><span>서기, 떠다니기, 날기, 달리기를 앞·옆·뒤 방향으로 만들었습니다. Space에서 방향키를 누르는 쪽으로 자세가 바로 바뀝니다.</span></figcaption>
         </figure>
+        </div>
         <div class="toggles" role="group" aria-label="디자인 시스템 보기">
           <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelFont" data-target="panelFont">Font System</button>
           <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelColor" data-target="panelColor">Color System</button>
@@ -1253,86 +1178,17 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
     <section class="block" id="step4">
       <div class="inner">
         <p class="eyebrow">04 RESULT</p>
-        <h2 data-ko="결과" data-en="Result">결과</h2>
-        <p class="sec-lead">서비스 사용 후 측정한 수치와 전후 비교는 [확인 필요] 확보되는 대로 채웁니다. 수치를 지어내지 않고 비워 둡니다. 아래는 만들어진 서비스와 이어지는 개선입니다.</p>
-      </div>
-    </section>
-
-    <section class="block" id="solution">
-      <div class="inner">
-        <p class="eyebrow">04-1 SOLUTION</p>
         <h2 data-ko="쌓일수록 커지던 고민, 한 곳에서 푼다" data-en="A worry that grows as it piles up, solved in one place">쌓일수록 커지던 고민, 한 곳에서 푼다</h2>
-        <div class="grid">
-          <div class="card"><h3>PC 수집앱 · 웹</h3>
-            <ul class="sol-list">
-              <li>저장은 수집앱과 웹 모두에서 할 수 있고, 수집앱은 작업하던 화면에서 바탕화면의 우주인에게 링크·글·파일을 끌어다 놓아 빠르게 저장합니다.</li>
-              <li>웹에서는 List와 Space로 보고, 검색하고, AI로 정리·추천받고, 물어보기로 내 기록 안에서 답을 찾습니다.</li>
-            </ul>
-          </div>
+        <p class="sec-lead">서비스를 만든 뒤의 사용 수치와 전후 비교는 아직 없어 싣지 않았습니다.</p>
+        <div class="sm3">
+          <div class="sm-card"><h3 class="sm-title">저장</h3><p class="sm-key">끌어다 놓기</p><p class="sm-desc">PC 수집앱의 우주인에게 링크·글·파일을 놓아 저장합니다. 웹에서도 저장할 수 있습니다.</p></div>
+          <div class="sm-card"><h3 class="sm-title">찾기</h3><p class="sm-key">List · Space</p><p class="sm-desc">두 화면과 검색으로 보고, 챗봇은 내 기록 안에서 출처와 함께 답합니다.</p></div>
+          <div class="sm-card"><h3 class="sm-title">정리</h3><p class="sm-key">AI 추천·요약</p><p class="sm-desc">넣을 그룹을 추천받고 요약을 봅니다. MCP로 Claude에서도 찾고 저장합니다.</p></div>
         </div>
-        <div class="grid g3 sol-row">
-          <div class="card"><h3>챗봇</h3><p>우주먼지에게 물어보면 내 기록 안에서만 찾아 출처와 함께 답합니다.</p></div>
-          <div class="card"><h3>AI 추천 · AI 요약</h3><p>기록 상세에서 어떤 그룹에 넣을지 추천받고, 핵심 한 줄과 요약 세 개도 받습니다.</p></div>
-          <div class="card"><h3>AI 연결 (MCP)</h3><p>쓰던 AI(Claude)에서도 내 기록을 찾고 저장할 수 있게 연결합니다.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="ongoing">
-      <div class="inner">
-        <p class="eyebrow">04-2 ONGOING</p>
-        <h2 data-ko="여전히 계속되고 있는 프로젝트 개선" data-en="Project improvements that are still ongoing">여전히 계속되고 있는 프로젝트 개선</h2>
-        <p class="sec-lead">프로젝트 진행에서 아쉬웠던 점을 다시 정리해서 팀원과 디벨롭을 진행하는 방향을 검토 중입니다.</p>
-        <div class="toggles" role="group" aria-label="검토 내용">
-          <button class="btn ghost tg" type="button" aria-expanded="false" aria-controls="panelReview" data-target="panelReview">검토 내용 보러가기</button>
-        </div>
-        <div class="tpanel" id="panelReview" hidden>
-          <p class="note">서비스 방향 검토 문서(GitHub 이슈 #305) 기준이며, 팀 합의 전 초안입니다. 다음 회의에서 의견을 모아 정합니다.</p>
-
-        <h3 class="sub">왜 검토했나</h3>
-        <ul class="check">
-          <li>지금 수집앱은 기록을 저장만 합니다. AI의 그룹 추천은 저장한 뒤 기록 상세에서 &lsquo;AI 추천&rsquo;을 눌러야 나옵니다</li>
-          <li>바라는 흐름은 저장하는 자리에서 AI가 어울리는 그룹을 미리 골라 두고, 사용자는 &lsquo;넣기&rsquo;만 누르는 것입니다</li>
-          <li>이 흐름이 수집앱에서도 설계돼 있고 아직 안 만들었다는 점을 확인해, &ldquo;수집앱으로는 못 한다&rdquo;는 말의 이유부터 확인하기로 했습니다</li>
-          <li>크롬 확장 프로그램은 현재 탭 주소와 선택한 글이 자동으로 들어오지만, 내 컴퓨터 파일과 바탕화면 캐릭터 경험은 잃습니다</li>
-        </ul>
-
-        <h3 class="sub">정리한 방향 (팀 합의 전)</h3>
-        <div class="flow">
-          <div class="card"><code>01</code><h3>수집앱은 그대로</h3><p>캡처는 꼭 필요한 기능이고 수집앱이 이미 커버합니다. 수집앱을 없애지 않습니다.</p></div>
-          <div class="card"><code>02</code><h3>웹·확장은 새로 개선</h3><p>웹과 크롬 확장의 수집·저장 방식을 AI 추천이 쉬운 방향으로 개선합니다.</p></div>
-          <div class="card"><code>03</code><h3>회의에서 플로우 확정</h3><p>각자 지금 방식을 써 보고 의견을 모은 뒤 다음 회의에서 플로우를 정합니다.</p></div>
-        </div>
-
-        <div class="decision">
-          <h3>먼저 정할 질문</h3>
-          <ul>
-            <li>크롬 확장으로 바꾸는 게 맞는가 vs 캡처한 기록을 다시 볼 때까지의 플로우를 어떻게 구성할 것인가, 어느 쪽에 먼저 힘을 쓸까</li>
-            <li>전환으로 새로 얻는 것이 캡처를 잃거나 줄이는 것보다 큰지를 기준으로 따집니다</li>
-            <li>캡처의 PC 사용 근거는 아직 없어, 근거가 더 모이는 쪽을 먼저 하는 것이 자연스럽습니다</li>
-          </ul>
-        </div>
-
-        <h3 class="sub">다음 회의 안건</h3>
-        <ul class="check">
-          <li>웹·확장의 수집·저장 플로우: 저장 전 추천형 / 저장 후 제안형 / 수집 전용형</li>
-          <li>수집앱과의 역할 나눔: 컴퓨터 파일은 수집앱에 남기는가</li>
-          <li>저장 중 AI 그룹 추천을 확장 프로그램이 아니면 정말 못 하는지 확인</li>
-          <li>저장소를 새로 만들지, 이어서 갈지 (제안: 이어서 하되 2차 마감 시점을 태그로 고정)</li>
-          <li>소통: 문제와 제안은 GitHub 이슈로 남기고, 각자 자기 발언은 각자 기록</li>
-          <li>수집앱에서 캡처한 기록을 다시 볼 때의 플로우 개선</li>
-        </ul>
-
-        <h3 class="sub">단계 정리 (제안)</h3>
-        <div class="g4">
-          <div class="card"><code>MVP1 · 지금</code><h3>P0 완성, P1 진행</h3><p>확장 프로그램 전환 검토, AI 분석·요약과 챗봇 플로우 재점검·고도화</p></div>
-          <div class="card"><code>MVP2</code><h3>모아보기·리마인드</h3><p>3D 우주 공간 보기의 필요성 채우기. 방향만 기록</p></div>
-          <div class="card"><code>MVP3</code><h3>아이디에이션 도구</h3><p>개인용 도구. 방향만 기록</p></div>
-          <div class="card"><code>MVP4</code><h3>공유 스페이스</h3><p>개인↔공유 연동 &lsquo;탐사선&rsquo;. 권한 모델 재설계가 필요해 마지막에 둡니다</p></div>
-          <div class="card"><code>MVP5</code><h3>관측소</h3><p>주간·월간·연간 사용자 리포트</p></div>
-        </div>
-        <p class="note">지금 하는 것은 MVP1의 P1 고도화뿐이고, MVP2 이후는 방향만 적어 둔 것입니다. 이 문서는 기존 결정과 PRD를 바꾸지 않습니다.</p>
-        </div>
+        <dl class="sm-list">
+          <div><dt>개선 중</dt><dd>저장하는 자리에서 AI가 그룹을 골라 주는 흐름을 팀과 검토하고 있습니다. (합의 전)</dd></div>
+          <div><dt>검토 방향</dt><dd>수집앱은 유지 · 웹과 크롬 확장의 저장 방식 개선 · 회의에서 플로우 확정</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -1340,7 +1196,24 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
       <div class="inner">
         <p class="eyebrow">05 LEARNED</p>
         <h2 data-ko="배운 점" data-en="What I learned">배운 점</h2>
-        <p class="sec-lead">[확인 필요] 프로젝트에서 배운 점과 다음에 다르게 할 것을 새로 정리할 예정입니다.</p>
+        <div class="learn">
+          <div class="sm-card"><h3>직무의 차이보다 본질의 공통점에 대한 깨달음</h3><ul><li>디자인과 개발은 서로 다른 영역이라고 생각했지만, 이번 프로젝트를 통해 결국 근본은 같다는 것을 느꼈습니다. 각자의 역할은 다르더라도 하나의 목표를 향해 결과물을 만들어가는 것이 중요하다는 것을 배웠습니다.</li><li>같은 목표를 가지고 있더라도 각자가 이해하고 있는 내용은 다를 수 있기에 경청하는 자세와 서로의 이해를 일치시키는 과정이 중요하며, 디자인과 개발이라는 역할의 차이를 넘어 하나의 결과물을 만들어가는 것이 진정한 협업이라고 느꼈습니다.</li></ul></div>
+          <div class="sm-card"><h3>사용자 행동 기반의 디자인 의사결정</h3><ul><li>디자이너가 생각하는 직관적인 사용 방식과 사용자의 실제 행동은 다를 수 있다는 것을 배웠습니다. 때문에 A/B 테스트를 통해 디자인 가설을 검증하며, 개인의 경험이나 직관에만 의존하기보다 사용자의 행동과 데이터를 근거로 의사결정하는 것이 중요하다는 것을 느꼈습니다.</li></ul></div>
+          <div class="sm-card"><h3>일관된 설계를 통한 UX 품질 관리</h3><ul><li>디자인 시스템은 단순히 시각적 일관성을 유지하거나 반복 작업을 줄이기 위한 수단이 아니라, 서비스 전반의 사용자 경험 품질을 관리하는 기반이 될 수 있다는 것을 배웠습니다.</li><li>명칭 체계를 정리하면서 디자인과 개발이 공통의 기준을 가지고 작업할 수 있도록 설계 원칙과 규칙을 명확하게 정의하는 것이 중요하다는 것을 느꼈습니다.</li></ul></div>
+          <div class="sm-card"><h3>AI의 구현 역량과 디자이너의 판단 역량</h3><ul><li>AI를 활용하면 구현의 속도를 높이고 다양한 가능성을 탐색할 수 있지만, 무엇을 왜 구현해야 하는지에 대한 판단은 여전히 디자이너의 중요한 역할이라는 것을 배웠습니다.</li><li>AI를 활용하는 기술적 역량만큼이나 문제를 정의하고, 명확한 기준을 제시하며, 구현된 결과물의 적절성을 검증하는 역량이 중요하다는 것을 느꼈습니다.</li></ul></div>
+        </div>
+        <h3 class="sub">디자이너와 개발자의 펀더멘탈</h3>
+        <table class="fund">
+          <thead><tr><th scope="col">디자이너 펀더멘탈</th><th scope="col">이에 대응하는 개발자 펀더멘탈</th><th scope="col">무엇을 뜻하나</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">문제 정의</th><td data-l="개발자">문제 분해</td><td>기능을 데이터, 상태, 처리 흐름으로 쪼개는 능력</td></tr>
+            <tr><th scope="row">정보 구조(IA)</th><td data-l="개발자">데이터 모델링·상태 관리</td><td>무엇을 어디에 저장하고, 무엇이 바뀌면 어디가 다시 그려지는지</td></tr>
+            <tr><th scope="row">화면 흐름</th><td data-l="개발자">비동기·네트워크 이해</td><td>요청, 대기, 실패, 재시도. 화면 뒤에서 일어나는 시간의 흐름</td></tr>
+            <tr><th scope="row">시각 기본기</th><td data-l="개발자">CS 기초</td><td>자료구조, 렌더링·메모리 동작 원리. 왜 느리고 왜 깨지는지 아는 힘</td></tr>
+            <tr><th scope="row">디자인 시스템</th><td data-l="개발자">설계·컴포넌트 구조</td><td>재사용, 확장, 나중에 고치기 쉬운 코드</td></tr>
+            <tr><th scope="row">크리틱·근거 설명</th><td data-l="개발자">디버깅·Git·코드 리뷰</td><td>원인을 좁혀 가는 습관, 변경 이력을 남기고 서로 검증하는 협업</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -1348,23 +1221,43 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
       <div class="inner">
         <p class="eyebrow">06 LINKS</p>
         <h2 data-ko="링크" data-en="Links">링크</h2>
-        <p class="sec-lead">서비스 보기와 PDF 포트폴리오 외의 링크는 공개 가능 여부를 확인한 뒤 연결합니다.</p>
         <div class="decision">
           <ul>
             <li><a href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 보기</a></li>
-            <li>GitHub: [확인 필요]</li>
-            <li>소개 영상: [확인 필요] 개인정보 검수 후 공개</li>
+            <li><a href="https://github.com/elvinleeys/space-log" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="#intro-video">소개 영상 보기</a></li>
+            <li><button class="pdf-link" type="button" data-pdf-open aria-haspopup="dialog">PDF 포트폴리오 보기</button></li>
           </ul>
+        </div>
+        <div class="video-slot" id="intro-video" style="margin-top:32px">
+          <video controls playsinline preload="metadata" poster="images/spacelog/spacelog.webp" aria-label="Spacelog 소개 영상">
+            <source src="images/spacelog/spacelog-video.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </section>
 
     <div class="inner">
       <div class="next">
-        <a class="btn ghost" href="index.html#projects">다른 프로젝트 보기</a>
+        <a class="btn ghost" href="index.html#projects">전체 프로젝트 보기</a>
         <a class="btn" href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 보러 가기</a>
       </div>
     </div>
+    <section class="block more-pj" aria-label="다른 프로젝트">
+      <div class="inner">
+        <h2 class="more-h">다른 프로젝트</h2>
+        <div class="grid more-grid">
+          <article class="more-card">
+            <img src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면" loading="lazy" decoding="async">
+            <div class="more-body"><h3 class="more-name">BetterFit</h3><p class="more-desc">운동 기록으로 지난주와 이번 주를 비교하는 모바일 웹앱</p><a class="more-go" href="betterfit.html" aria-label="BetterFit 프로젝트 설명보기">프로젝트 설명보기</a></div>
+          </article>
+          <article class="more-card">
+            <img src="images/career-route/career-route.webp" alt="Career Route 화면 시안" loading="lazy" decoding="async">
+            <div class="more-body"><h3 class="more-name">Career Route</h3><p class="more-desc">경험을 기록하고 목표를 관리하는 커리어 서비스</p><a class="more-go" href="yeokjeon.html" aria-label="Career Route 프로젝트 설명보기">프로젝트 설명보기</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="fab">
@@ -1456,7 +1349,7 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
         if (y <= 8) {bar.classList.remove('hide', 'stuck');}
         else {
           bar.classList.add('stuck');
-          if (y > last + 4 && y > 120) {bar.classList.add('hide');}
+          if (y > last + 4 && y > 40) {bar.classList.add('hide');}
           else if (y < last - 4) {bar.classList.remove('hide');}
         }
         last = y;
@@ -1702,11 +1595,10 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
     btns.forEach(function (b) { var on = b.dataset.step === n; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.closest('.ins').classList.toggle('on', on); });
     [1, 2, 3, 4].forEach(function (i) { var p = document.getElementById('bp' + i); if (p) p.hidden = String(i) !== n; });
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.step); }); });
-  show('1');
+  btns.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.step); }); });
 })();
 </script>
-  <script src="cursor-dot.js" defer></script>
+  <script src="assets/js/cursor-dot.js" defer></script>
   <dialog class="pdf-dlg" id="pdfDialog" aria-labelledby="pdfTitle">
     <div class="pdf-body">
       <span class="pdf-label">PDF 포트폴리오</span>
@@ -1736,6 +1628,11 @@ A/B 시안을 비교해 방향을 정했습니다</h2>
       });
     })();
     </script>
+  <link rel="stylesheet" href="assets/css/page-frame.css">
+  <script src="assets/js/page-frame.js" defer></script>
+  <script src="assets/js/sub-menu.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <link rel="stylesheet" href="assets/css/more.css">
 </body>
 
 </html>

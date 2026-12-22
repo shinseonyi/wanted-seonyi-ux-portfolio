@@ -4,11 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>역전 취업 코칭 — Seonyi Shin</title>
-  <meta name="description" content="역전 취업 코칭: 면접 질문에 답하며 자신의 경험을 발견하고 경험 카드로 정리하는 AI 취업 코칭 서비스 (케이스 정리 초안).">
+  <title>Career Route — Seonyi Shin</title>
+  <meta name="description" content="Career Route: 경험을 기록하고 목표를 관리하는 커리어 서비스. 면접으로 경험을 발견하는 코칭 기능도 있습니다.">
   <meta name="theme-color" content="#ffffff">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>
     (function () {
@@ -25,15 +26,13 @@
     @font-face {font-family: 'Pretendard'; font-weight: 400; font-display: swap; src: url('fonts/Pretendard-Regular.subset.woff2') format('woff2');}
     @font-face {font-family: 'Pretendard'; font-weight: 500; font-display: swap; src: url('fonts/Pretendard-Medium.subset.woff2') format('woff2');}
     @font-face {font-family: 'Pretendard'; font-weight: 600; font-display: swap; src: url('fonts/Pretendard-SemiBold.subset.woff2') format('woff2');}
-    @font-face {
-      font-family: 'Inter'; font-weight: 300 700; font-display: swap; src: url('fonts/Inter-latin.woff2') format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 300; font-display: swap; src: url('fonts/PlusJakartaSans-Light.ttf') format('truetype');}
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 600; font-display: swap; src: url('fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');}
 
     :root {
       color-scheme: light;
       --point: #31afee;
-      --point-deep: #009ae7;
+      --point-deep: #31afee;
       --bg: #ffffff;
       --text: #111111;
       --text-2: #555555;
@@ -52,7 +51,7 @@
       --nav-shadow: 0 3px 10px rgba(0, 0, 0, .08);
       --shot-line: transparent;
       --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-      --latin: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --latin: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --gutter: clamp(20px, 8.34vw, 120px);
     }
 
@@ -78,7 +77,7 @@
     html {scroll-behavior: smooth; scroll-padding-top: 104px}
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      font-family: var(--sans); font-weight: 400; line-height: 1.6; letter-spacing: -0.02em;
+      font-family: var(--sans); font-weight: 400; line-height: 1.6; letter-spacing: round(-0.02em, 0.4px);
       word-break: keep-all; -webkit-font-smoothing: antialiased;
     }
     img, video {display: block; max-width: 100%}
@@ -105,6 +104,12 @@
     .icon-btn:hover {color: var(--point)}
     .back {display: inline-flex; align-items: center; gap: 8px; height: 30px; text-decoration: none; font-weight: 500; font-size: 15px; color: var(--text-2); white-space: nowrap; transition: color .2s ease}
     .back:hover {color: var(--point)}
+    .lnb-left {display: flex; align-items: center; gap: 32px}
+    .lnb-nav {display: flex; align-items: center; gap: 32px}
+    .lnb-nav a {text-decoration: none; font-weight: 500; font-size: 15px; color: var(--text-2); white-space: nowrap; transition: color .2s ease}
+    .lnb-nav a:hover, .lnb-nav a:focus-visible {color: var(--point)}
+    .lnb-left .back {font-weight: 600; color: var(--text)}
+    @media (max-width: 560px) {.lnb-left, .lnb-nav {gap: 14px} .lnb-nav a, .back {font-size: 14px} .lnb-left .back svg {display: none}}
     .lang-btn {font-family: var(--latin); font-weight: 600; font-size: 13px; line-height: 1}
     .icon-btn .moon {display: none}
     :root[data-theme="dark"] .icon-btn .sun {display: none}
@@ -115,7 +120,7 @@
       .inner {width: min(1360px, calc(100% - 400px))}
       .lnb {padding-inline: max(200px, calc((100% - 1360px) / 2))}
       .toc {display: block; position: fixed; z-index: 5; top: 120px; left: 24px; width: 168px; max-height: calc(100vh - 144px); overflow-y: auto}
-      .toc-title {margin-bottom: 12px; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--meta)}
+      .toc-title {margin-bottom: 12px; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: round(up, .04em, 0.4px); color: var(--meta)}
       .toc ol {border-left: 1px solid var(--line)}
       .toc a {display: block; padding: 8px 12px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; font-size: 14px; color: var(--text-2); transition: color .2s ease, border-color .2s ease}
       .toc a:hover {color: var(--point)}
@@ -153,7 +158,7 @@
 
     /* ---- sections ---- */
     section.block {padding: 80px 0; border-top: 1px solid var(--line)}
-    .eyebrow {font-family: var(--latin); font-weight: 600; font-size: 14px; letter-spacing: .04em; color: var(--point-deep); margin-bottom: 12px}
+    .eyebrow {font-family: var(--latin); font-weight: 600; font-size: 14px; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep); margin-bottom: 12px}
     h2 {font-weight: 500; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; color: var(--title); max-width: 24em}
     .sec-lead {margin-top: 16px; max-width: 56em; font-size: 18px; color: var(--text-2)}
     .grid {display: grid; gap: 24px; margin-top: 40px}
@@ -226,7 +231,7 @@
     .pdf-dlg::backdrop {background: rgba(17, 17, 17, .4)}
     .pdf-dlg .pdf-body {display: flex; flex-direction: column; gap: 16px; padding: 32px}
     .pdf-dlg .pdf-label {color: var(--meta); font-weight: 600; font-size: 15px}
-    .pdf-dlg h3 {font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: var(--title)}
+    .pdf-dlg h3 {font-weight: 500; font-size: 24px; letter-spacing: round(-0.02em, 0.4px); color: var(--title)}
     .pdf-dlg p {color: var(--text-2); line-height: 1.7}
     .pdf-dlg form {margin: 0; display: flex; justify-content: flex-end}
     .pdf-dlg .btn {min-height: 0; padding: 10px 24px; width: auto; border: 0; cursor: pointer; font-family: inherit}
@@ -238,20 +243,39 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e;}
     }
+    /* index 기준 정렬: 내용 폭 1200px, 좌우 끝을 푸터 라인에 맞춤 */
+    body main .inner {width: min(1200px, calc(100% - 2 * var(--gutter))); max-width: none; margin-inline: auto}
+    body main :is(.sec-lead, .note, .rs-p) {max-width: none}
+    @media (max-width: 1639px) {body .toc {display: none}} /* 1200px 본문 옆에 목차가 들어갈 자리가 없음 */
+    /* Career Route 포인트: 화면의 연초록 #88d8af (글자는 읽히도록 진한 초록) */
+    html:root:root {--point: #88d8af; --point-deep: #1f7a55; --on-point: #0f2e22; --pf-brand: #1f7a55; --pf-mid: #e8f7ef; --pf-edge: #88d8af}
+    html:root:root[data-theme="dark"] {--point: #88d8af; --point-deep: #88d8af; --pf-brand: #e9ebef; --pf-mid: #1c1e22; --pf-edge: #1c1e22}
+    @media (prefers-color-scheme: dark) {html:root:root:not([data-theme="light"]) {--point: #88d8af; --point-deep: #88d8af; --pf-brand: #e9ebef; --pf-mid: #1c1e22; --pf-edge: #1c1e22}}
+    body .btn {background: var(--point); color: var(--on-point)}
+    body .lnb-nav a.on, body .lnb-nav a:hover, body .toc a:hover, body .icon-btn:hover, body .back:hover {color: var(--point-deep)}
+    body .pf-frame .f-ic:hover, body .pf-frame .f-ic:focus-visible {border-color: var(--point)}
+    html body dialog#pdfDialog p, html body dialog p {font-size: 16px !important}
   </style>
+  <link rel="stylesheet" href="assets/css/lnb-sub.css">
+  <link rel="stylesheet" href="assets/css/type.css">
 </head>
 
 <body>
   <header class="lnb" id="lnb">
-    <a class="back" href="index.html#projects">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      <span data-ko="프로젝트로 돌아가기" data-en="Back to Projects">프로젝트로 돌아가기</span>
-    </a>
+    <div class="lnb-left">
+      <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Seonyi Shin</span></a>
+      <nav class="lnb-nav" aria-label="주요 메뉴">
+      <a href="about.html" data-ko="소개" data-en="About">소개</a>
+      <a href="resume.html" data-ko="이력서" data-en="Resume">이력서</a>
+      <a href="projects.html" data-ko="프로젝트" data-en="Projects">프로젝트</a>
+    </nav>
+    </div>
     <div class="lnb-controls">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드로 변경">
         <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M7.99996 1.3328V2.66624M7.99996 13.3338V14.6672M3.28604 3.28608L4.22612 4.22616M11.7737 11.7737L12.7138 12.7138M1.33276 8H2.6662M13.3337 8H14.6672M4.22612 11.7737L3.28604 12.7138M12.7138 3.28608L11.7737 4.22616M10.6668 8C10.6668 9.47288 9.47284 10.6669 7.99996 10.6669C6.52709 10.6669 5.33308 9.47288 5.33308 8C5.33308 6.52712 6.52709 5.33312 7.99996 5.33312C9.47284 5.33312 10.6668 6.52712 10.6668 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
+        <circle cx="8" cy="8" r="2.7" stroke="currentColor" stroke-width="1.5" />
+        <path d="M8 1.3v1.4M8 13.3v1.4M3.3 3.3l1 1M11.7 11.7l1 1M1.3 8h1.4M13.3 8h1.4M4.3 11.7l-1 1M12.7 3.3l-1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
         <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M13.5 9.4A5.8 5.8 0 0 1 6.6 2.5a5.8 5.8 0 1 0 6.9 6.9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
         </svg>
@@ -278,12 +302,12 @@
     <section class="hero" id="top">
       <div class="inner">
         <div class="tags"><span class="tag">AI Coaching</span><span class="tag">Career</span></div>
-        <h1 data-ko="역전 취업 코칭 - 면접으로 경험을 발견하는 AI 취업 코칭 서비스" data-en="Yeokjeon Career Coaching - an AI coaching service that finds your experience through interviews">역전 취업 코칭 - 면접으로 경험을 발견하는 AI 취업 코칭 서비스</h1>
-        <p class="lead">답변을 연습하는 면접에서 취업 전략을 발견하도록,<br>면접 질문에 답하며 경험을 찾고 경험 카드로 정리하는 서비스입니다.</p>
+        <h1 data-ko="Career Route - 경험을 기록하고 목표를 관리하는 커리어 서비스" data-en="Career Route - a career service to record experiences and manage goals">Career Route - 경험을 기록하고 목표를 관리하는 커리어 서비스</h1>
+        <p class="lead">경험을 기록하고, 목표를 설정하고, 지속적으로 관리해요.<br>면접으로 경험을 발견하는 코칭 기능도 있습니다.<br>1차 면접 코칭에서 경험 기록·목표 관리로 확장 중입니다.</p>
         <dl class="meta">
-          <div><dt>형태</dt><dd>웹 프로토타입<br>(서비스 이름 변경 검토 중)</dd></div>
-          <div><dt>구성</dt><dd>[확인 필요] 팀/개인</dd></div>
-          <div><dt>기간</dt><dd>[확인 필요]</dd></div>
+          <div><dt>형태</dt><dd>웹 프로토타입</dd></div>
+          <div><dt>구성</dt><dd>개인 프로젝트</dd></div>
+          <div><dt>기간</dt><dd>진행 중<br>(1차 프로젝트 디벨롭)</dd></div>
           <div><dt>도구</dt><dd>Streamlit · OpenAI API<br>Claude Code</dd></div>
         </dl>
         <div class="hero-act"><button class="btn pdf-btn" type="button" data-pdf-open aria-haspopup="dialog">PDF 포트폴리오 바로가기</button></div>
@@ -292,8 +316,8 @@
 
     <section class="video">
       <div class="inner">
-        <img src="images/career-route.webp" width="1104" height="700" alt="역전 취업 코칭 스플래시 화면: 로고와 질문을 파악하고 전략을 강화하라는 문구" style="width:100%;height:auto;border-radius:16px">
-        <p class="caption">AI 면접이라는 방식으로 자신의 커리어를 다시 구성하는 서비스입니다.</p>
+        <img src="images/career-route/career-route.webp" width="1656" height="1050" alt="Career Route 홈 화면 시안" style="width:100%;height:auto;border-radius:16px">
+        <p class="caption">경험 관리, 홈, 커리어 목표 화면 시안입니다. 화면 속 기록과 수치는 예시입니다.</p>
       </div>
     </section>
 
@@ -307,7 +331,6 @@
           <div class="card"><p class="pk-cap">문제 2</p><h3>어려운 질문 앞의 포기</h3><p>답하기 어려운 질문 앞에서 쉽게 포기하게 됩니다.</p></div>
           <div class="card"><p class="pk-cap">문제 3</p><h3>기업마다 다시 정리</h3><p>지원하는 기업마다 내 경험을 어떻게 풀어낼지 정리하는 데 시간이 오래 걸립니다.</p></div>
         </div>
-        <p class="note foot">[확인 필요] 실제 사용자 인터뷰·설문 등 문제를 뒷받침하는 근거는 아직 정리하지 않았습니다.</p>
       </div>
     </section>
 
@@ -315,7 +338,7 @@
       <div class="inner">
         <p class="eyebrow">02 ROLE &amp; DECISIONS</p>
         <h2 data-ko="내 역할과 판단" data-en="My role and decisions">내 역할과 판단</h2>
-        <p class="sec-lead">[확인 필요] 담당 역할과 직접 내린 결정, 그 근거를 새로 정리할 예정입니다. 아래는 서비스 설계에서 정해 둔 방향입니다.</p>
+        <p class="sec-lead">개인 프로젝트입니다. 아래는 면접 코칭 기능을 설계하며 정해 둔 방향입니다.</p>
         <div class="decision">
           <h3>서비스 설계에서 정한 것</h3>
           <ul>
@@ -330,7 +353,7 @@
     <section class="block" id="process">
       <div class="inner">
         <p class="eyebrow">03 PROCESS</p>
-        <h2 data-ko="코칭이 이어지는 5단계" data-en="Five steps of coaching">코칭이 이어지는 5단계</h2>
+        <h2 data-ko="면접 코칭의 5단계" data-en="Five steps of interview coaching">면접 코칭의 5단계</h2>
         <p class="sec-lead">도전 &rarr; 발견 &rarr; 개선 &rarr; 재도전 &rarr; 성장 순서로 코칭이 이어집니다.</p>
         <ol class="steps">
           <li><strong>도전 Challenge</strong><span>기본 질문에 먼저 답해 봅니다.</span></li>
@@ -348,7 +371,6 @@
             <li>전문가 이중 피드백(추가 예정)</li>
           </ul>
         </div>
-        <p class="note foot">[확인 필요] AI가 한 일과 내가 직접 결정한 일의 구분, 실제 사용한 프롬프트는 새로 기록할 예정입니다.</p>
       </div>
     </section>
 
@@ -364,7 +386,6 @@
             <li>핵심 지표: AI 코칭 신뢰도, 답변 개선 체감도, 개선 방향 명확성</li>
           </ul>
         </div>
-        <p class="note foot">[확인 필요] 실제 응답 수와 결과 수치, 개선 전후 화면 비교</p>
       </div>
     </section>
 
@@ -372,7 +393,7 @@
       <div class="inner">
         <p class="eyebrow">05 LEARNED</p>
         <h2 data-ko="배운 점" data-en="What I learned">배운 점</h2>
-        <p class="sec-lead">[확인 필요] 프로젝트에서 배운 점과 다음 개선 방향을 새로 정리할 예정입니다.</p>
+        <p class="sec-lead">정리 중입니다.</p>
       </div>
     </section>
 
@@ -380,7 +401,29 @@
       <div class="inner">
         <p class="eyebrow">06 LINKS</p>
         <h2 data-ko="링크" data-en="Links">링크</h2>
-        <p class="sec-lead">[확인 필요] GitHub, 배포 주소, 시연 영상은 공개 가능 여부를 확인한 뒤 연결합니다.</p>
+        <p class="sec-lead">공개할 링크는 정리 중입니다.</p>
+      </div>
+    </section>
+    <div class="inner">
+      <div class="case-next">
+        <a class="btn ghost" href="index.html#projects">전체 프로젝트 보기</a>
+        <button class="btn" type="button" aria-haspopup="dialog" id="svcOpen">서비스 보러 가기</button>
+      </div>
+    </div>
+
+    <section class="block more-pj" aria-label="다른 프로젝트">
+      <div class="inner">
+        <h2 class="more-h">다른 프로젝트</h2>
+        <div class="grid more-grid">
+          <article class="more-card">
+            <img src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" loading="lazy" decoding="async">
+            <div class="more-body"><h3 class="more-name">Spacelog</h3><p class="more-desc">흩어진 기록을 한곳에 모으고, 쉽게 찾게 해 주는 개인 기록 서비스</p><a class="more-go" href="spacelog.html" aria-label="Spacelog 프로젝트 설명보기">프로젝트 설명보기</a></div>
+          </article>
+          <article class="more-card">
+            <img src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면" loading="lazy" decoding="async">
+            <div class="more-body"><h3 class="more-name">BetterFit</h3><p class="more-desc">운동 기록으로 지난주와 이번 주를 비교하는 모바일 웹앱</p><a class="more-go" href="betterfit.html" aria-label="BetterFit 프로젝트 설명보기">프로젝트 설명보기</a></div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -458,7 +501,7 @@
         if (y <= 8) {bar.classList.remove('hide', 'stuck');}
         else {
           bar.classList.add('stuck');
-          if (y > last + 4 && y > 120) {bar.classList.add('hide');}
+          if (y > last + 4 && y > 40) {bar.classList.add('hide');}
           else if (y < last - 4) {bar.classList.remove('hide');}
         }
         last = y;
@@ -469,7 +512,7 @@
       down.addEventListener('click', function () {window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'smooth'});});
     })();
   </script>
-  <script src="cursor-dot.js" defer></script>
+  <script src="assets/js/cursor-dot.js" defer></script>
   <dialog class="pdf-dlg" id="pdfDialog" aria-labelledby="pdfTitle">
     <div class="pdf-body">
       <span class="pdf-label">PDF 포트폴리오</span>
@@ -499,6 +542,27 @@
       });
     })();
     </script>
+  <link rel="stylesheet" href="assets/css/page-frame.css">
+  <script src="assets/js/page-frame.js" defer></script>
+  <script src="assets/js/sub-menu.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <link rel="stylesheet" href="assets/css/more.css">
+  <dialog class="pdf-dlg" id="svcDialog" aria-labelledby="svcTitle">
+    <div class="pdf-body">
+      <span class="pdf-label">서비스</span>
+      <h3 id="svcTitle">준비중입니다.</h3>
+      <p>해당 작업은 현재 정리 중입니다. 곧 업데이트할 예정입니다.</p>
+      <form method="dialog"><button class="btn">확인</button></form>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var d = document.getElementById('svcDialog'), b = document.getElementById('svcOpen');
+      if (!d || !b || typeof d.showModal !== 'function') return;
+      b.addEventListener('click', function () {d.showModal();});
+      d.addEventListener('click', function (e) {if (e.target === d) d.close();});
+    })();
+  </script>
 </body>
 
 </html>

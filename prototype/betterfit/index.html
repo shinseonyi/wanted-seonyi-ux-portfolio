@@ -2,7 +2,35 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BetterFit</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F5F8FB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BetterFit">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* PWA 화면: PC에서는 가운데, 휴대폰·설치 앱에서는 화면 가득 */
+html, body {margin: 0; background: #E9EEF4}
+body {min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center}
+/* PC: 390x844 비율 그대로 창 높이에 맞춰 줄이고(--fit), 스크롤 막대는 보이지 않게 */
+html {overflow: hidden}
+body [data-bfm] {width: 390px !important; min-width: 0 !important; height: 844px !important; zoom: var(--fit, .9); flex: none; margin: 0 auto; border-radius: 32px; box-shadow: 0 8px 32px rgba(22, 60, 100, .14)}
+[data-bfm], [data-bfm] * {scrollbar-width: none}
+body:has([data-bfm][data-theme="dark"]) {background: #05090F}
+@media (max-width: 500px), (display-mode: standalone) and (max-width: 900px) {
+  html {overflow: visible}
+  html, body, body:has([data-bfm][data-theme="dark"]) {background: #F5F8FB}
+  body:has([data-bfm][data-theme="dark"]) {background: #0C1420}
+  body [data-bfm] {width: 100% !important; min-width: 0 !important; max-width: none !important; height: 100vh !important; height: 100dvh !important; zoom: 1; border-radius: 0; box-shadow: none}
+  body [data-bfm] > div:first-of-type > * {visibility: hidden} /* 가짜 상태바는 숨기고 자리만 둠 */
+}
+</style>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', function () {navigator.serviceWorker.register('sw.js');});
+</script>
 <script>
 /* 포트폴리오 시연용: 샘플 데이터(2026.10.13~11.06)에 맞춰 '오늘'을 2026-11-04(수)로 고정한다. 시간은 흘러간다. */
 (function () {
@@ -12,6 +40,12 @@
     static now() {return FIX + (Real.now() - START);}
   }
   window.Date = FakeDate;
+})();
+</script>
+<script>
+(function () {
+  function fit() {document.documentElement.style.setProperty('--fit', Math.min(.9, (innerHeight - 48) / 844).toFixed(3));}
+  fit(); addEventListener('resize', fit);
 })();
 </script>
 <script src="./support.js"></script>

@@ -1,0 +1,19 @@
+/* 케이스 페이지 아래: 다른 프로젝트 카드 2개 */
+.more-pj {padding: 96px 0; border-top: 1px solid var(--line, #eee)}
+.more-pj .more-h {margin: 0 0 24px; font-size: 24px; font-weight: 600; line-height: 1.4}
+.more-pj .more-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px}
+.more-pj .more-card {display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line, #eee); border-radius: 20px; background: var(--card, var(--bg))}
+.more-pj .more-card img {display: block; width: 100%; height: auto; aspect-ratio: 1656 / 1050; object-fit: cover}
+.more-pj .more-body {display: flex; flex-direction: column; flex: 1; align-items: flex-start; gap: 8px; padding: 24px}
+.more-pj .more-name {margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4}
+.more-pj .more-desc {margin: 0 0 8px; font-size: 16px; line-height: 1.6; word-break: keep-all}
+.more-pj .more-go {margin-top: auto; padding: 10px 24px; border: 1px solid var(--line, #eee); border-radius: 30px; color: var(--point-deep, #31afee); font-size: 16px; font-weight: 600; text-decoration: none}
+.more-pj .more-go:hover {border-color: var(--point, #31afee)}
+@media (max-width: 700px) {.more-pj {padding: 64px 0} .more-pj .more-grid {grid-template-columns: minmax(0, 1fr)}}
+/* 아래쪽 버튼 줄 (Spacelog의 .next와 같은 배치) */
+.case-next {display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 48px 96px}
+/* 상세 페이지 버튼 모서리 10px */
+html body main .btn, html body main .more-go, html body dialog .btn {border-radius: 10px !important}
+html body main .case-next .btn {border: 1px solid transparent; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; padding: 12px 24px; cursor: pointer; text-decoration: none}
+html body main .case-next .btn.ghost {background: transparent; border-color: var(--line, #eee); color: var(--text, inherit)}
+html body main .case-next .btn.ghost:hover {border-color: var(--point, #31afee)}

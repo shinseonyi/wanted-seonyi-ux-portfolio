@@ -3,7 +3,7 @@
  * - 정적 파일(폰트·이미지·아이콘)을 바꾸면 VERSION을 올린다. 그래야 기존 방문자의 캐시가 교체된다.
  * - 페이지(index.html 및 케이스 페이지)는 네트워크 우선(최신 내용), 실패하면 그 주소의 캐시(오프라인). 영상(mp4)은 캐시하지 않는다.
  */
-const VERSION = 'pf-v18';
+const VERSION = 'pf-359';
 
 const CORE = [
   './',
@@ -11,11 +11,40 @@ const CORE = [
   'spacelog.html',
   'yeokjeon.html',
   'resume.html',
+  'about.html',
+  'assets/css/page-frame.css',
+  'assets/js/page-frame.js',
+  'assets/js/reveal.js',
+  'projects.html',
+  'assets/css/lnb-sub.css',
+  'assets/js/sub-menu.js',
+  'images/donghaeng/phone-splash.webp',
+  'images/donghaeng/phone-checklist.webp',
   'betterfit.html',
-  'images/betterfit.webp',
-  'images/career-route.webp',
-  'images/career-route-goal.webp',
-  'images/spacelog.webp',
+  'icons/skills/illustrator.svg',
+  'icons/skills/photoshop.svg',
+  'icons/skills/premiere.svg',
+  'icons/skills/figma.svg',
+  'icons/skills/claude.svg',
+  'icons/skills/gemini.svg',
+  'icons/skills/rhino.png',
+  'icons/skills/keyshot.png',
+  'icons/skills/blender.png',
+  'icons/skills/chatgpt.svg',
+  'icons/favicon.svg',
+  'assets/css/type.css',
+  'assets/css/more.css',
+  'images/carelink/carelink.webp',
+  'images/donghaeng/donghaeng.webp',
+  'images/carelink/mock-cl-lang.webp',
+  'images/carelink/mock-cl-home.webp',
+  'images/career-route/mock-cr-home.webp',
+  'images/betterfit/mock-bf-rhythm.webp',
+  'images/betterfit/mock-bf-home.webp',
+  'images/career-route/career-route-web.webp',
+  'images/betterfit/betterfit.webp',
+  'images/career-route/career-route.webp',
+  'images/spacelog/spacelog.webp',
   'images/betterfit/compare.webp',
   'images/betterfit/home.webp',
   'images/betterfit/list.webp',
@@ -31,8 +60,6 @@ const CORE = [
   'images/spacelog/ai-4.webp',
   'images/spacelog/astronaut-sheet.webp',
   'images/spacelog/chat-answer.webp',
-  'images/spacelog/chat-faq.webp',
-  'images/spacelog/chat-new.webp',
   'images/spacelog/chat-set.webp',
   'images/spacelog/ds-add.webp',
   'images/spacelog/ds-added.webp',
@@ -57,7 +84,10 @@ const CORE = [
   'images/spacelog/shot-save.webp',
   'images/spacelog/view-list.webp',
   'images/spacelog/view-space.webp',
-  'fonts/Inter-latin.woff2',
+  'fonts/PlusJakartaSans-Light.ttf',
+  'fonts/InstrumentSerif-Italic.ttf',
+  'fonts/PlusJakartaSans-SemiBold.ttf',
+  'fonts/PlusJakartaSans-Regular.ttf',
   'fonts/Pretendard-Light.subset.woff2',
   'fonts/Pretendard-Medium.subset.woff2',
   'fonts/Pretendard-Regular.subset.woff2',
@@ -67,8 +97,9 @@ const CORE = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
-  'cursor-dot.js',
-  'hero-dots.js',
+  'assets/js/cursor-dot.js',
+  'assets/js/hero-dots.js',
+  'assets/js/hero-water.js',
   'manifest.webmanifest'
 ];
 
@@ -84,7 +115,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== VERSION; })
+        return Promise.all(keys.filter(function (k) { return k.indexOf('pf-') === 0 && k !== VERSION; })
           .map(function (k) { return caches.delete(k); }));
       })
       .then(function () { return self.clients.claim(); })

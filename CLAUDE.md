@@ -5,6 +5,7 @@ UX/UI·콘텐츠 디자이너 포트폴리오(3차 프로젝트 제출용). 빌�
 ## 구조
 - `index.html` 첫 화면·소개·프로젝트 카드 / `yeokjeon.html`·`spacelog.html`·`betterfit.html` 케이스 페이지
 - `fonts/` `icons/` `images/` `prototype/betterfit/` `screen-definition/`(Spacelog 화면정의서)
+- `assets/css/`·`assets/js/` 공통 스타일·스크립트. 이미지는 `images/<프로젝트>/`. `_unused/`는 안 쓰는 파일 보관(올리지 않음).
 - `sw.js` 서비스 워커. 정적 파일을 바꾸면 `VERSION`을 올리고, 새 파일은 `CORE`에 넣는다.
 
 ## 규칙

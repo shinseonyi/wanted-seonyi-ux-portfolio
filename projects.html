@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>프로젝트 — Seonyi Shin</title>
+  <meta name="description" content="Seonyi Shin의 프로젝트 목록: Spacelog, BetterFit, Career Route, CareLink, 동행.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t;
+      try {t = localStorage.getItem('ss-theme');} catch (e) { }
+      if (!t) {t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';}
+      document.documentElement.dataset.theme = t;
+      if ('IntersectionObserver' in window) {document.documentElement.classList.add('js');}
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) {m.setAttribute('content', t === 'dark' ? '#121212' : '#ffffff');}
+    })();
+  </script>
+  <style>
+    @font-face {font-family: 'Pretendard'; font-weight: 300; font-display: swap; src: url('fonts/Pretendard-Light.subset.woff2') format('woff2');}
+    @font-face {font-family: 'Pretendard'; font-weight: 400; font-display: swap; src: url('fonts/Pretendard-Regular.subset.woff2') format('woff2');}
+    @font-face {font-family: 'Pretendard'; font-weight: 500; font-display: swap; src: url('fonts/Pretendard-Medium.subset.woff2') format('woff2');}
+    @font-face {font-family: 'Pretendard'; font-weight: 600; font-display: swap; src: url('fonts/Pretendard-SemiBold.subset.woff2') format('woff2');}
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 300; font-display: swap; src: url('fonts/PlusJakartaSans-Light.ttf') format('truetype');}
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 600; font-display: swap; src: url('fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');}
+
+    :root {
+      color-scheme: light;
+      --point: #31afee;
+      --point-deep: #31afee;
+      --bg: #ffffff;
+      --text: #111111;
+      --text-2: #555555;
+      --text-3: #999999;
+      --title: #333333;
+      --meta: #8e8e93;
+      --line: #eeeeee;
+      --line-soft: rgba(17, 17, 17, .04);
+      --surface: #fafafa;
+      --card: #ffffff;
+      --tag-bg: #fafafa;
+      --tag-text: #999999;
+      --light-blue: #eef8ff;
+      --warn-bg: #fff6e8;
+      --warn-text: #a85d00;
+      --bad-bg: #fdeeee;
+      --bad-text: #b3261e;
+      --nav-glass: rgba(255, 255, 255, .7);
+      --nav-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      --latin: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --gutter: clamp(20px, 8.34vw, 120px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #121212; --text: #f2f2f2; --text-2: #bdbdbd; --text-3: #8a8a8a; --title: #e4e4e4; --meta: #8e8e93;
+        --line: #2a2a2a; --line-soft: rgba(255, 255, 255, .06); --surface: #1a1a1a; --card: #161616;
+        --tag-bg: #222222; --tag-text: #9a9a9a; --light-blue: #0f2a3b;
+        --warn-bg: #33270f; --warn-text: #f0b562; --bad-bg: #3a1a18; --bad-text: #f2a29b;
+        --nav-glass: rgba(28, 28, 28, .7); --nav-shadow: 0 3px 10px rgba(0, 0, 0, .4);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121212; --text: #f2f2f2; --text-2: #bdbdbd; --text-3: #8a8a8a; --title: #e4e4e4; --meta: #8e8e93;
+      --line: #2a2a2a; --line-soft: rgba(255, 255, 255, .06); --surface: #1a1a1a; --card: #161616;
+      --tag-bg: #222222; --tag-text: #9a9a9a; --light-blue: #0f2a3b;
+      --warn-bg: #33270f; --warn-text: #f0b562; --bad-bg: #3a1a18; --bad-text: #f2a29b;
+      --nav-glass: rgba(28, 28, 28, .7); --nav-shadow: 0 3px 10px rgba(0, 0, 0, .4);
+    }
+
+    *, *::before, *::after {box-sizing: border-box}
+    html {scroll-behavior: smooth; scroll-padding-top: 104px}
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-weight: 400; line-height: 1.6; letter-spacing: round(-0.02em, 0.4px);
+      word-break: keep-all; -webkit-font-smoothing: antialiased;
+    }
+    a {color: inherit}
+    h1, h2, h3, h4, p, ul, ol, dl, dd, table {margin: 0; padding: 0}
+    ul, ol {list-style: none}
+    :focus-visible {outline: 2px solid var(--point); outline-offset: 3px; border-radius: 4px}
+
+    .inner {width: min(1360px, calc(100% - 2 * var(--gutter))); margin-inline: auto}
+
+    /* top bar */
+    .lnb {
+      position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: 72px;
+      transition: transform .3s ease, background-color .2s ease, box-shadow .2s ease;
+      padding: 0 max(var(--gutter), calc((100% - 1360px) / 2));
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .lnb.stuck {background: var(--nav-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--nav-shadow)}
+    .lnb.hide {transform: translateY(-100%)}
+    @media (prefers-reduced-motion: reduce) {.lnb {transition: none}}
+    .icon-btn {display: grid; place-items: center; min-width: 16px; height: 30px; padding: 0; border: 0; background: transparent; color: var(--text); cursor: pointer; transition: color .2s ease}
+    .icon-btn:hover {color: var(--point)}
+    .back {display: inline-flex; align-items: center; gap: 8px; height: 30px; text-decoration: none; font-weight: 500; font-size: 15px; color: var(--text-2); white-space: nowrap; transition: color .2s ease}
+    .back:hover {color: var(--point)}
+    .lnb-left {display: flex; align-items: center; gap: 32px}
+    .lnb-nav {display: flex; align-items: center; gap: 32px}
+    .lnb-nav a {text-decoration: none; font-weight: 500; font-size: 15px; color: var(--text-2); white-space: nowrap; transition: color .2s ease}
+    .lnb-nav a:hover, .lnb-nav a:focus-visible {color: var(--point)}
+    .lnb-left .back {font-weight: 600; color: var(--text)}
+    @media (max-width: 560px) {.lnb-left, .lnb-nav {gap: 14px} .lnb-nav a, .back {font-size: 14px} .lnb-left .back svg {display: none}}
+    .icon-btn .moon {display: none}
+    :root[data-theme="dark"] .icon-btn .sun {display: none}
+    :root[data-theme="dark"] .icon-btn .moon {display: block}
+
+    /* toc */
+    .toc {display: none}
+    @media (min-width: 1360px) {
+      .inner {width: min(1360px, calc(100% - 400px))}
+      .lnb {padding-inline: max(200px, calc((100% - 1360px) / 2))}
+      .toc {display: block; position: fixed; z-index: 5; top: 120px; left: 24px; width: 168px; max-height: calc(100vh - 144px); overflow-y: auto}
+      .toc-title {margin-bottom: 12px; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: round(up, .04em, 0.4px); color: var(--meta)}
+      .toc ol {border-left: 1px solid var(--line)}
+      .toc a {display: block; padding: 8px 12px; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; font-size: 14px; color: var(--text-2); transition: color .2s ease, border-color .2s ease}
+      .toc a.on {border-left-color: var(--point); color: var(--point-deep); font-weight: 600}
+    }
+
+    .fab {position: fixed; z-index: 40; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 8px}
+    .to-top {
+      display: none; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+      background: var(--nav-glass); box-shadow: var(--nav-shadow); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      color: var(--text); cursor: pointer; transition: color .2s ease, border-color .2s ease;
+    }
+    .to-top.show {display: grid; animation: fabin .25s ease}
+    .to-top:hover {color: var(--point); border-color: var(--point)}
+    @keyframes fabin {from {opacity: 0; transform: translateY(8px)} to {opacity: 1; transform: none}}
+    @media (prefers-reduced-motion: reduce) {.to-top.show {animation: none}}
+
+    /* hero */
+    .hero {padding: 152px 0 48px}
+    .tags {display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px}
+    .tag {padding: 4px 12px; border-radius: 4px; background: var(--tag-bg); color: var(--tag-text); font-weight: 500; font-size: 15px}
+    h1 {font-weight: 500; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.2; color: var(--title)}
+    .lead {margin-top: 16px; max-width: 40em; font-size: clamp(18px, 2vw, 24px); color: var(--text-2)}
+    .meta {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line)}
+    .meta dt {font-size: 14px; font-weight: 600; color: var(--meta); margin-bottom: 6px}
+    .meta dd {font-size: 16px; color: var(--text)}
+
+    /* sections */
+    section.block {padding: 80px 0; border-top: 1px solid var(--line)}
+    h2 {font-weight: 500; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; color: var(--title); max-width: 24em}
+    .sec-lead {margin-top: 16px; max-width: 56em; font-size: 18px; color: var(--text-2)}
+    .sub {margin-top: 48px; font-weight: 600; font-size: 20px; color: var(--title)}
+    .grid {display: grid; gap: 24px; margin-top: 32px}
+    .g2 {grid-template-columns: repeat(2, minmax(0, 1fr))}
+    .g3 {grid-template-columns: repeat(3, minmax(0, 1fr))}
+    .g4 {grid-template-columns: repeat(4, minmax(0, 1fr))}
+    .card {padding: 28px; border: 2px solid var(--line); border-radius: 16px; background: var(--card)}
+    .card h3, .card h4 {font-weight: 600; font-size: 19px; line-height: 1.4; color: var(--title)}
+    .card p {margin-top: 8px; font-size: 16px; color: var(--text-2)}
+    .card .k {display: block; margin-bottom: 12px; font-family: var(--latin); font-weight: 600; font-size: 13px; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep)}
+    .card.is-good {border-color: var(--point)}
+    .col-label {display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 18px; color: var(--title); margin-bottom: 16px}
+    .col-label::before {content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--point)}
+    .col-label.warn::before {background: #e8a33a}
+    .col-label.todo::before {background: var(--text-3)}
+    .stack {display: grid; gap: 16px}
+    .note {margin-top: 16px; font-size: 14px; color: var(--meta)}
+
+    .callout {margin-top: 24px; padding: 28px; border-radius: 16px; background: var(--light-blue)}
+    .callout h3 {font-weight: 600; font-size: 18px; color: var(--title)}
+    .callout p {margin-top: 10px; font-size: 16px; color: var(--text-2)}
+    .callout ul {margin-top: 12px; display: grid; gap: 8px}
+    .callout li {position: relative; padding-left: 16px; font-size: 16px; color: var(--text-2)}
+    .callout li::before {content: "·"; position: absolute; left: 4px; color: var(--point-deep); font-weight: 600}
+
+    .list {margin-top: 12px; display: grid; gap: 8px}
+    .list li {position: relative; padding-left: 16px; font-size: 16px; color: var(--text-2)}
+    .list li::before {content: "·"; position: absolute; left: 4px; color: var(--point-deep); font-weight: 600}
+
+    /* ranking */
+    .rank {counter-reset: r; display: grid; gap: 16px; margin-top: 32px}
+    .rank li {counter-increment: r; display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 24px 28px; border: 2px solid var(--line); border-radius: 16px; background: var(--card)}
+    .rank li::before {content: counter(r); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(to bottom, var(--point), var(--point-deep)); color: #fff; font-family: var(--latin); font-weight: 600; font-size: 18px}
+    .rank h3 {font-weight: 600; font-size: 20px; color: var(--title)}
+    .rank h3 small {margin-left: 8px; font-weight: 500; font-size: 14px; color: var(--meta)}
+    .rank p {margin-top: 6px; font-size: 16px; color: var(--text-2)}
+
+    /* tables */
+    .tbl-wrap {margin-top: 32px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px}
+    table {width: 100%; border-collapse: collapse; font-size: 15px}
+    th, td {padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line)}
+    thead th {background: var(--surface); font-weight: 600; font-size: 14px; color: var(--meta); white-space: nowrap}
+    tbody tr:last-child td {border-bottom: 0}
+    td {color: var(--text-2)}
+    td strong {font-weight: 600; color: var(--title)}
+    .pill {display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 13px; white-space: nowrap}
+    .pill.keep {background: var(--light-blue); color: var(--point-deep)}
+    .pill.fix {background: var(--warn-bg); color: var(--warn-text)}
+    .pill.del {background: var(--bad-bg); color: var(--bad-text)}
+    .pill.na {background: var(--tag-bg); color: var(--tag-text)}
+
+    /* steps */
+    .steps {counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px}
+    .steps li {counter-increment: s; padding-top: 20px; border-top: 2px solid var(--line)}
+    .steps li::before {content: "0" counter(s); display: block; margin-bottom: 8px; font-family: var(--latin); font-weight: 600; font-size: 14px; color: var(--point-deep)}
+    .steps strong {display: block; font-weight: 600; font-size: 18px; color: var(--title)}
+    .steps span {display: block; margin-top: 6px; font-size: 15px; color: var(--text-2)}
+
+    /* view switch */
+    [hidden] {display: none !important}
+    .view-switch {display: inline-flex; align-items: center; gap: 14px; margin-bottom: 24px}
+    .vs-label {font-weight: 500; font-size: 16px; color: var(--meta); cursor: pointer; transition: color .2s ease}
+    .vs-label.on {font-weight: 600; color: var(--title)}
+    .switch {display: inline-flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer}
+    .switch-track {position: relative; width: 48px; height: 28px; border-radius: 999px; background: var(--line); transition: background .2s ease}
+    .switch-thumb {position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s ease}
+    .switch[aria-checked="true"] .switch-track {background: var(--point)}
+    .switch[aria-checked="true"] .switch-thumb {transform: translateX(20px)}
+    .switch:focus-visible {outline: 2px solid var(--point); outline-offset: 4px; border-radius: 999px}
+
+    /* match */
+    .h-small {margin-left: 8px; font-weight: 500; font-size: 16px; color: var(--meta)}
+    .m-src {margin-top: 12px; font-size: 14px; color: var(--meta)}
+    .sr-only {position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0}
+    .pick {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; border: 0; min-width: 0}
+    .pick-item {display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; transition: border-color .2s ease}
+    .pick-item:hover {border-color: var(--point)}
+    .pick-item input {flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--point); cursor: pointer}
+    .pick-item strong {display: block; font-weight: 600; font-size: 16px; color: var(--title)}
+    .pick-item small {display: block; margin-top: 2px; font-size: 14px; color: var(--meta)}
+    .pick-actions {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px}
+    button.btn {border: 0; font-family: inherit; cursor: pointer}
+    .co-tags {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px}
+    .co-tag {display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-weight: 500; font-size: 15px; letter-spacing: round(-0.02em, 0.4px); cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease}
+    .co-tag:hover, .co-tag:focus-visible {color: var(--point); border-color: var(--point)}
+    .co-tag[aria-pressed="true"] {background: var(--light-blue); border-color: var(--point); color: var(--point-deep); font-weight: 600}
+    @media (max-width: 900px) {.pick {grid-template-columns: 1fr}}
+    .m-count {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px}
+    .m-table {min-width: 980px}
+    .m-table td:nth-child(1) {min-width: 100px}
+    .m-table td:nth-child(2) {white-space: nowrap}
+    .m-table td:nth-child(3) {min-width: 170px}
+    .m-table td:nth-child(4) {min-width: 280px}
+    .m-table td:nth-child(6) {min-width: 190px}
+    .m-short {min-width: 760px}
+    .m-sum td:nth-child(n+3), .m-sum th:nth-child(n+3) {text-align: center}
+    .m-sum a {color: inherit; text-decoration: none}
+    .m-sum a:hover {color: var(--point)}
+    .q {margin: 0 0 10px; padding: 10px 14px; border-left: 3px solid var(--point); border-radius: 0 8px 8px 0; background: var(--surface); font-size: 14px; line-height: 1.7; color: var(--text)}
+    .q:last-of-type {margin-bottom: 0}
+    .src {display: block; margin-top: 4px; font-size: 12px; color: var(--meta)}
+    .none {color: var(--meta); font-weight: 500}
+    .why {margin-top: 10px; font-size: 13px; color: var(--meta)}
+    .act {margin-top: 8px; font-size: 14px; color: var(--text-2)}
+    .star {color: #e8a33a; font-weight: 600}
+    .none-line {margin-top: 12px; font-size: 16px; color: var(--meta)}
+    .orph {margin-top: 12px; display: grid; gap: 10px}
+    .orph li {padding: 10px 14px; border-left: 3px solid var(--line); border-radius: 0 8px 8px 0; background: var(--surface); font-size: 14px; color: var(--text-2)}
+
+    .next {display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 48px 0 96px; border-top: 1px solid var(--line)}
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px;
+      background: linear-gradient(to bottom, var(--point), var(--point-deep)); color: var(--on-point); text-decoration: none; font-weight: 600; font-size: 16px;
+    }
+    .btn.ghost {background: transparent; color: var(--text); border: 1px solid var(--line)}
+    .btn.ghost:hover {border-color: var(--point); color: var(--point)}
+    .pdf-link {gap: 8px; min-height: 40px; margin-bottom: 24px; padding: 0 16px; font-size: 15px}
+
+    @media (max-width: 1180px) {
+      .g4 {grid-template-columns: repeat(2, minmax(0, 1fr))}
+      .g3 {grid-template-columns: 1fr}
+      .steps {grid-template-columns: repeat(2, minmax(0, 1fr))}
+    }
+    @media (max-width: 900px) {
+      .lnb {height: 64px}
+      .meta, .g2 {grid-template-columns: 1fr}
+    }
+    @media (max-width: 560px) {
+      .hero {padding: 120px 0 32px}
+      section.block {padding: 56px 0}
+      .g4, .steps {grid-template-columns: 1fr}
+      .card {padding: 20px}
+      .sec-lead {font-size: 16px}
+      .rank li {grid-template-columns: 1fr; gap: 12px; padding: 20px}
+      th, td {padding: 12px 14px}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {scroll-behavior: auto}
+      * {transition: none !important}
+    }
+  
+    /* resume */
+    .rs-p {max-width: 680px; margin-top: 16px; font-weight: 400; font-size: 17px; line-height: 1.85; letter-spacing: round(-0.01em, 0.4px); color: var(--text); text-wrap: pretty}
+    .rs-p:first-of-type {margin-top: 0}
+    .rs-sec {margin-top: 48px}
+    .rs-sec:first-of-type {margin-top: 32px}
+    .rs-sec h3 {font-weight: 600; font-size: 22px; line-height: 1.4; letter-spacing: round(-0.02em, 0.4px); color: var(--title); margin-bottom: 16px}
+    .rs-k {margin-bottom: 8px; font-weight: 600; font-size: 18px; letter-spacing: round(-0.01em, 0.4px); color: var(--title); transition: color .2s ease, letter-spacing .25s ease}
+    .rs-sec h4 {margin-top: 24px; font-weight: 600; font-size: 17px; color: var(--title)}
+    .rs-sec h4 + .rs-p {margin-top: 8px}
+    .rs-list {margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px}
+    .rs-list li {position: relative; max-width: 680px; padding-left: 16px; font-weight: 400; font-size: 16px; line-height: 1.7; letter-spacing: round(-0.01em, 0.4px); color: var(--text)}
+    /* 자기소개서: 본문을 조금 더 크게 (메인 타이틀 제외) */
+    #r-jaso .sec-lead {font-size: 20px}
+    #r-jaso .rs-sec h3 {font-size: 25px}
+    #r-jaso .rs-sec + .rs-sec {margin-top: 88px}
+    .rs-list li::before {content: ""; position: absolute; left: 0; top: .8em; width: 5px; height: 5px; border-radius: 50%; background: var(--point)}
+    .tl {margin-top: 32px; display: grid}
+    .tl-item {display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 32px; padding: 32px 0; border-top: 1px solid var(--line)}
+    #r-career .tl-item, #r-train .tl-item, #r-award .tl-item, #r-act .tl-item, #r-etc .tl-item {padding-bottom: 56px}
+    #r-career .tl-item:last-child, #r-train .tl-item:last-child, #r-award .tl-item:last-child, #r-act .tl-item:last-child, #r-etc .tl-item:last-child {padding-bottom: 32px}
+    .tl .tl-item:first-child {border-top: 0}  /* 각 섹션의 맨 첫 항목 위 실선 없음 */
+    .tl-date {margin-top: 6px; font-weight: 500; font-size: 15px; color: var(--meta); letter-spacing: round(-0.02em, 0.4px)}
+    .tl-title + .tl-date + .tl-role {margin-top: 10px}
+    .tl-title {font-weight: 600; font-size: 22px; line-height: 1.35; letter-spacing: round(-0.02em, 0.4px); color: var(--title)}
+    .tl-role {margin-top: 4px; font-size: 16px; color: var(--text-2)}
+    .tl-body .rs-sub {margin-top: 20px; font-weight: 600; font-size: 15px; color: var(--title)}
+    .tl-body .rs-list {margin-top: 8px}
+    .tl-body .rs-p {margin-top: 8px; font-size: 16px}
+    .award {display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--light-blue); color: var(--point-deep); font-weight: 600; font-size: 13px; vertical-align: middle; white-space: nowrap}
+    .id-card {margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px}
+    .id-card .card h3 {margin-top: 4px}
+    @media (max-width: 560px) {
+      #r-jaso .sec-lead {font-size: 17px}
+      #r-jaso .rs-p {font-size: 17px}
+      #r-jaso .rs-sec h3 {font-size: 22px}
+      #r-jaso .rs-sec + .rs-sec {margin-top: 64px}
+      .rs-k, .hero-k {font-size: 16px}
+    }
+    @media (max-width: 900px) {
+      .tl-item {grid-template-columns: 1fr}
+      .id-card {grid-template-columns: 1fr}
+    }
+
+    /* 소개(히어로): 섹션과 같은 좌우 2단 — 왼쪽 이름·버튼, 오른쪽 소개 글 */
+    .hero-top {margin-bottom: 40px}
+    .hero-top .pdf-link {margin: 0}
+    .hero-k {font-weight: 600; font-size: 18px; letter-spacing: round(-0.01em, 0.4px); color: var(--title); transition: color .2s ease}
+    .hero-intro h1 {margin-bottom: 16px; font-size: clamp(30px, 3vw, 40px); line-height: 1.25}
+    .hero-intro h1 .en {margin-left: 10px; font-family: var(--latin); font-weight: 400; font-size: .55em; letter-spacing: round(up, .01em, 0.4px); color: var(--meta)}
+    .hero-intro {margin-top: 40px}
+    /* 소제목(h3) 공통: 소개와 자소서 모두 같은 크기, 아래 간격 24px (격자 안팎 여백 겹침 차이 없이 한 값만 사용) */
+    .hero-intro h3, #r-jaso .rs-sec h3 {margin: 0; font-weight: 600; font-size: 25px; line-height: 1.4; letter-spacing: round(-0.02em, 0.4px); color: var(--title)}
+    .hero-intro h3 + .rs-p, #r-jaso .rs-sec h3 + .rs-p {margin-top: 24px}
+    @media (max-width: 560px) {.hero-intro h3, #r-jaso .rs-sec h3 {font-size: 22px}}
+    /* interaction (참고: leche.github.io/about.html — 고정 제목·밑줄 호버·색 전환) */
+    section.block.is-current .sec-head::before {color: var(--point-deep)}
+    #r-jaso .rs-sec:first-of-type {margin-top: 0}
+    .sec-head h2 {transition: color .3s ease; font-weight: 600; font-size: 18px; line-height: 1.4; letter-spacing: round(-0.01em, 0.4px)}  /* 위 소제목(태도·경험·UX/UI, .rs-k)과 같은 크기·굵기 */
+    @media (max-width: 560px) {.sec-head h2 {font-size: 16px}}  /* .rs-k와 같은 전환 기준(560px) */
+    section.block.is-current .sec-head h2 {color: var(--text)}
+
+    .progress {position: fixed; z-index: 60; top: 0; left: 0; width: 100%; height: 3px; background: var(--point); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none}
+
+    .tl-date {transition: color .2s ease}
+    .tl-item:hover .tl-date {color: var(--point-deep)}
+    .id-card .card {transition: border-color .25s ease, transform .25s ease}
+    .id-card .card:hover {border-color: var(--point); transform: translateY(-3px)}
+
+    .js .reveal {opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.22, .61, .36, 1), transform .6s cubic-bezier(.22, .61, .36, 1)}
+    .js .reveal.in {opacity: 1; transform: none}
+    .js .id-card .reveal:nth-child(2) {transition-delay: .08s}
+    .js .id-card .reveal:nth-child(3) {transition-delay: .16s}
+
+    /* '01. About'은 움직이지 않고 소개 글 맨 위에 한 번만 보인다(왼쪽 고정 해제). 아래 여백은 바깥 margin으로 둔다 */
+    #r-jaso {padding-bottom: 0}
+    .about-wrap {margin-bottom: 80px}
+    @media (max-width: 900px) {.about-wrap {margin-bottom: 56px}}
+    @media (min-width: 1181px) {
+      .hero > .inner > .hero-head {position: static !important}
+      /* About 소개 글 아래 선: 전체 폭 선 대신, UX/UI·경험·태도 사이의 선과 같은 모양(본문 폭, 위 72px·아래 40px) */
+      #r-jaso {border-top: 0; padding-top: 0}
+      #r-jaso .rs-sec:first-of-type {margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line)}
+    }
+    @media (min-width: 1181px) {
+      .block > .inner {display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 56px; align-items: start}
+      .block > .inner > .sec-head {grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 104px}
+      .block > .inner > :not(.sec-head) {grid-column: 2; min-width: 0}
+      .sec-head .sec-lead {margin-top: 12px; font-size: 15px}
+      .block > .inner > .sec-head + * {margin-top: 0}
+      #r-jaso .sec-head .sec-lead {font-size: 15px}
+      #r-jaso > .inner {display: block}
+      #r-jaso .rs-sec {display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 56px; align-items: start; margin-top: 0}
+      #r-jaso .rs-sec + .rs-sec {margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)}
+      #r-jaso .rs-sec > .rs-k {grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 104px; margin: 0}
+      #r-jaso .rs-sec > :not(.rs-k) {grid-column: 2; min-width: 0}
+      .hero > .inner {display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 56px; align-items: start}
+      .hero > .inner > .hero-top {grid-column: 1 / -1}
+      .hero > .inner > .hero-head {grid-column: 1; position: sticky; top: 104px}
+      .hero > .inner > .hero-intro {grid-column: 2; min-width: 0; margin-top: 0}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal {opacity: 1; transform: none}
+      .progress {display: none}
+      .id-card .card:hover {transform: none}
+    }
+    @media print {
+      .js .reveal {opacity: 1; transform: none}
+      .progress {display: none}
+    }
+    /* 강조색 위 글자색(라이트=흰색, 다크=어두운 색) */
+    :root {--on-point: #fff}
+    /* 다크 모드 강조색: 슈퍼문 — 흰색·은회색 달빛 */
+    :root[data-theme="dark"] {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e;}
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e;}
+    }
+
+    /* 프로젝트 목록 (시안 A2: 큰 제목 목록 + 썸네일 호버) */
+    main.pj {padding-top: 72px}
+    .pj-head {padding: 72px 0 56px}
+    .pj-k {font-family: 'Plus Jakarta Sans', var(--latin), sans-serif; font-weight: 600; font-size: 13px; letter-spacing: round(up, .12em, 0.4px); color: var(--point)}
+    .pj-head h1 {margin-top: 20px; font-weight: 600; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.25; letter-spacing: round(-0.04em, 0.4px)}
+    .pj-more {padding: 120px 0 140px; border-top: 1px solid var(--line)}
+    .pj-body {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; padding: 96px 0 120px; min-height: calc(100vh - 72px - 260px)}
+    .pj-list {display: flex; flex-direction: column; gap: 12px}
+    .pj-item {display: flex; align-items: center; flex-wrap: nowrap; gap: 8px 20px; text-decoration: none; color: #cfcfcf; transition: color .25s ease}
+    :root[data-theme="dark"] .pj-item {color: #3a3a3a}
+    .pj-name {font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif; font-weight: 600; font-size: clamp(34px, 4.6vw, 68px); line-height: 1.15; white-space: nowrap; letter-spacing: round(-0.04em, 0.4px)}
+    .pj-tag {padding: 4px 12px; border-radius: 999px; background: currentColor; font-family: var(--latin); font-weight: 600; font-size: 12px; letter-spacing: round(up, .04em, 0.4px); white-space: nowrap}
+    .pj-tag span {color: var(--bg); mix-blend-mode: normal}
+    .pj-no {font-family: var(--latin); font-size: 14px; color: inherit}
+    .pj-item.on, .pj-item:hover, .pj-item:focus-visible {color: var(--text)}
+    .pj-item.on .pj-tag, .pj-item:hover .pj-tag {background: var(--text)}
+    .pj-item.soon .pj-name::after {content: "준비중"; margin-left: 14px; font-family: var(--sans); font-weight: 500; font-size: 14px; letter-spacing: 0; vertical-align: middle}
+    .pj-thumbs {position: relative; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; background: var(--surface)}
+    .pj-thumbs img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .35s ease, transform .5s ease}
+    .pj-thumbs img.on {opacity: 1; transform: none}
+    .pj-m {display: none}
+    @media (max-width: 900px) {
+      .pj-head {padding: 48px 0 36px}
+      .pj-body {grid-template-columns: 1fr; padding: 48px 0 80px; min-height: 0}
+      .pj-thumbs {display: none}
+      .pj-list {gap: 40px}
+      .pj-item {color: var(--text); flex-wrap: wrap}
+      .pj-name {font-size: clamp(32px, 9vw, 52px)}
+      .pj-tag {background: var(--text)}
+      .pj-m {display: block; flex-basis: 100%; margin-top: 8px; aspect-ratio: 4 / 3; border-radius: 16px; object-fit: cover; width: 100%; background: var(--surface)}
+    }
+    @media (prefers-reduced-motion: reduce) {.pj-thumbs img, .pj-item {transition: none}}
+    /* 대표 프로젝트: 하나씩 크게(번갈아 좌우) + 아래 전체 목록(웹 UX/UI는 넓게, 그 외는 좁게). 목업은 임시(동행 앱 화면) */
+    .pj-top {display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; scroll-margin-top: 110px}
+    .pj-h2 {margin: 0; font-weight: 600; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.2; letter-spacing: round(-0.04em, 0.4px); color: var(--text)}
+    .pj-feats {display: flex; flex-direction: column; gap: 96px; margin-top: 72px}
+    .pj-feat {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px}
+    .pj-feat.rev .pj-phone {order: 2}
+    .pj-phone {display: flex; justify-content: center}
+    .pj-phone img {width: min(294px, 70%); height: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,.14))}
+    .pj-info {display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 460px}
+    .pj-feat.rev .pj-info {justify-self: end}
+    .pj-tagline {margin: 0; font-family: 'Plus Jakarta Sans', var(--latin), sans-serif; font-weight: 600; font-size: 13px; letter-spacing: round(up, .1em, 0.4px); color: var(--point-deep)}
+    .pj-ft {margin: 0; font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif; font-weight: 600; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.12; letter-spacing: round(-0.04em, 0.4px); color: var(--text)}
+    .pj-fd {margin: 0; font-size: 18px; line-height: 1.6; color: var(--text-2)}
+    .pj-go, .pj-card {text-decoration: none; color: inherit}
+    .pj-go {margin-top: 10px; padding: 14px 24px; border: 1px solid #ebebeb; border-radius: 10px; background: #fff; color: #111; font: inherit; font-weight: 500; font-size: 16px; cursor: pointer; transition: border-color .2s ease}
+    .pj-go:hover {border-color: #d9d9d9}
+    .pj-all {margin-top: 140px}
+    .pj-grid {display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 20px; margin-top: 24px; grid-auto-flow: dense}
+    .pj-card.wide {grid-column: span 8}
+    .pj-card.narrow {grid-column: span 4}
+    .pj-media {display: flex; justify-content: center; align-items: flex-end; gap: 20px; height: 440px; overflow: hidden; border-radius: 12px; background: var(--light-blue, #f2f4f6); padding-top: 40px; transition: transform .4s ease}
+    :root[data-theme="dark"] .pj-media {background: #1a1a1a}
+    .pj-media img {height: 92%; width: auto; transform: translateY(8%); transition: transform .5s ease}
+    .pj-card:hover .pj-media img, .pj-card:focus-visible .pj-media img {transform: translateY(2%)}
+    .pj-ct {margin: 16px 0 0; font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif; font-weight: 600; font-size: 18px; color: var(--text)}
+    .pj-cd {margin: 4px 0 0; font-size: 15px; color: var(--text-2)}
+    .pj-cm {margin: 8px 0 0; font-family: var(--latin); font-size: 13px; letter-spacing: round(up, .04em, 0.4px); color: var(--meta); text-transform: uppercase}
+    .pj-cm b {color: var(--point-deep); font-weight: 600}
+    @media (max-width: 900px) {
+      .pj-feats {gap: 72px; margin-top: 48px}
+      .pj-feat {grid-template-columns: 1fr; gap: 28px}
+      .pj-feat.rev .pj-phone {order: 0}
+      .pj-feat.rev .pj-info {justify-self: start}
+      .pj-grid {grid-template-columns: 1fr}
+      .pj-card.wide, .pj-card.narrow {grid-column: auto}
+      .pj-media {height: 360px}
+      .pj-all {margin-top: 96px}
+    }
+    @media (prefers-reduced-motion: reduce) {.pj-media img, .pj-media {transition: none}}
+
+    .pj-featwrap {padding: 96px 0 40px}
+    .pj-featwrap .pj-feats {margin-top: 0}
+    .pj-body {border-top: 1px solid var(--line)}
+    .pj-other {padding: 96px 0 140px; border-top: 1px solid var(--line)}
+    .pj-oh {margin-top: 20px; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.25; letter-spacing: round(-0.04em, 0.4px)}
+    .pj-empty {margin-top: 32px; font-size: 16px; color: var(--meta)}
+    .pj-other .pj-grid {margin-top: 40px}
+    /* A3: 크게 보여주는 부분은 화면 폭 전체를 쓰는 밴드(배경색 교대) */
+    .pj-featwrap {padding: 0}
+    .pj-featwrap > .inner {width: 100%; margin: 0}
+    .pj-featwrap .pj-feats {gap: 0}
+    .pj-featwrap .pj-feat {min-height: min(760px, 90vh); padding: 80px max(var(--gutter), calc((100% - 1200px) / 2)); background: none}
+    .pj-featwrap .pj-feat.rev {background: none}
+    .pj-featwrap .pj-phone img {width: min(294px, 62%)}
+    @media (max-width: 900px) {.pj-featwrap .pj-feat {min-height: 0; padding: 56px var(--gutter)}}
+      .pj-actions {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px}
+    .pj-actions .pj-go {margin-top: 0}
+    /* index 기준 정렬: 내용 폭 1200px, 좌우 끝을 푸터 라인에 맞춤 */
+    body main .inner {width: min(1200px, calc(100% - 2 * var(--gutter))); max-width: none; margin-inline: auto}
+    body main .pj-featwrap > .inner {width: 100%}
+    body .pj-body, body .pj-other {padding-block: 120px}
+    body main .pj-k {font-size: 16px; letter-spacing: 0.8px; color: var(--point)}
+    body .pj-head h1, body .pj-oh {font-size: 30px; line-height: 1.4; letter-spacing: -1.2px}
+    @media (min-width: 901px) {
+      body .pj-feat .pj-phone {justify-content: flex-start}
+      body .pj-feat .pj-info {justify-self: end}
+      body .pj-feat.rev .pj-phone {justify-content: flex-end}
+      body .pj-feat.rev .pj-info {justify-self: start}
+    }
+    @media (max-width: 900px) {body .pj-body, body .pj-other {padding-block: 96px}}
+    @media (max-width: 560px) {body .pj-head h1, body .pj-oh {font-size: 24px; letter-spacing: -0.8px}}
+    /* 대표 프로젝트 영역 축소 */
+    body main .pj-featwrap .pj-feat {min-height: 0; padding-block: 40px}
+    body main .pj-featwrap .pj-phone img {width: 150px}
+    @media (max-width: 900px) {body main .pj-featwrap .pj-feat {padding-block: 32px; gap: 20px} body main .pj-featwrap .pj-phone img {width: 130px}}
+    body main .pj-featwrap .pj-phone img.pj-screen {width: min(460px, 100%); height: auto; border-radius: 12px; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, .18))}
+    @media (max-width: 900px) {body main .pj-featwrap .pj-phone img.pj-screen {width: 100%}}
+    body main .pj-featwrap .pj-phone img.pj-shot {height: auto; border-radius: 18px; border: 4px solid #111; box-sizing: border-box; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, .14))}
+    /* 등장 효과: 아래에서 떠오르며 흐림이 걷힘 (JS가 .fx를 붙인 경우에만) */
+    .fx:not(.in) {opacity: 0}
+    .fx.in {animation: pj-up .9s cubic-bezier(.22, 1, .36, 1) var(--d, 0s) backwards}
+    .pj-phone.fx.in {animation-name: pj-rise; animation-duration: 1.1s}
+    @keyframes pj-up {from {opacity: 0; translate: 0 32px; filter: blur(8px)}}
+    @keyframes pj-rise {from {opacity: 0; translate: 0 110px; scale: .94; filter: blur(12px)}}
+    body main .pj-feat {overflow: hidden}
+    @media (hover: hover) {.pj-go:hover {translate: 0 -2px} .pj-go {transition: translate .2s ease, border-color .2s ease}}
+    /* 좌우 등장(PC): 각자 놓인 쪽에서 가운데로 */
+    @media (min-width: 901px) {
+      .pj-feat .pj-info > .fx.in {animation-name: pj-r}
+      .pj-feat.rev .pj-info > .fx.in {animation-name: pj-l}
+      .pj-feat .pj-phone.fx.in {animation-name: pj-l-big}
+      .pj-feat.rev .pj-phone.fx.in {animation-name: pj-r-big}
+    }
+    @keyframes pj-r {from {opacity: 0; translate: 90px 0; filter: blur(8px)}}
+    @keyframes pj-l {from {opacity: 0; translate: -90px 0; filter: blur(8px)}}
+    @keyframes pj-r-big {from {opacity: 0; translate: 140px 0; scale: .96; filter: blur(12px)}}
+    @keyframes pj-l-big {from {opacity: 0; translate: -140px 0; scale: .96; filter: blur(12px)}}
+    @media (prefers-reduced-motion: reduce) {.fx:not(.in) {opacity: 1} .fx.in {animation: none} body main .pj-feat .pj-phone img {transition: none}}
+    /* 앱만: 화면 2장 / 웹+앱: 웹 화면 위에 앱을 겹침 */
+    body main .pj-phone.duo {align-items: flex-start; gap: 16px}
+    body main .pj-phone.duo img:last-child {margin-top: 36px}
+    body main .pj-phone.combo {align-items: flex-end}
+    body main .pj-featwrap .pj-phone.combo img.pj-web {width: min(440px, 80%); height: auto; border-radius: 12px; border: 1px solid rgba(127, 127, 127, .25); box-sizing: border-box; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, .14))}
+    body main .pj-featwrap .pj-phone.combo img:not(.pj-web) {width: 120px; margin-left: -56px; margin-bottom: -16px; position: relative}
+    body main .pj-featwrap .pj-phone.combo {padding-bottom: 24px}
+    @media (max-width: 900px) {
+      body main .pj-featwrap .pj-phone.combo {justify-content: center}
+      body main .pj-phone.duo {justify-content: center; gap: 12px}
+      body main .pj-featwrap .pj-phone.combo img.pj-web {width: 84%}
+      body main .pj-featwrap .pj-phone.combo img:not(.pj-web) {width: 92px; margin-left: -48px}
+    }
+    body main .pj-phone.pair {align-items: flex-start}
+    body main .pj-featwrap .pj-phone.pair img {width: min(380px, 64%); height: auto; border-radius: 12px; border: 1px solid rgba(127, 127, 127, .35); box-sizing: border-box; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, .22))}
+    body main .pj-featwrap .pj-phone.pair img:last-child {margin: 72px 0 0 -28%; position: relative}
+    @media (max-width: 900px) {body main .pj-phone.pair {justify-content: center} body main .pj-featwrap .pj-phone.pair img:last-child {margin-top: 48px}}
+    body main .pj-featwrap .pj-feat .pj-phone img {filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .1))}
+    /* 준비중 모달: 첫 화면(index) 모달과 같은 모양 */
+    .pdf-dlg {width: min(480px, calc(100% - 40px)); padding: 0; border: 1px solid rgba(127, 127, 127, .14); border-radius: 20px; background: var(--bg); color: var(--title); box-shadow: 0 3px 10px rgba(0, 0, 0, .08)}
+    .pdf-dlg::backdrop {background: rgba(17, 17, 17, .4)}
+    body .pdf-dlg .pdf-body {display: flex; flex-direction: column; gap: 16px; padding: 32px}
+    body .pdf-dlg .pdf-label {color: #8e8e93; font-weight: 600; font-size: 15px; line-height: 1.2}
+    body .pdf-dlg h3 {margin: 0; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.4px}
+    body .pdf-dlg p {margin: 0; font-weight: 300; font-size: 18px; line-height: 1.7; letter-spacing: -0.4px; color: var(--text-2, #555)}
+    body .pdf-dlg form {margin: 0; display: flex; justify-content: flex-end}
+    body .pdf-dlg .btn {min-width: 0; min-height: 0; width: auto; padding: 10px 24px; border: 0; border-radius: 30px; background: #31afee; color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -0.4px; cursor: pointer}
+    html body dialog#pdfDialog p, html body dialog p {font-size: 16px !important}
+  </style>
+  <link rel="stylesheet" href="assets/css/lnb-sub.css">
+  <link rel="stylesheet" href="assets/css/type.css">
+</head>
+
+<body>
+  <header class="lnb" id="lnb">
+    <div class="lnb-left">
+      <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Seonyi Shin</span></a>
+      <nav class="lnb-nav" aria-label="주요 메뉴">
+      <a href="about.html" data-ko="소개" data-en="About">소개</a>
+      <a href="resume.html" data-ko="이력서" data-en="Resume">이력서</a>
+      <a href="projects.html" aria-current="page" data-ko="프로젝트" data-en="Projects">프로젝트</a>
+    </nav>
+    </div>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드로 변경">
+      <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="2.7" stroke="currentColor" stroke-width="1.5" />
+        <path d="M8 1.3v1.4M8 13.3v1.4M3.3 3.3l1 1M11.7 11.7l1 1M1.3 8h1.4M13.3 8h1.4M4.3 11.7l-1 1M12.7 3.3l-1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M13.5 9.4A5.8 5.8 0 0 1 6.6 2.5a5.8 5.8 0 1 0 6.9 6.9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </header>
+
+  <main class="pj">
+    <section class="pj-head"><div class="inner">
+      <p class="pj-k">UX/UI PROJECTS</p>
+      <h1>경험을 설계한<br>다섯 가지 프로젝트</h1>
+    </div></section>
+    <section class="pj-featwrap" aria-label="UX/UI 프로젝트"><div class="inner">
+        <div class="pj-feats">
+          <article class="pj-feat">
+            <div class="pj-phone pair"><img src="images/spacelog/ds-space.webp" alt="Spacelog 우주 화면" width="1440" height="810" loading="lazy" decoding="async"><img src="images/spacelog/ds-list.webp" alt="Spacelog 리스트 보기 화면" width="1440" height="810" loading="lazy" decoding="async"></div>
+            <div class="pj-info">
+              <p class="pj-tagline">TEAM · UX/UI</p>
+              <h3 class="pj-ft">Spacelog</h3>
+              <p class="pj-fd">흩어진 기록을 한곳에 모으고 쉽게 찾게 해 주는 기록 수집 관리 서비스</p>
+              <div class="pj-actions"><a class="pj-go" href="spacelog.html">프로젝트 설명보기</a><a class="pj-go" href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 확인하기</a></div>
+            </div>
+          </article>
+          <article class="pj-feat rev">
+            <div class="pj-phone duo"><img src="images/betterfit/mock-bf-home.webp" alt="BetterFit 홈 화면" width="590" height="1209" loading="lazy" decoding="async"><img src="images/betterfit/mock-bf-rhythm.webp" alt="BetterFit 운동 리듬 화면" width="590" height="1209" loading="lazy" decoding="async"></div>
+            <div class="pj-info">
+              <p class="pj-tagline">FINAL · MOBILE</p>
+              <h3 class="pj-ft">BetterFit</h3>
+              <p class="pj-fd">운동 기록으로 지난주와 이번 주를 비교하는 모바일 웹앱</p>
+              <div class="pj-actions"><a class="pj-go" href="betterfit.html">프로젝트 설명보기</a><a class="pj-go" href="prototype/betterfit/index.html" target="_blank" rel="noopener">서비스 확인하기</a></div>
+            </div>
+          </article>
+          <article class="pj-feat">
+            <div class="pj-phone combo"><img class="pj-web" src="images/career-route/career-route-web.webp" alt="Career Route 웹 홈 화면 시안" width="1200" height="761" loading="lazy" decoding="async"><img src="images/career-route/mock-cr-home.webp" alt="Career Route 모바일 홈 화면 시안" width="590" height="1209" loading="lazy" decoding="async"></div>
+            <div class="pj-info">
+              <p class="pj-tagline">WEB · MOBILE</p>
+              <h3 class="pj-ft">Career Route</h3>
+              <p class="pj-fd">경험을 기록하고 목표를 관리하는 커리어 서비스<br>면접으로 경험을 발견하는 코칭 기능도 있습니다.</p>
+              <div class="pj-actions"><a class="pj-go" href="yeokjeon.html">프로젝트 설명보기</a><button class="pj-go" type="button" data-soon="서비스">서비스 확인하기</button></div>
+            </div>
+          </article>
+          <article class="pj-feat rev">
+            <div class="pj-phone duo"><img src="images/carelink/mock-cl-lang.webp" alt="CareLink 언어 선택 화면" width="590" height="1209" loading="lazy" decoding="async"><img src="images/carelink/mock-cl-home.webp" alt="CareLink 홈 화면" width="590" height="1209" loading="lazy" decoding="async"></div>
+            <div class="pj-info">
+              <p class="pj-tagline">HACKATHON · MOBILE</p>
+              <h3 class="pj-ft">CareLink</h3>
+              <p class="pj-fd">국내 거주 외국인을 위한 의료 맥락 번역 서비스</p>
+              <div class="pj-actions"><button class="pj-go" type="button" data-soon="설명">프로젝트 설명보기</button><button class="pj-go" type="button" data-soon="서비스">서비스 확인하기</button></div>
+            </div>
+          </article>
+          <article class="pj-feat">
+            <div class="pj-phone duo"><img src="images/donghaeng/phone-splash.webp" alt="동행 시작 화면" width="294" height="601" loading="lazy" decoding="async"><img src="images/donghaeng/phone-checklist.webp" alt="동행 체크리스트 화면" width="294" height="601" loading="lazy" decoding="async"></div>
+            <div class="pj-info">
+              <p class="pj-tagline">TEAM · MOBILE</p>
+              <h3 class="pj-ft">동행</h3>
+              <p class="pj-fd">유족 행정 책임자를 위한 사후 행정 안내 서비스</p>
+              <div class="pj-actions"><button class="pj-go" type="button" data-soon="설명">프로젝트 설명보기</button><button class="pj-go" type="button" data-soon="서비스">서비스 확인하기</button></div>
+            </div>
+          </article>
+        </div>
+      </div></section>
+    <div class="inner pj-body">
+      <nav class="pj-list" aria-label="프로젝트 목록" id="pjList">
+        <a class="pj-item" href="spacelog.html" data-i="0"><span class="pj-name">Spacelog</span><span class="pj-tag"><span>TEAM · UX/UI</span></span><img class="pj-m" src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" loading="lazy"></a>
+        <a class="pj-item" href="betterfit.html" data-i="1"><span class="pj-name">BetterFit</span><span class="pj-tag"><span>FINAL · MOBILE</span></span><img class="pj-m" src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면" loading="lazy"></a>
+        <a class="pj-item" href="yeokjeon.html" data-i="2"><span class="pj-name">Career Route</span><span class="pj-tag"><span>WEB · MOBILE</span></span><img class="pj-m" src="images/career-route/career-route.webp" alt="Career Route 홈 화면 시안" loading="lazy"></a>
+        <a class="pj-item" href="#" data-soon="1" data-i="3"><span class="pj-name">CareLink</span><span class="pj-tag"><span>HACKATHON · MOBILE</span></span><img class="pj-m" src="images/carelink/carelink.webp" alt="CareLink 앱 화면: 언어 선택, 로그인, 홈" loading="lazy"></a>
+        <a class="pj-item" href="#" data-soon="1" data-i="4"><span class="pj-name">동행</span><span class="pj-tag"><span>TEAM · MOBILE</span></span><img class="pj-m" src="images/donghaeng/donghaeng.webp" alt="동행 앱 화면: 시작 화면과 체크리스트" loading="lazy"></a>
+      </nav>
+      <div class="pj-thumbs" id="pjThumbs" aria-hidden="true"><img src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" class="on"><img src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면"><img src="images/career-route/career-route.webp" alt="Career Route 홈 화면 시안"><img src="images/carelink/carelink.webp" alt="CareLink 앱 화면"><img src="images/donghaeng/donghaeng.webp" alt="동행 앱 화면: 시작 화면과 체크리스트"></div>
+    </div>
+    <section class="pj-other" aria-label="그래픽 및 브랜딩 프로젝트" hidden>
+      <div class="inner">
+        <p class="pj-k">OTHER PROJECTS</p>
+        <h2 class="pj-oh">그래픽 및 브랜딩<br>프로젝트</h2>
+        <div class="pj-grid" id="otherGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="pdf-dlg" id="pdfDialog" aria-labelledby="pdfTitle">
+    <div class="pdf-body">
+      <span class="pdf-label">BetterFit</span>
+      <h3 id="pdfTitle">준비중입니다.</h3>
+      <p>해당 작업은 현재 정리 중입니다. 곧 업데이트할 예정입니다.</p>
+      <form method="dialog"><button class="btn">확인</button></form>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('themeToggle');
+      function sync() {var d = root.dataset.theme === 'dark'; btn.setAttribute('aria-label', d ? '라이트 모드로 변경' : '다크 모드로 변경'); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', d ? '#121212' : '#ffffff');}
+      btn.addEventListener('click', function () {root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try {localStorage.setItem('ss-theme', root.dataset.theme);} catch (e) { } sync();});
+      sync();
+      var items = [].slice.call(document.querySelectorAll('.pj-item')), imgs = [].slice.call(document.querySelectorAll('#pjThumbs img'));
+      function show(i) {items.forEach(function (a, k) {a.classList.toggle('on', k === i);}); imgs.forEach(function (m, k) {m.classList.toggle('on', k === i);});}
+      items.forEach(function (a, i) {a.addEventListener('mouseenter', function () {show(i);}); a.addEventListener('focus', function () {show(i);});});
+      show(0);
+      var d = document.getElementById('pdfDialog');
+      items.forEach(function (a) {if (a.dataset.soon) a.addEventListener('click', function (e) {e.preventDefault(); d.querySelector('.pdf-label').textContent = a.querySelector('.pj-name').textContent; if (d.showModal) d.showModal();});});
+      d.addEventListener('click', function (e) {if (e.target === d) d.close();});
+      [].forEach.call(document.querySelectorAll('button.pj-go[data-soon]'), function (b) {b.addEventListener('click', function () {var l = d.querySelector('.pdf-label'); l.textContent = b.closest('.pj-info').querySelector('.pj-ft').textContent; if (d.showModal) d.showModal();});});
+      var bar = document.getElementById('lnb'); var last = 0; function b() {var y = window.scrollY; bar.classList.toggle('stuck', y > 8); if (y > last + 4 && y > 40) bar.classList.add('hide'); else if (y < last - 4 || y <= 8) bar.classList.remove('hide'); last = y;} bar.addEventListener('focusin', function () {bar.classList.remove('hide');}); window.addEventListener('scroll', b, {passive: true}); b();
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {window.addEventListener('load', function () {navigator.serviceWorker.register('sw.js').catch(function () { });});}
+    })();
+  </script>
+  <script>
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {es.forEach(function (e) {if (e.isIntersecting) {e.target.classList.add('in'); io.unobserve(e.target);}});}, {threshold: .15});
+      function add(el, d) {el.style.setProperty('--d', d + 's'); el.classList.add('fx'); io.observe(el);}
+      [].forEach.call(document.querySelectorAll('.pj-head .inner > *'), function (el, i) {add(el, i * .12);});
+      [].forEach.call(document.querySelectorAll('.pj-feat'), function (f) {
+        [].forEach.call(f.querySelectorAll('.pj-info > *'), function (el, i) {add(el, .15 + i * .1);});
+      });
+      [].forEach.call(document.querySelectorAll('.pj-item, .pj-other .inner > *'), function (el, i) {add(el, (i % 5) * .08);});
+    })();
+  </script>
+  <script src="assets/js/cursor-dot.js" defer></script>
+  <link rel="stylesheet" href="assets/css/page-frame.css">
+  <script src="assets/js/page-frame.js" defer></script>
+  <script src="assets/js/sub-menu.js" defer></script>
+</body>
+</html>

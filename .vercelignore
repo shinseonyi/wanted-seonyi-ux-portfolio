@@ -1,0 +1,7 @@
+donghaeng.html
+images/donghaeng/donghaeng-thumb.webp
+CLAUDE.md
+.env*
+
+# 쓰지 않는 파일 보관
+_unused/

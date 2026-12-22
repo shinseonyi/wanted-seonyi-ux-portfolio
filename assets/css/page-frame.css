@@ -1,0 +1,26 @@
+/* 모든 하위 페이지 공통: 마무리 문구 + 푸터. 값은 index.html과 같게 */
+@font-face {font-family: 'Plus Jakarta Sans'; font-weight: 400; font-display: swap; src: url('../../fonts/PlusJakartaSans-Regular.ttf') format('truetype');}
+@font-face {font-family: 'Plus Jakarta Sans'; font-weight: 600; font-display: swap; src: url('../../fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');}
+:root {--pf-bg: #fff; --pf-text: #111; --pf-mid: #eaf3ff; --pf-edge: #31afee; --pf-brand: #31afee}
+
+.pf-frame {font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif; text-align: left; color: var(--pf-text)}
+.pf-frame .inner {width: min(1200px, calc(100% - 64px)); max-width: none; margin: 0 auto; padding: 0}
+.pf-frame .closing {padding: 160px 0 0}
+.pf-frame .closing .inner {display: flex; flex-direction: column; align-items: flex-start; gap: 24px}
+.pf-frame h2 {margin: 0; font-family: 'Pretendard', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.4; letter-spacing: -1.2px; color: var(--pf-text)}
+.pf-frame .footer {margin: 0; padding: 64px 0 56px; border: 0; background: linear-gradient(to bottom, transparent 46%, var(--pf-mid) 88%, var(--pf-edge))}
+.pf-frame .f-bottom {text-align: left; font-size: 14px; line-height: 1.4}
+.pf-frame .f-bottom b {font-weight: 600; font-size: 14px; color: var(--pf-brand)}
+.pf-frame .f-bottom .copy {margin: 16px 0 0; font-weight: 400; font-size: 14px; color: var(--pf-text)}
+@media (max-width: 560px) {.pf-frame h2 {font-size: 24px; letter-spacing: -.8px} .pf-frame .closing {padding-top: 96px}}
+:root[data-theme="dark"] {--pf-bg: #121212; --pf-text: #f2f3f5; --pf-mid: #1c1e22; --pf-edge: #1c1e22; --pf-brand: #e9ebef}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {--pf-bg: #121212; --pf-text: #f2f3f5; --pf-mid: #1c1e22; --pf-edge: #1c1e22; --pf-brand: #e9ebef}
+}
+/* 푸터: 왼쪽 문구, 오른쪽 원형 아이콘 */
+.pf-frame .f-bottom {display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px}
+.pf-frame .f-icons {position: relative; display: flex; gap: 10px}
+.pf-frame .f-ic {display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(127, 127, 127, .28); border-radius: 50%; background: var(--pf-bg); color: var(--pf-text); cursor: pointer; transition: border-color .2s ease}
+.pf-frame .f-ic:hover, .pf-frame .f-ic:focus-visible {border-color: #31afee}
+.pf-frame .f-ic svg {width: 17px; height: 17px}
+.pf-frame .f-soon {position: absolute; right: 0; bottom: 44px; white-space: nowrap; font-size: 12px}

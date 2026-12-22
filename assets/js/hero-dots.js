@@ -13,7 +13,7 @@
   var titleEl = document.querySelector('.hero-1 .hero-title');
   var heroEl = document.querySelector('.hero-1');
   var AUTO_DUR = 2.8, CUE_AT = .5;                   // 클릭했을 때 연출 전체(0→100%)가 자동으로 흘러가는 시간(초). 연출은 모두 스크롤 진행도(p)에 묶여 있어 스크롤을 멈추면 멈춘다
-  function finishNow() { root.classList.remove('dots-intro'); root.classList.remove('dots-ui'); root.style.removeProperty('--sy'); }
+  function finishNow() { root.classList.remove('dots-intro'); root.classList.remove('dots-ui'); root.classList.remove('dots-nav'); root.style.removeProperty('--sy'); }
   if (!titleEl) { finishNow(); return; }
 
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
@@ -137,12 +137,14 @@
       [whoL, whoR].forEach(function (el) { el.style.top = r.top + 'px'; el.style.fontSize = cs.fontSize; el.style.fontFamily = cs.fontFamily; el.style.lineHeight = r.height + 'px'; el.style.letterSpacing = cs.letterSpacing; });
       whoL.style.left = r.left + 'px'; whoL.style.fontWeight = cs.fontWeight; whoL.style.color = cs.color;
       whoR.style.right = r.left + 'px'; whoR.style.fontWeight = cs.fontWeight; whoR.style.color = 'rgba(255,255,255,.6)';
+      // 좁은 화면(560px 이하): 이름과 직군을 본문과 같은 좌우 여백에 두고, 겹치지 않게 직군만 14px
+      if (window.innerWidth <= 560) { var sp = document.querySelector('.sc-split'), m = sp ? sp.getBoundingClientRect().left : 24; whoL.style.left = whoR.style.right = m + 'px'; whoR.style.fontSize = '14px'; }
     }
     if (!document.getElementById('dotsEnterCss')) {
       var st = document.createElement('style'); st.id = 'dotsEnterCss';
       st.textContent = '@property --dots-ang{syntax:"<angle>";inherits:false;initial-value:0deg}' +
         '.dots-enter{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none;opacity:0;transition:opacity .6s ease;' +
-        'padding:13px 26px;border-radius:999px;font:500 17px/1 var(--latin,Inter,sans-serif);letter-spacing:.02em;color:rgba(255,255,255,.88);background:rgba(10,12,18,.72);isolation:isolate}' +
+        'padding:13px 26px;border-radius:999px;font:600 16px/1 var(--latin,sans-serif,sans-serif);letter-spacing:.8px;color:rgba(255,255,255,.88);background:rgba(10,12,18,.72);isolation:isolate}' +
         '.dots-enter::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;' +
         'background:conic-gradient(from var(--dots-ang),rgba(255,255,255,.08) 0deg,rgba(255,255,255,.08) 200deg,#31afee 270deg,#a7e3ff 320deg,#fff 345deg,rgba(255,255,255,.08) 360deg);' +
         '-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);' +
@@ -224,7 +226,7 @@
       root.style.setProperty('--sy', (-off).toFixed(1) + 'px');
       var rp = tt < 0 ? 0 : clamp01((tt - FILL_START) / FILL_DUR), m = smooth01(rp);
       titleEl.style.setProperty('--ro', m.toFixed(3));
-      if ((pd > .1) !== uiShown) { uiShown = pd > .1; root.classList.toggle('dots-ui', uiShown); }   // 글자가 드러나기 전(점이 떨어지는 중간)부터 나타남          // 설명·스크롤 표시·로고·버튼이 같이 나타남(되감으면 다시 숨음)
+      if ((pd > .1) !== uiShown) { uiShown = pd > .1; root.classList.toggle('dots-ui', uiShown); } root.classList.toggle('dots-nav', pd >= .98);   // 상단 메뉴바는 내려오는 동작이 끝난 뒤에   // 글자가 드러나기 전(점이 떨어지는 중간)부터 나타남          // 설명·스크롤 표시·로고·버튼이 같이 나타남(되감으면 다시 숨음)
       fit();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);

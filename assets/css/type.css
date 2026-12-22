@@ -1,0 +1,28 @@
+/* index 기준 글자 규칙. 글꼴: Pretendard(한글·본문), Plus Jakarta Sans(영문 라벨·제목)
+   크기: 30 페이지 제목 / 24 섹션 제목 / 20 소제목 / 16 본문·라벨 / 14 보조 / 12 배지·연도 */
+
+/* 30 · 600 — 페이지 제목 */
+html body main h1, html body main .pj-oh, html body main .pj-ft, html body main .pj-name {font-size: 30px !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: -1.2px !important}
+/* 24 · 600 — 섹션 제목 */
+html body main h2:not(.sec-head h2), html body main .hero-intro h3, html body main #r-jaso .rs-sec h3 {font-size: 24px !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: -0.4px !important}
+/* 20 · 600 — 소제목 */
+html body main :is(h3.sub, .card h3, h3.tl-title, h4.pins-h) {font-size: 20px !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: -0.4px !important}
+/* 16 · 600 — 작은 제목·강조·버튼·라벨 */
+html body main :is(.decision h3, h4, strong, b, .pe-t, .pf-q, button.btn, a.btn, .pj-go, .links a, .eyebrow, .pj-k, .pj-tagline, .rs-k, .sec-head h2, .hero-head) {font-size: 16px !important; font-weight: 600 !important}
+/* 16 · 300 — 본문 */
+html body main :is(p, li, dd):not(.eyebrow, .pj-k, .pj-tagline, .rs-k, .hero-k, .pk-num, .pins-l, .pk-cap, .pe-q, .pi-l, .ins, .note, .caption, .tl-date, .rs-sub, .pe-t, .pf-q) {font-size: 16px !important; font-weight: 300 !important}
+/* 14 — 보조 설명 */
+html body main :is(.note, .caption, .pk-cap, .pe-q, .pi-l, .pins-cap, .ins, .tl-date) {font-size: 14px !important; font-weight: 300 !important}
+html body main :is(.ins span, .ptab span, .ptab b, .ins-btn, .ins-btn span, .pv-b, .pv-load, .pl, .pv, .pi-v span) {font-size: 14px !important}
+html body main :is(.rs-sub, dt, p.pins-l) {font-size: 14px !important; font-weight: 600 !important}
+html body main :is(.steps li, figcaption) {font-size: 14px !important; font-weight: 300 !important}
+html body main :is(.steps li span, figcaption span) {font-size: 14px !important}
+html body main :is(.ptab, figcaption strong) {font-size: 14px !important; font-weight: 600 !important}
+/* 12 — 배지 */
+html body main :is(.award, .tag, .pj-tag, .who, .ins-btn small, .ptab small, .pv-load small) {font-size: 12px !important; font-weight: 600 !important}
+/* 빠뜨린 글꼴 정리: 버튼·코드가 Arial·monospace로 보이지 않게 */
+html body main :is(button, input, select, code) {font-family: 'Pretendard', sans-serif}
+@media (max-width: 560px) {
+  html body main h1, html body main .pj-oh, html body main .pj-ft, html body main .pj-name {font-size: 24px !important; letter-spacing: -0.8px !important}
+  html body main h2:not(.sec-head h2), html body main .hero-intro h3, html body main #r-jaso .rs-sec h3 {font-size: 20px !important}
+}

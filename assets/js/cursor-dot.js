@@ -1,7 +1,7 @@
 /* 마우스 커서를 따라다니는 작은 점 — 모든 화면 페이지 공용 (2026-12-18)
    - 마우스가 있는 기기(hover:hover, pointer:fine)에서만 동작. 터치·"동작 줄이기"·인쇄에서는 숨김.
    - 기본 커서는 그대로 두고 점만 늦게 따라온다. a/button/[data-href]/[role=button] 위에서는 커져 연해진다.
-   - 색은 각 페이지의 --point(없으면 #31afee). 스타일·요소를 스스로 만들므로 페이지에는 <script src="cursor-dot.js" defer>만 넣는다.
+   - 색은 각 페이지의 --point(없으면 #31afee). 스타일·요소를 스스로 만들므로 페이지에는 <script src="assets/js/cursor-dot.js" defer>만 넣는다.
    - <dialog>(모달)는 최상위 레이어라 점이 가려지므로, 점을 popover로 띄워 모달이 열릴 때마다 맨 위로 다시 올린다. */
 (function () {
   'use strict';
@@ -49,8 +49,29 @@
     if (!dot.classList.contains('show')) { cx = tx; cy = ty; dot.classList.add('show'); }
     if (!raf) raf = requestAnimationFrame(loop);
     var t = e.target;
-    dot.classList.toggle('big', !!(t && t.closest && t.closest('a, button, summary, label, [data-href], [role="button"], [role="link"], [role="switch"], .tl-item')));
+    dot.classList.toggle('big', !!(t && t.closest && t.closest('a, button, summary, label, [data-href], [role="button"], [role="link"], [role="switch"]')));
   }, {passive: true});
   document.addEventListener('mouseleave', function () { dot.classList.remove('show'); });
   document.addEventListener('mouseenter', function () { dot.classList.add('show'); });
+})();
+
+/* 상단 버튼·이름에 마우스를 올리면 설명(툴팁)이 뜨도록. 버튼 상태·언어가 바뀌면 글도 따라 바뀜 */
+(function () {
+  function init() {
+    var theme = document.getElementById('themeToggle'), lang = document.getElementById('langToggle');
+    function paint() {
+      var en = !!lang && lang.getAttribute('aria-label') === '한국어 모드';
+      var set = function (el, t) {if (el && el.title !== t) el.title = t;};
+      if (theme) {var dark = /라이트/.test(theme.getAttribute('aria-label')); set(theme, en ? (dark ? 'Switch to light mode' : 'Switch to dark mode') : (dark ? '밝기 모드로 변경' : '다크 모드로 변경'));}   /* 설명은 누르면 바뀌는 모드 */
+      set(lang, en ? '한국어로 보기' : '영문 모드로 변경');
+      var water = document.getElementById('waterToggle');
+      if (water) {var on = water.getAttribute('aria-pressed') === 'true'; set(water, en ? (on ? 'Pause background ripple' : 'Play background ripple') : water.getAttribute('aria-label'));}
+      [].forEach.call(document.querySelectorAll('header .brand, header .back'), function (a) {
+        if (/Seonyi/.test(a.textContent)) set(a, en ? 'Back to home' : 'Home으로 돌아가기');
+      });
+    }
+    paint();
+    new MutationObserver(paint).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['aria-label', 'aria-pressed']});
+  }
+  if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
 })();

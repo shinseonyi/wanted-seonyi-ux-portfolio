@@ -13,6 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <script>
     (function () {
@@ -59,19 +60,30 @@
       src: url('fonts/Pretendard-SemiBold.subset.woff2') format('woff2');
     }
 
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 300; font-display: swap; src: url('fonts/PlusJakartaSans-Light.ttf') format('truetype');}
+
+    /* 첫 화면 제목 "Good / Better Decisions."용 Plus Jakarta Sans (OFL) */
     @font-face {
-      font-family: 'Inter';
-      font-weight: 300 700;
+      font-family: 'Plus Jakarta Sans';
       font-style: normal;
+      font-weight: 600;
       font-display: swap;
-      src: url('fonts/Inter-latin.woff2') format('woff2');
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      src: url('fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');
+    }
+
+    /* 레퍼런스 Work 제목에 쓰인 Instrument Serif (이탤릭, OFL) — 첫 화면 "Attitude."에만 사용 */
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/InstrumentSerif-Italic.ttf') format('truetype');
     }
 
     :root {
       color-scheme: light;
       --point: #31afee;
-      --point-deep: #009ae7;
+      --point-deep: #31afee;
       --bg: #ffffff;
       --text: #111111;
       --text-2: #555555;
@@ -90,8 +102,8 @@
       --light-blue: #eef8ff;
       --hero-mid: #eaf3ff;
       --grad-a: #5bc8ff;
-      --grad-m: #a7cbe5;
-      --grad-b: #f0f0f0;
+      --grad-m:#a7cbe5;
+      --grad-b:#f0f0f0;
       --eb-a: #1fb0f8;
       --eb-m: #82b0d4;
       --eb-b: #b4bfc9;
@@ -104,13 +116,18 @@
       --video: #000000;
 
       --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-      --latin: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --latin: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --gutter: clamp(20px, 8.34vw, 120px);
       --ease-gather: cubic-bezier(.22, .61, .36, 1);
 
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    ::selection {
+      background: rgba(49, 175, 238, .35);
+      color: inherit;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -134,8 +151,8 @@
         --light-blue: #0f2a3b;
         --hero-mid: #0f2230;
       --grad-a: #5bc8ff;
-      --grad-m: #a7cbe5;
-      --grad-b: #f0f0f0;
+      --grad-m:#a7cbe5;
+      --grad-b:#f0f0f0;
       --eb-a: #2cb9ff;
       --eb-m: #a7cbe5;
       --eb-b: #f0f0f0;
@@ -169,8 +186,8 @@
       --light-blue: #0f2a3b;
       --hero-mid: #0f2230;
       --grad-a: #5bc8ff;
-      --grad-m: #a7cbe5;
-      --grad-b: #f0f0f0;
+      --grad-m:#a7cbe5;
+      --grad-b:#f0f0f0;
       --eb-a: #2cb9ff;
       --eb-m: #a7cbe5;
       --eb-b: #f0f0f0;
@@ -309,7 +326,7 @@
       color: var(--point);
       font-weight: 600;
       font-size: 16px;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       line-height: 1;
       white-space: nowrap;
       padding: 6px 0;
@@ -356,6 +373,7 @@
       align-items: center;
       gap: 30px
     }
+
 
     .icon-btn {
       display: grid;
@@ -537,7 +555,7 @@
       color: var(--point);
       font-weight: 600;
       font-size: 28px;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       line-height: 1.2
     }
 
@@ -546,7 +564,7 @@
       font-weight: 300;
       font-size: 18px;
       line-height: 1.8;
-      letter-spacing: -0.04em
+      letter-spacing: round(-0.04em, 0.4px)
     }
 
     /* 본문 소개 글: 데스크톱 20px, 모바일 18px */
@@ -562,7 +580,7 @@
       color: var(--title);
       font-weight: 500;
       font-size: 24px;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       line-height: 1.2
     }
 
@@ -571,7 +589,7 @@
       font-weight: 300;
       font-size: 18px;
       line-height: 1.8;
-      letter-spacing: -0.04em
+      letter-spacing: round(-0.04em, 0.4px)
     }
 
     .grad-text {
@@ -596,15 +614,28 @@
       isolation: isolate
     }
 
+    /* 그라데이션과 별을 분리: 별만 흘러야 함(같이 두면 애니메이션이 그라데이션까지 밀어 위에 검은 띠가 생김) */
+    .hero-1 {background: linear-gradient(to top, var(--bg) 59.135%, var(--hero-mid) 97.596%, var(--edge))}
+
     .hero-1::before {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: var(--stars), linear-gradient(to top, var(--bg) 59.135%, var(--hero-mid) 97.596%, var(--edge));
-      background-size: var(--stars-size), auto;
-      background-attachment: var(--stars-att), scroll
+      background: var(--stars);
+      background-size: var(--stars-size);
+      background-attachment: var(--stars-att)
     }
+
+    /* 다크 모드: 우주 알갱이가 아주 느리고 미세하게 흐른다(타일 한 칸을 5분에 이동). 동작 줄이기 설정이면 멈춤 */
+    @keyframes star-drift {from {background-position: 0 0} to {background-position: 360px 360px}}
+    :root[data-theme="dark"] .hero-1::before {animation: star-drift 300s linear infinite}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) .hero-1::before {animation: star-drift 300s linear infinite}}
+    @media (prefers-reduced-motion: reduce) {.hero-1::before {animation: none !important}}
+
+    /* 첫 화면 배경: 마우스를 따라 번지는 물결(assets/js/hero-water.js). 글자 영역은 옅게, 아래는 다음 섹션으로 사라짐 */
+    .hero-water {position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; filter: blur(3px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 66%, transparent 96%); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 66%, transparent 96%)}
 
     .hero-1 .hero-block {
       position: relative; top: -50px; /* 첫 화면 글자를 살짝(50px) 위로 */
@@ -620,14 +651,17 @@
       font-weight: 600;
       font-size: clamp(46px, 8.4vw, 100px);
       line-height: 1.19;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       text-transform: capitalize;
       width: max-content;
       max-width: 100%;
     }
 
-    /* 히어로 제목: 페이지를 열면 점들이 모여 글자가 된다(hero-dots.js). 그동안 실제 글자는 숨겨 두었다가 점이 끝나면 부드럽게 나타남 */
-    /* 점이 모이는 동안 실제 제목은 투명하다가, --ro(0 → 1)에 따라 두 줄 전체가 한꺼번에 서서히 나타난다(hero-dots.js) */
+    /* 히어로 제목: 페이지를 열면 점들이 모여 글자가 된다(assets/js/hero-dots.js). 그동안 실제 글자는 숨겨 두었다가 점이 끝나면 부드럽게 나타남 */
+    /* 점이 모이는 동안 실제 제목은 투명하다가, --ro(0 → 1)에 따라 두 줄 전체가 한꺼번에 서서히 나타난다(assets/js/hero-dots.js) */
+    .hero-title {font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif; font-size: clamp(38px, 7.4vw, 92px); white-space: nowrap} /* 글꼴이 넓어서 두 줄이 세 줄로 꺾이지 않게 */
+    .hero-title .l2 {word-spacing: .06em} /* 아랫줄 단어 사이 조금 더 띄움 */
+    .hero-title .serif-it {margin-left: .092em; font-family: 'Instrument Serif', 'Pretendard', serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: round(-0.01em, 0.4px); line-height: .9}
     .dots-intro .hero-title {opacity: var(--ro, 0); transform: scale(var(--ts, 1)); transform-origin: 50% 50%; will-change: transform, opacity}
 
     /* 도입부 순서: ① 별이 박힌 검은 우주에서 시작해 남색 → 짙은 파랑 → 하늘색 공기층을 지나 아래로 내려오며 지금의 하늘 그라데이션에 도착
@@ -657,15 +691,15 @@
     .dots-intro.dots-ui .hero-1 .hero-desc,
     .dots-intro.dots-ui .hero-1 .hero-badge,
     .dots-intro.dots-ui .scroll-cue,
-    .dots-intro.dots-ui .lnb-brand,
-    .dots-intro.dots-ui .lnb-controls {opacity: 1}
+    .dots-intro.dots-nav .lnb-brand,
+    .dots-intro.dots-nav .lnb-controls {opacity: 1}
 
     .hero-1 .hero-desc {
       color: var(--text-2); /* 소개 본문(.text)과 같은 색 */
       font-weight: var(--hero-fw);
       font-size: 20px;
       line-height: 1.8;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       text-align: center; /* 한 줄로 두고, 좁아져서 줄이 나뉠 때만 두 줄(가운데 정렬) */
       text-wrap: balance;
       width: max-content;
@@ -757,7 +791,7 @@
       background-clip: text;
       font-weight: 500;
       font-size: 18px;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       text-transform: capitalize
     }
 
@@ -768,7 +802,7 @@
       font-weight: 300;
       font-size: 20px;
       line-height: 1.8;
-      letter-spacing: -0.04em
+      letter-spacing: round(-0.04em, 0.4px)
     }
 
     .hero-2 .intro strong {
@@ -779,8 +813,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
-      filter: drop-shadow(0 1px .5px rgba(0, 0, 0, .3))
+      gap: 16px /* 버튼 그림자 제거 */
     }
 
     .btn {
@@ -795,7 +828,7 @@
       color: var(--on-point);
       font-weight: 600;
       font-size: 18px;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       line-height: 1.2;
       white-space: nowrap;
       transition: filter .2s ease;
@@ -885,7 +918,7 @@
     .bio-label {
       font-weight: 600;
       font-size: 16px;
-      letter-spacing: -0.02em;
+      letter-spacing: round(-0.02em, 0.4px);
       background: linear-gradient(to bottom, var(--point), var(--point-deep));
       -webkit-background-clip: text;
       background-clip: text;
@@ -895,10 +928,10 @@
 
     .bio-heading {
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
       font-size: 30px;
       line-height: 1.4;
-      letter-spacing: -0.04em
+      letter-spacing: round(-0.04em, 0.4px)
     }
 
     .bio-actions {
@@ -914,8 +947,66 @@
     }
 
     /* ============ Footer ============ */
+    /* 대표 역량 + 연락 (양옆으로 한 번에) */
+    .sc .inner {gap: 0}
+    .sc-split {display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; align-items: start}
+    .sc-k {font-weight: 600; font-size: 14px; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep); margin-bottom: 20px}
+    .sc-skills {list-style: none; margin: 0; padding: 0}
+    .sc-skills li {padding: 28px 0; border-top: 1px solid var(--line)}
+    .sc-skills li:last-child {border-bottom: 1px solid var(--line)}
+    .sc-skills h3 {font-weight: 600; font-size: 24px; line-height: 1.4; letter-spacing: round(-0.03em, 0.4px); color: var(--text)}
+    .sc-skills p {margin-top: 8px; font-size: 17px; line-height: 1.6; color: var(--text-2)}
+    /* 대표 역량: A-C-E Mindset 도식 (선·글자 색은 테마 변수를 따라 다크에서도 보임) */
+    .ace {margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center}
+    .ace figcaption {margin-top: 24px}
+    .ace .sc-k {margin-bottom: 8px}
+    .ace-txt {margin: 0 auto; max-width: 440px; font-size: 17px; line-height: 1.6; color: var(--text-2)}
+    @media (max-width: 900px) {.ace-txt {font-size: 16px}}
+    .sc-contact {padding: 0}
+    .sc-contact dl {margin: 0; display: grid; gap: 24px}
+    .sc-contact dt {font-size: 14px; color: var(--meta); margin-bottom: 6px}
+    .sc-contact dd {margin: 0; font-size: 18px; font-weight: 500; color: var(--text); word-break: break-all}
+    .sc-btns {display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; max-width: 100%; gap: 12px}
+    .sc-btns .btn {justify-content: center}
+    @media (max-width: 560px) {.sc-btns {grid-auto-flow: row; grid-auto-columns: auto}}
+    .sc-contact .btn {width: auto; min-width: 0; border-radius: 10px}
+    .sc-k2 {margin-top: 40px}
+    .sc-work {list-style: none; margin: 0; padding: 0}
+    .sc-work li {padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.5; color: var(--text)}
+    .sc-work li:last-child {border-bottom: 1px solid var(--line)}
+    .sc-work.no-end li:last-child {border-bottom: 0}
+    /* 스킬 아이콘: 8개를 한 줄에, 타일 크기 통일 (--ic) */
+    .sc-tools {--ic: 52px; --gl: 30px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 12px}
+    .sc-tools li {flex: none; display: block}
+    .sk-ic {display: grid; place-items: center; width: var(--ic); height: var(--ic); border-radius: calc(var(--ic) * .25); background: #fff; border: 1px solid var(--line); overflow: hidden}
+    .sk-ic img {width: var(--gl); height: var(--gl); object-fit: contain; display: block}
+    .sk-ic.full {border: 0; background: none}
+    .sk-ic.full img {width: var(--ic); height: var(--ic)}
+    .sk-ic.ks img {width: calc(var(--gl) + 6px); height: calc(var(--gl) + 6px)}
+    @media (max-width: 430px) {.sc-tools {--ic: 32px; --gl: 19px; gap: 4px}} /* 아이콘 9개가 한 줄에 들어가도록 */
+    @media (max-width: 900px) {
+      .sc-split {grid-template-columns: 1fr; gap: 48px}
+      .sc-skills h3 {font-size: 20px}
+      .sc-skills p {font-size: 16px}
+    }
+
+    /* 영문 타이틀은 모두 Plus Jakarta Sans (한글은 Pretendard로 대체) */
+    .brand, .sc-k, .pf-head, .pf-project .pf-title, .f-bottom b {font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif}
+    .brand, .f-bottom b {font-weight: 600}
+
+    /* 클로징 섹션: 영문 메인 카피 + 한글 서브 카피 + GitHub 링크, 중앙 정렬 */
+    .closing {padding: 160px var(--gutter) 0; text-align: left}
+    .closing .inner {display: flex; flex-direction: column; align-items: flex-start; gap: 24px}
+    .closing .sc-k {margin: 0 0 -4px} /* 라벨과 문구 사이 간격 */
+    .closing h2 {margin: 0; color: var(--text); font-weight: 500; font-size: 30px; line-height: 1.4; letter-spacing: round(-0.04em, 0.4px)} /* 소개 문구(.bio-heading)와 같은 양식 */
+    @media (max-width: 560px) {.closing h2 {font-size: 24px}}
+    .closing .cl-links {display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: 16px}
+    .closing .cl-btn {display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 10px; background: #fff; color: #111; border: 1px solid #ebebeb; font-family: var(--latin); font-size: 16px; font-weight: 500; line-height: 1.2; cursor: pointer; transition: border-color .2s ease}
+    .closing .cl-btn:hover {border-color: #d9d9d9}
+    .closing .cl-btn svg {width: 20px; height: 20px; display: block; flex: none}
+
     .footer {
-      padding: 200px var(--gutter) 56px;
+      padding: 64px var(--gutter) 56px; /* 클로징(CONTACT) 바로 아래에 붙여서 */
       background: linear-gradient(to bottom, var(--bg) 46%, var(--hero-mid) 88%, var(--edge));
     }
 
@@ -973,7 +1064,7 @@
     }
 
     .f-bottom b {
-      display: block;
+      display: inline;
       color: var(--point);
       font-weight: 700
     }
@@ -1096,7 +1187,7 @@
 
       .hero-1 .hero-desc {
         font-size: 18px;
-        letter-spacing: -0.04em
+        letter-spacing: round(-0.04em, 0.4px)
       }
 
       .hero-2 .intro {
@@ -1187,18 +1278,19 @@
     }
 
     /* ===== 준비중 모달 (원본의 아카이브 안내 모달과 같은 모양) ===== */
-    .c-title {font-weight: 500; font-size: 24px; letter-spacing: -0.02em; line-height: 1.2; text-transform: capitalize}
+    .c-title {font-weight: 500; font-size: 24px; letter-spacing: round(-0.02em, 0.4px); line-height: 1.2; text-transform: capitalize}
     .c-label {color: var(--meta); font-weight: 600; font-size: 15px; line-height: 1.2}
     .a-dialog {width: min(480px, calc(100% - 40px)); padding: 0; border: 1px solid var(--surface-border); border-radius: 20px; background: var(--bg); color: var(--text); box-shadow: var(--nav-shadow)}
     .a-dialog::backdrop {background: rgba(17, 17, 17, .4)}
     .a-body {display: flex; flex-direction: column; gap: 16px; padding: 32px}
-    .a-body .text {color: var(--text-2); line-height: 1.7; letter-spacing: -0.02em}
+    .a-body .text {color: var(--text-2); line-height: 1.7; letter-spacing: round(-0.02em, 0.4px)}
     .a-body form {margin: 0; display: flex; justify-content: flex-end}
     .a-body .btn {min-width: 0; padding: 10px 24px; font-size: 16px}
     .profile-frame img {width: 100%; height: 100%; object-fit: cover}
     /* ===== 프로젝트 카드 ===== */
     .pf-projects {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; scroll-margin-top: 110px}
-    .section.projects {padding-top: 0}
+    .section.projects {padding-top: 96px} /* 소개 문구·버튼과 프로젝트 사이 간격 확대 */
+    .pf-head {margin: 0; font-weight: 600; font-size: 14px; line-height: inherit; letter-spacing: round(up, .04em, 0.4px); color: var(--point-deep)} /* 대표 역량 라벨(.sc-k)과 동일 */
     .pf-project {position: relative; aspect-ratio: 4/5; border-radius: 28px; overflow: hidden; background: #111; isolation: isolate; -webkit-mask-image: linear-gradient(#000 0 0); mask-image: linear-gradient(#000 0 0) /* 모서리를 한 번에 잘라 곡선 가장자리의 희끗한 선을 없앰 */}
     .pf-thumb {position: absolute; inset: 0; z-index: -2; background: #111}
     .pf-thumb img {width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease}
@@ -1209,15 +1301,13 @@
     .pf-project:hover .pf-thumb.up img {transform: translateY(-7%) scale(1.04)}
     .pf-cover {position: absolute; inset: 0; border-radius: 28px}
     .pf-cover:focus-visible {outline: 3px solid var(--point); outline-offset: -3px} /* 키보드 이동 시에만 표시 */
-    .pf-body {position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 28px 30px; display: flex; flex-direction: column; pointer-events: none}
-    .pf-title {font-family: var(--sans); font-weight: 600; font-size: 30px; line-height: 1.3; letter-spacing: -0.02em; color: #fff}
+    .pf-body {position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 36px 40px; display: flex; flex-direction: column; pointer-events: none}
+    .pf-title {font-family: var(--sans); font-weight: 600; font-size: 30px; line-height: 1.3; letter-spacing: round(-0.02em, 0.4px); color: #fff}
     .pf-more {display: flex; flex-direction: column; gap: 14px; margin-top: 10px}
-    .pf-text {font-family: var(--sans); font-size: 15px; letter-spacing: -0.02em; color: rgba(255,255,255,.86)}
+    .pf-text {font-family: var(--sans); font-size: 15px; letter-spacing: round(-0.02em, 0.4px); color: rgba(255,255,255,.86)}
     .pf-actions {display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto}
-    .pf-btn {display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 19px; border: 1px solid rgba(255,255,255,.55); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: -0.02em; text-decoration: none; cursor: pointer; transition: background .2s ease, border-color .2s ease}
-    .pf-btn:hover {background: rgba(255,255,255,.26); border-color: #fff}
-    .pf-btn.primary {color: var(--on-point); border-color: transparent; background: linear-gradient(to bottom, var(--point), var(--point-deep))}
-    .pf-btn.primary:hover {border-color: transparent; filter: brightness(1.08)}
+    .pf-btn {display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 19px; border: 1px solid rgba(188,194,204,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: round(-0.02em, 0.4px); text-decoration: none; cursor: pointer; transition: background .2s ease, border-color .2s ease}
+    .pf-btn:hover {background: rgba(255,255,255,.26); border-color: rgba(188,194,204,.5)}
     .pf-btn:focus-visible {outline: 3px solid #fff; outline-offset: 2px}
 
     /* 마우스: 평소에는 제목만. 올리면 제목·설명·버튼이 "한 묶음"으로 ① 잠깐 사라지고 ② 카드가 넓어지는 동안 자리를 잡은 뒤 ③ 함께 아래에서 위로 한 번에 떠오른다. 벗어날 때는 묶음이 함께 사라졌다가 제목이 제자리에서 나타난다. 터치 화면은 항상 보여 준다 */
@@ -1250,7 +1340,7 @@
     }
     @media (max-width: 1180px) {.pf-projects {grid-template-columns: 1fr} .pf-project {aspect-ratio: 16/10}}
     @media (max-width: 900px) {.pf-project {aspect-ratio: 4/3}}
-    @media (max-width: 560px) {.pf-project {aspect-ratio: 4/4.8} .pf-title {font-size: 26px} .pf-body {padding: 24px 22px 26px}}
+    @media (max-width: 560px) {.pf-project {aspect-ratio: 4/4.8} .pf-title {font-size: 26px} .pf-body {padding: 28px 26px 32px}}
     @media (prefers-reduced-motion: reduce) {.pf-project, .pf-body, .pf-more, .pf-thumb img {transition: none !important} .pf-body {animation: none !important} .pf-project:hover .pf-thumb img {transform: none} .pf-thumb.up img, .pf-project:hover .pf-thumb.up img {transform: translateY(-7%)}}
 
     /* 소개는 첫 화면에 보이지 않도록 위 여백을 더 둔다 */
@@ -1263,6 +1353,8 @@
     /* 소개 본문: 중앙 정렬, 프로젝트 카드 전체 폭(콘텐츠 폭)까지 펼쳐서 글이 잘리지 않게 */
     .bio {max-width: none; align-items: center; text-align: center}
     .bio .text {text-wrap: balance}
+    .bio .text .br-w {display: none} /* 넓은 화면: 문장마다 한 줄(두 문장) */
+    @media (max-width: 789px) and (min-width: 431px) {.bio .text .br-w {display: inline}} /* 한 줄에 안 들어갈 때만 의미 단위로 줄바꿈 */
     .bio .actions, .bio-actions {justify-content: center}
 
     /* 강조(볼드): 첫 화면의 '신선이'와 같은 굵기 */
@@ -1272,25 +1364,380 @@
     .about .inner {gap: 24px; min-height: 0} /* 680px 최소 높이 때문에 글이 아래로 밀려 있었음 → 해제 */
 
     /* 소개 PDF 버튼 라운드 10px */
-    .bio .btn {border-radius: 10px}
+    .bio .btn {border-radius: 10px; padding-block: 18px; background: #fff; color: #111; border: 1px solid #ebebeb; filter: none} /* 흰 버튼 + 연한 회색 1px 테두리 */
+    .bio .btn:hover {border-color: #d9d9d9; filter: none}
+    /* 호버: 테두리를 따라 그라데이션이 한 바퀴씩 도는 효과 */
+    @property --ba {syntax: '<angle>'; inherits: false; initial-value: 0deg}
+    .bio .btn {position: relative}
+    .bio .btn::before {content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+      background: conic-gradient(from var(--ba), transparent 0deg, transparent 200deg, #31afee 290deg, #31afee 340deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude}
+    .bio .btn:hover::before, .bio .btn:focus-visible::before {opacity: 1; animation: btn-orbit 2s linear infinite}
+    @keyframes btn-orbit {to {--ba: 360deg}}
+    @media (prefers-reduced-motion: reduce) {.bio .btn:hover::before, .bio .btn:focus-visible::before {animation: none}}
     /* 첫 화면 이력서 PDF 버튼 */
 
     /* 강조색 위 글자색(라이트=흰색, 다크=어두운 색) */
     :root {--on-point: #fff; --edge: var(--point)}
     :root {--stars: none; --stars-size: 360px 360px; --stars-att: fixed}
     /* 다크 모드 강조색: 슈퍼문 — 흰색·은회색 달빛 */
-    :root[data-theme="dark"] {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e; --edge: var(--hero-mid); --stars-size: 337px 337px, 521px 521px, 419px 419px, 463px 463px, 383px 383px, 557px 557px; --stars-att: fixed, fixed, fixed, fixed, fixed, fixed; --stars: radial-gradient(1px 1px at 37px 64px, rgba(255,255,255,.55), transparent), radial-gradient(1px 1px at 212px 23px, rgba(255,255,255,.4), transparent), radial-gradient(1.5px 1.5px at 156px 181px, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 289px 142px, rgba(255,255,255,.35), transparent), radial-gradient(1px 1px at 96px 247px, rgba(255,255,255,.45), transparent), radial-gradient(1px 1px at 331px 297px, rgba(255,255,255,.4), transparent);}
+    :root[data-theme="dark"] {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m:#ffffff; --grad-b:#ffffff; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e; --edge: var(--hero-mid); --stars-size: 337px 337px, 521px 521px, 419px 419px, 463px 463px, 383px 383px, 557px 557px; --stars-att: fixed, fixed, fixed, fixed, fixed, fixed; --stars: radial-gradient(1px 1px at 37px 64px, rgba(255,255,255,.55), transparent), radial-gradient(1px 1px at 212px 23px, rgba(255,255,255,.4), transparent), radial-gradient(1.5px 1.5px at 156px 181px, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 289px 142px, rgba(255,255,255,.35), transparent), radial-gradient(1px 1px at 96px 247px, rgba(255,255,255,.45), transparent), radial-gradient(1px 1px at 331px 297px, rgba(255,255,255,.4), transparent);}
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m: #d3d6dc; --grad-b: #9aa0aa; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e; --edge: var(--hero-mid); --stars-size: 337px 337px, 521px 521px, 419px 419px, 463px 463px, 383px 383px, 557px 557px; --stars-att: fixed, fixed, fixed, fixed, fixed, fixed; --stars: radial-gradient(1px 1px at 37px 64px, rgba(255,255,255,.55), transparent), radial-gradient(1px 1px at 212px 23px, rgba(255,255,255,.4), transparent), radial-gradient(1.5px 1.5px at 156px 181px, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 289px 142px, rgba(255,255,255,.35), transparent), radial-gradient(1px 1px at 96px 247px, rgba(255,255,255,.45), transparent), radial-gradient(1px 1px at 331px 297px, rgba(255,255,255,.4), transparent);}
+      :root:not([data-theme="light"]) {--point: #e9ebef; --point-deep: #9aa0aa; --grad-a: #ffffff; --grad-m:#ffffff; --grad-b:#ffffff; --eb-a: #f2f3f5; --eb-m: #c8ccd3; --eb-b: #9aa0aa; --hero-mid: #1c1e22; --light-blue: #1c1e22; --on-point: #15122e; --edge: var(--hero-mid); --stars-size: 337px 337px, 521px 521px, 419px 419px, 463px 463px, 383px 383px, 557px 557px; --stars-att: fixed, fixed, fixed, fixed, fixed, fixed; --stars: radial-gradient(1px 1px at 37px 64px, rgba(255,255,255,.55), transparent), radial-gradient(1px 1px at 212px 23px, rgba(255,255,255,.4), transparent), radial-gradient(1.5px 1.5px at 156px 181px, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 289px 142px, rgba(255,255,255,.35), transparent), radial-gradient(1px 1px at 96px 247px, rgba(255,255,255,.45), transparent), radial-gradient(1px 1px at 331px 297px, rgba(255,255,255,.4), transparent);}
     }
 
     /* 첫 화면 배지 (시안 B): 알약형 · 글자는 강조색 · 테두리는 회색 */
     .hero-badge {--bd-bg: #fff; --bd-line: #dfe5ee; display: inline-flex; align-items: center; padding: 8px 16px; border: 1px solid var(--bd-line); border-radius: 999px; background: var(--bd-bg);
-      color: var(--point); font-family: var(--sans); font-weight: 500; font-size: 13px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: -8px}
+      color: var(--point); font-family: var(--sans); font-weight: 500; font-size: 13px; line-height: 1.2; letter-spacing: round(-0.01em, 0.4px); margin-bottom: -8px}
     :root[data-theme="dark"] .hero-badge {--bd-bg: #0c0c0e; --bd-line: #2a2b30}
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .hero-badge {--bd-bg: #0c0c0e; --bd-line: #2a2b30}
     }
+    body .hero-1 .hero-badge, body .hero-1 .hero-badge * {font-weight: 300 !important}
+    body section.closing h2 {font-weight: 600 !important} /* 소개 제목(.bio-heading)과 같은 글꼴 값 */
+    body section.sc .sc-work li, body section.sc .sc-work li * {color: var(--text-2) !important; letter-spacing: round(-0.02em, 0.4px) !important}
+    body section.sc .sc-skills h3 {letter-spacing: round(-0.02em, 0.4px) !important}
+    body .sc-k, body .pf-head {font-size: 16px !important}
+    body section.sc .sc-work li {font-size: 18px !important}
+    @font-face {font-family: 'Plus Jakarta Sans'; font-weight: 400; font-display: swap; src: url('fonts/PlusJakartaSans-Regular.ttf') format('truetype');}
+    /* 줄 간격: 첫 화면 제목 120%, 첫 화면 설명·소개 문단 180%, 나머지 140% */
+    body .hero-1 .hero-title {line-height: 1.2 !important}
+    body .hero-desc, body .bio .text {line-height: 1.8 !important}
+    body .section.sc .sc-skills p, body .section.sc .sc-work li, body .projects .pf-title, body .projects .pf-text, body .projects .pf-btn,
+    body .sc-k, body .pf-head, body .bio-heading, body section.closing h2, body .section.sc .sc-skills h3,
+    body .hero-1 .hero-badge, body .hero-1 .hero-badge *, body header#lnb .lnb-links a, body header#lnb .brand,
+    body .about .btn, body section.closing .cl-btn, body section.closing .cl-btn *, body footer b, body footer .copy {line-height: 1.4 !important}
+    /* 글자 크기·굵기 정리 */
+    body .projects .pf-title {font-size: 24px !important}
+    body .section.sc .sc-skills p {font-size: 18px !important; font-weight: 300 !important; letter-spacing: -0.4px !important}
+    body .section.sc .ace-txt {font-size: 18px !important; font-weight: 300 !important; letter-spacing: -0.4px !important; line-height: 1.6 !important}
+    body .section.sc .sc-work li {font-weight: 300 !important}
+    body .projects .pf-text, body .projects .pf-btn {font-size: 16px !important}
+    body header#lnb .lnb-links a {font-size: 16px !important}
+    body .hero-1 .hero-badge, body .hero-1 .hero-badge * {font-size: 14px !important}
+    body section.closing .cl-btn, body section.closing .cl-btn * {font-size: 16px !important; font-weight: 600 !important}
+    body footer b {font-size: 12px !important; font-weight: 600 !important}
+    body footer .copy {font-size: 12px !important; font-weight: 300 !important}
+    body .lang-btn, body .lang-btn * {font-weight: 600 !important}
+    body header#lnb .lnb-links a, body .hero-1 .hero-badge, body .hero-1 .hero-badge * {font-weight: 400 !important}
+    body section.closing .cl-btn, body section.closing .cl-btn * {font-size: 16px !important; font-weight: 400 !important}
+    body footer b, body footer .copy {font-size: 14px !important; font-weight: 400 !important}
+    body footer b {font-weight: 600 !important}
+    @media (max-width: 900px) {
+      body .projects .pf-title {font-size: 20px !important}
+    }
+    /* 첫 화면 설명과 소개 글을 같은 값으로 */
+    body .hero-desc, body .bio .text {font-size: 18px !important; font-weight: 300 !important; letter-spacing: -0.4px !important}
+    body .hero-desc strong {font-weight: 700}
+    /* 소개: 제품 → 콘텐츠 → UX/UI 단계 */
+    .path {--p: 0; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: min(760px, 100%); margin: 40px auto 8px; padding: 0; list-style: none; text-align: center}
+    .path::before, .path::after {content: ""; position: absolute; top: 19px; left: 16.667%; height: 2px; background: var(--line)}
+    .path::before {right: 16.667%}
+    .path::after {width: calc(66.666% * var(--p)); background: var(--point); }
+    .path li {position: relative; z-index: 1}
+    .path .step {display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 0 8px; color: var(--text-2)}
+    .path .dot {position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); font: 600 16px/1 'Plus Jakarta Sans', sans-serif; transition: background-color .4s ease, border-color .4s ease, color .4s ease, transform .4s ease}
+    /* 마지막 단계에 도착하면 3번 원 둘레를 빛이 빙글 돎(Click or Scroll 배지와 같은 방식) */
+    .about .path li:last-child .dot::after {content: ""; position: absolute; inset: -10px; border-radius: 50%; padding: 2px; opacity: 0; transition: opacity .8s ease .3s; pointer-events: none;
+      background: conic-gradient(from var(--ba), rgba(49,175,238,.16) 0deg, rgba(49,175,238,.16) 180deg, #31afee 270deg, #a7e3ff 330deg, rgba(49,175,238,.16) 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude}
+    .about .path li:last-child.now .dot::after {opacity: 1; animation: btn-orbit 3.2s linear infinite}
+    @media (prefers-reduced-motion: reduce) {.about .path li:last-child.now .dot::after {animation: none}}
+    /* 연회색→하늘색, 테두리 빛은 하늘색(라이트·다크 공통). 다크는 숫자만 흰색 */
+    .about .path::after {background: linear-gradient(90deg, #d3d9df, #31afee)}
+    .about .path li.on .dot {color: #62b4e4; border-color: #c4e6fa}
+    .about .path li.on:nth-child(2) .dot {color: #4d86a8; border-color: #9cc8e4}
+    .about .path li:not(:last-child).now .dot {background: var(--bg)}
+    .about .path .dot {isolation: isolate; transition: color .7s ease, border-color .7s ease, transform .8s cubic-bezier(.65,0,.35,1)}
+    .about .path li:last-child .dot::before {content: ""; position: absolute; inset: -4px; border-radius: 50%; z-index: -1; background: linear-gradient(135deg, #4cbcf2, #259fe2); opacity: 0; transition: opacity .8s ease}
+    .about .path li:last-child.now .dot {color: #fff; background: var(--bg); border-color: transparent; transform: none; font-size: 18px}
+    .about .path li:last-child.now .dot::before {opacity: 1}
+    .about .path {margin: 40px auto 4px}
+    .about .bio-actions {margin-top: 36px}
+    .about .path b {margin-top: 12px}
+    /* 가로선은 3번의 도는 테두리(반지름 28px)까지만 */
+    .about .path::before {right: calc(16.667% + 28px)}
+    .about .path::after {width: calc((66.666% - 28px) * var(--p))}
+    @media (prefers-reduced-motion: reduce) {.about .path .dot, .about .path .dot::before {transition: none}}
+    :root[data-theme="dark"] .about .path li.on .dot {color: #fff}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) .about .path li.on .dot {color: #fff}}
+    .path b {font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.4px; color: var(--text)}
+    .path small {font-size: 16px; font-weight: 300; line-height: 1.4; letter-spacing: -0.4px; word-break: keep-all}
+    .path li.on .dot {border-color: var(--point); color: var(--point-deep)}
+    .path li.now .dot {background: var(--point); color: var(--bg); transform: scale(1.1)}
+    @media (max-width: 560px) {.path b {font-size: 18px} .path small {font-size: 14px}}
+    @media (prefers-reduced-motion: reduce) {.path::after, .path .dot {transition: none}}
+
+    /* 카드에 올리면 '프로젝트 확인하기' 테두리를 따라 빛이 돌고, '서비스 확인하기'에 올리면 그 버튼으로 옮겨 감 */
+    .pf-btn {position: relative}
+    .pf-btn::before {content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+      background: conic-gradient(from var(--ba), transparent 0deg, transparent 180deg, #31afee 270deg, #a7e3ff 330deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude}
+    .pf-project:hover .pf-btn.primary::before, .pf-project:focus-within .pf-btn.primary::before,
+    .pf-project .pf-actions .pf-btn:not(.primary):hover::before, .pf-project .pf-actions .pf-btn:not(.primary):focus-visible::before {opacity: 1; animation: btn-orbit 2s linear infinite}
+    .pf-project:has(.pf-btn:not(.primary):hover) .pf-btn.primary::before, .pf-project:has(.pf-btn:not(.primary):focus-visible) .pf-btn.primary::before {opacity: 0; animation: none}
+    /* 빛이 도는 버튼은 호버 때와 같은 밝은 바탕 */
+    .pf-project:hover .pf-btn.primary, .pf-project:focus-within .pf-btn.primary {background: rgba(255,255,255,.26); border-color: rgba(188,194,204,.5)}
+    .pf-project:has(.pf-btn:not(.primary):hover) .pf-btn.primary, .pf-project:has(.pf-btn:not(.primary):focus-visible) .pf-btn.primary {background: rgba(255,255,255,.12); border-color: rgba(188,194,204,.45)}
+    @media (prefers-reduced-motion: reduce) {.pf-project .pf-btn::before {animation: none !important}}
+    /* 첫 화면 뱃지: 회색 빛이 테두리를 은은하게 돎 */
+    body .hero-1 .hero-badge {position: relative}
+    body .hero-1 .hero-badge::after {content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: conic-gradient(from var(--ba), transparent 0deg, transparent 180deg, rgba(150,158,172,.08) 270deg, rgba(150,158,172,.16) 325deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude;
+      animation: btn-orbit 4s linear infinite}
+    @media (prefers-reduced-motion: reduce) {body .hero-1 .hero-badge::after {animation: none}}
+    /* GitHub·Gmail: 소개 버튼과 같은 테두리 회전 호버 */
+    .cl-btn {position: relative}
+    .cl-btn::before {content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+      background: conic-gradient(from var(--ba), transparent 0deg, transparent 200deg, #31afee 290deg, #31afee 340deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude}
+    .cl-btn:hover::before, .cl-btn:focus-visible::before {opacity: 1; animation: btn-orbit 2s linear infinite}
+    @media (prefers-reduced-motion: reduce) {.cl-btn:hover::before, .cl-btn:focus-visible::before {animation: none}}
+    /* GitHub·Gmail 글자 두께를 다른 버튼과 같게 */
+    body section.closing .cl-btn, body section.closing .cl-btn * {font-weight: 600 !important}
+    /* 다크 모드: 소개·연락처 버튼은 바탕 없이 테두리만 */
+    :root[data-theme="dark"] body .bio .btn, :root[data-theme="dark"] body section.closing .cl-btn {background: transparent; color: #f2f3f5; border-color: #3a3c42}
+    :root[data-theme="dark"] body .bio .btn:hover, :root[data-theme="dark"] body section.closing .cl-btn:hover {background: rgba(255,255,255,.06); border-color: #55585f}
+    :root[data-theme="dark"] body section.closing .cl-btn > svg[viewBox="0 0 16 16"] path {fill: #f2f3f5}
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) body .bio .btn, :root:not([data-theme="light"]) body section.closing .cl-btn {background: transparent; color: #f2f3f5; border-color: #3a3c42}
+      :root:not([data-theme="light"]) body .bio .btn:hover, :root:not([data-theme="light"]) body section.closing .cl-btn:hover {background: rgba(255,255,255,.06); border-color: #55585f}
+      :root:not([data-theme="light"]) body section.closing .cl-btn > svg[viewBox="0 0 16 16"] path {fill: #f2f3f5}
+    }
+    body .section.projects .inner {gap: 24px} /* 주요 프로젝트 제목과 카드 사이 */
+    /* 푸터: 저작권 옆에 연락 주소 */
+    body footer .f-links {display: inline-flex; flex-wrap: wrap; gap: 4px 20px; margin-left: 24px}
+    body footer .f-links a {color: inherit; text-decoration: none}
+    body footer .f-links a:hover {color: var(--point)}
+    @media (max-width: 560px) {body footer .f-links {display: flex; flex-direction: column; margin: 8px 0 0}}
+      /* 내리면 메뉴(그림자 포함)가 사라지고, 올리면 다시 보임 */
+    body .lnb {transition: width .5s var(--ease-gather), background-color .55s ease, box-shadow .55s ease, backdrop-filter .55s ease, -webkit-backdrop-filter .55s ease, translate .3s ease}
+    body .lnb.hide:not(.menu-open):not(:focus-within) {translate: 0 calc(-100% - 40px); box-shadow: none}
+      /* 대표 역량·WORK·EDUCATION·TRAINING 목록: 호버하면 글자만 3px 올라감. 위아래 여백을 옮기는 방식이라 구분선과 줄 높이는 그대로 */
+    body .sc .sc-skills > li, body .sc .sc-work > li {transition: padding .25s ease}
+    @media (hover: hover) {
+      body .sc .sc-skills > li:hover {padding-top: 25px; padding-bottom: 31px}
+      body .sc .sc-work > li:hover {padding-top: 11px; padding-bottom: 17px}
+    }
+    @media (prefers-reduced-motion: reduce) {body .sc .sc-skills > li, body .sc .sc-work > li {transition: none}}
+      /* A-C-E 도식: 영역에 마우스(또는 터치·키보드 초점)가 들어가면 아래 설명이 바뀜 */
+    .ace figcaption {display: grid}
+    body .section.sc .ace figcaption .ace-txt {grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .25s ease}
+    body .section.sc .ace figcaption .ace-txt.on {opacity: 1; visibility: visible}
+      .ace-txt strong, .ace-txt span {display: block}
+    .ace-txt strong {margin-bottom: 6px; font-weight: 600; color: var(--text)}
+      .ace figcaption {word-break: keep-all}
+      /* A-C-E 도식 (피그마 C안): 옅은 선 + 가운데 A·C·E + 호버 시 해당 호의 빛, 글자 원은 1·2·3의 3번 효과 */
+    .ace {--ace-r1: #bfe2f8; --ace-r2: #e3e9f1; --ace-div: #d8e6f2; --ace-halo: #edf4fb; --ace-node: #fff; --ace-nl: #e6eff8; --ace-ink: #2b3441; --ace-sub: #667080; --ace-sky: #31afee; --ace-sh: #31afee; --ace-sho: .14}
+    :root[data-theme="dark"] .ace {--ace-r1: #2f5268; --ace-r2: #343a43; --ace-div: #343a43; --ace-halo: #20242a; --ace-node: #1a1c20; --ace-nl: #2e333b; --ace-ink: #e9ecf1; --ace-sub: #a3abb6; --ace-sky: #5cc4f5; --ace-sh: #000; --ace-sho: .5}
+    .ace-svg {display: block; width: 100%; max-width: 400px; height: auto; overflow: visible; font-family: 'Plus Jakarta Sans', 'Pretendard', sans-serif; text-anchor: middle; dominant-baseline: central}
+    .ace-s1 {stop-color: var(--ace-r1)} .ace-s2 {stop-color: var(--ace-r2)} .ace-s3 {stop-color: var(--ace-div)}
+    .ace-shadow {flood-color: var(--ace-sh); flood-opacity: var(--ace-sho)}
+    .ace-halo {fill: none; stroke: var(--ace-halo); stroke-width: 1}
+    .ace-ring {fill: none; stroke: url(#aceRing); stroke-width: 1.2}
+    .ace-ln {stroke-width: 1}
+    .ace-zone {fill: transparent; stroke: none; outline: none; cursor: default}
+    .ace-zone:focus-visible {stroke: var(--ace-sky); stroke-width: 2}
+    .ace-ln, .ace-hl, .ace-lab, .ace-let, .ace-c1, .ace-c2 {pointer-events: none}
+    .ace-node {fill: var(--ace-node); stroke: var(--ace-nl); stroke-width: 1}
+    .ace-hl {opacity: 0; transition: opacity .5s ease}
+    .ace-hl.on {opacity: 1}
+    .ace-fill {fill: url(#aceFill)}
+    .ace-let {font-weight: 600; font-size: 20px; fill: var(--ace-sky); transition: fill .3s ease}
+    .ace-let.on {fill: #fff}
+    .ace-c1 {font-weight: 600; font-size: 18px; fill: var(--ace-sky)}
+    .ace-c2 {font-size: 12px; fill: var(--ace-sub)}
+    .ace-en {font-weight: 500; font-size: 16px; fill: var(--ace-ink); transition: fill .2s ease}
+    .ace-ko {font-family: 'Pretendard', sans-serif; font-size: 12px; fill: var(--ace-sub)}
+    .ace-lab.on .ace-en {fill: var(--ace-sky)}
+    @media (max-width: 560px) {.ace-en {font-size: 18px} .ace-ko {font-size: 14px} .ace-c2 {font-size: 14px}}
+      .ace figcaption .ace-txt {white-space: pre-line}
+      @media (max-width: 560px) {body .section.sc .ace figcaption .ace-txt {font-size: 16px !important}}
+      /* 도식의 빛 고리: 1·2·3의 3번 원(.dot::after)과 같은 값. 옅은 바탕 고리 위를 빛이 3.2초에 한 바퀴 */
+    .ace-box {position: relative; width: 100%; max-width: 400px}
+    .ace-box .ace-svg {position: relative; z-index: 1; max-width: none}
+    .ace-ring3 {position: absolute; aspect-ratio: 1; border-radius: 50%; padding: 2px; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity .8s ease;
+      background: conic-gradient(from var(--ba), rgba(49,175,238,.16) 0deg, rgba(49,175,238,.16) 180deg, #31afee 270deg, #a7e3ff 330deg, rgba(49,175,238,.16) 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude}
+    .ace-ring3.on {opacity: 1; animation: btn-orbit 3.2s linear infinite}
+    .ace-orb {width: 17.7%; z-index: 2}
+    .ace-glow {width: calc(86.6% + 2px); z-index: 0}
+    @media (prefers-reduced-motion: reduce) {.ace-ring3.on {animation: none}}
+      /* 마우스를 올린 부채꼴: 3번 원과 같은 conic-gradient를 영역 가운데에서 돌리고, 테두리 모양만 남김 */
+    .ace-fan {position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s ease; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      background: conic-gradient(from var(--ba) at var(--fx) var(--fy), rgba(49,175,238,.16) 0deg, rgba(49,175,238,.16) 180deg, #31afee 270deg, #a7e3ff 330deg, rgba(49,175,238,.16) 360deg)}
+    .ace-fan.on {opacity: 1; animation: btn-orbit 3.2s linear infinite}
+    .ace-fan[data-zone="ai"] {--fx: 50.00%; --fy: 25.96%; -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2786%2052%20388%20406%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M280%20250L134.5%20166.0A168%20168%200%200%201%20425.5%20166.0Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2786%2052%20388%20406%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M280%20250L134.5%20166.0A168%20168%200%200%201%20425.5%20166.0Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")}
+    .ace-fan[data-zone="connect"] {--fx: 70.67%; --fy: 60.17%; -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2786%2052%20388%20406%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M280%20250L425.5%20166.0A168%20168%200%200%201%20280.0%20418.0Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2786%2052%20388%20406%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M280%20250L425.5%20166.0A168%20168%200%200%201%20280.0%20418.0Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")}
+    .ace-fan[data-zone="enable"] {--fx: 29.33%; --fy: 60.17%; -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2786%2052%20388%20406%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M280%20250L280.0%20418.0A168%20168%200%200%201%20134.5%20166.0Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2786%2052%20388%20406%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M280%20250L280.0%20418.0A168%20168%200%200%201%20134.5%20166.0Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")}
+    @media (prefers-reduced-motion: reduce) {.ace-fan.on {animation: none}}
+      /* 좁은 화면: 칸이 아이콘 줄 때문에 넓어지지 않게 하고, SKILL 아이콘 8개는 폭에 맞춰 줄어듦 */
+    @media (max-width: 900px) {body .sc .sc-split {grid-template-columns: minmax(0, 1fr)}}
+    body .sc .sc-split > * {min-width: 0}
+    body .sc .sc-tools {gap: clamp(4px, 1.6vw, 12px); max-width: 100%}
+    body .sc .sc-tools li {flex: 0 1 52px; min-width: 0}
+    body .sc .sc-tools .sk-ic {width: 100%; height: auto; aspect-ratio: 1; border-radius: 25%}
+    body .sc .sc-tools .sk-ic img {width: 58%; height: 58%}
+    body .sc .sc-tools .sk-ic.full img {width: 100%; height: 100%}
+    body .sc .sc-tools .sk-ic.ks img {width: 69%; height: 69%}
+      /* 좁은 화면에서 둘째 줄이 오른쪽 여백을 넘어 좌우 여백이 달라지던 것 */
+    @media (max-width: 420px) {body .hero-1 .hero-title {font-size: min(40px, calc((100vw - 48px) / 8.7)) !important}}
+      /* 좁은 화면: 두 문장 사이를 살짝 띄움 */
+    @media (max-width: 560px) {.hero-desc .hero-gap {display: block; height: 10px}}
+      .bio .hero-gap {display: none}
+    .bio br.nm {display: none}
+    @media (max-width: 560px) {.bio .hero-gap {display: block; height: 10px} .bio br.nm {display: inline}}
+    /* 좁은 화면: 호버 없이 처음부터 설명·버튼이 보이는 긴 카드. 그림은 위쪽에 원래 비율로 둠 */
+    @media (max-width: 560px) {
+      body .pf-projects .pf-project {aspect-ratio: 4/6.1}
+      body .pf-project .pf-thumb {bottom: auto; height: auto; aspect-ratio: 4/4.8; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent)}
+      body .pf-project .pf-body {opacity: 1; visibility: visible}
+      body .pf-project .pf-more {max-height: none; margin-top: 10px; opacity: 1; visibility: visible; transform: none}
+    }
+    @media (max-width: 360px) {body .pf-projects .pf-project {aspect-ratio: 4/6.7}}
+    @media (min-width: 431px) and (max-width: 560px) {body .pf-projects .pf-project {aspect-ratio: 4/5.4}}
+    @media (max-width: 560px) {body .pf-project .pf-thumb.up {translate: 0 -10%}}   /* 낮아진 카드에서 썸네일 글자가 제목에 안 닿게 위로 */
+    /* 첫 화면 제목: 하늘색에서 연회색으로 빠지는 그라데이션(Attitude.는 더 옅게) */
+    .hero-title :is(.l1, .l2) {
+      --base: linear-gradient(100deg, #27a8ea 0%, #8fd0f3 55%, #dde3ea 100%);
+      background: var(--base);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    :root[data-theme="dark"] .hero-title :is(.l1, .l2) {--base: linear-gradient(#fff, #fff); filter: none}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) .hero-title :is(.l1, .l2) {--base: linear-gradient(#fff, #fff); filter: none}}
+    .hero-title :is(.l1, .l2) {display: inline-block}
+      .hero-title .serif-it {--att: linear-gradient(100deg, #86d2f7 0%, #e3e7ec 100%); background: var(--att); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent}
+    :root[data-theme="dark"] .hero-title .serif-it {--att: linear-gradient(#fff, #fff)}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) .hero-title .serif-it {--att: linear-gradient(#fff, #fff)}}
+      /* 은은한 반짝임은 두 줄의 오른쪽 끝(Attitude.의 끝, Decisions.의 끝)에만: 빛점이 제자리에서 번갈아 밝아졌다 사라짐 */
+    @property --tw1 {syntax: "<number>"; inherits: false; initial-value: 0}
+    @property --tw2 {syntax: "<number>"; inherits: false; initial-value: 0}
+    @property --tw3 {syntax: "<number>"; inherits: false; initial-value: 0}
+    .hero-title :is(.l2, .serif-it) {
+      --spark: radial-gradient(.42em .3em at 80% 62%, rgba(255,255,255,var(--tw1)), transparent), radial-gradient(.38em .28em at 90% 38%, rgba(255,255,255,var(--tw2)), transparent), radial-gradient(.34em .26em at 97% 56%, rgba(255,255,255,var(--tw3)), transparent);
+      animation: tw1 4.6s ease-in-out infinite, tw2 5.8s ease-in-out 1.4s infinite, tw3 5.2s ease-in-out 2.8s infinite
+    }
+    body .hero-title .l2 {background: var(--spark), var(--base); -webkit-background-clip: text; background-clip: text}
+    body .hero-title .serif-it {background: var(--spark), var(--att); -webkit-background-clip: text; background-clip: text}
+    body .hero-title .l2 {animation-delay: 2.2s, 3.6s, .6s}
+    @keyframes tw1 {0%, 100% {--tw1: 0} 50% {--tw1: .85}}
+    @keyframes tw2 {0%, 100% {--tw2: 0} 50% {--tw2: .85}}
+    @keyframes tw3 {0%, 100% {--tw3: 0} 50% {--tw3: .85}}
+    @media (prefers-reduced-motion: reduce) {body .hero-title :is(.l1, .l2, .serif-it) {animation: none !important}}
+      /* 세로형 연혁: 왼쪽 점과 선, 가운데 내용, 오른쪽 열에 연도. 각 부문 안에서 최신순 */
+    body .section.sc .sc-tl li {position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; padding: 11px 0 11px 28px; border: 0}
+    body .section.sc .sc-tl li .tl-t {grid-column: 1; grid-row: 1}
+    body .section.sc .sc-tl li .tl-y {grid-column: 2; grid-row: 1; font-family: "Plus Jakarta Sans", sans-serif; font-size: 12px !important; font-weight: 500 !important; color: var(--point-deep) !important; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: 0 !important}
+    .sc .sc-tl li::before {content: ""; position: absolute; left: 0; top: 20px; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--point); background: var(--bg); z-index: 1}
+    .sc .sc-tl li:first-child::before {background: var(--point)}
+    .sc .sc-tl li:not(:last-child)::after {content: ""; position: absolute; left: 4px; top: 29px; bottom: -20px; width: 1px; background: var(--line)}
+    body .sc .sc-tl > li:hover {padding-top: 11px; padding-bottom: 11px}
+      body .bio .text {font-size: 16px !important}
+    body .path small {font-size: 14px}
+      /* 스크롤 리빌: 화면에 들어오면 페이드 인 업, 같이 들어온 것들은 0.08초 간격으로 차례대로. JS가 클래스를 붙일 때만 숨김 */
+    .rv-wait {opacity: 0}
+    .rv-in {animation: rv-up .6s cubic-bezier(.22, .61, .36, 1) var(--rv-d, 0s) backwards}
+    @keyframes rv-up {from {opacity: 0; translate: 0 18px} to {opacity: 1; translate: 0 0}}
+      /* 첫 화면 직군 표시: 배경 없이 얇은 테두리와 도는 회색 빛만, 글꼴은 제목과 동일 */
+    body .hero-1 .hero-badge {--bd-line: #bfe6fb; background: none; color: var(--point)}
+    body .hero-1 .hero-badge, body .hero-1 .hero-badge * {font-family: "Plus Jakarta Sans", "Pretendard", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: .02em !important}
+    body .hero-1 .hero-badge::after {padding: 1px}   /* 도는 빛을 1px 테두리에 정확히 겹침 */
+    :root[data-theme="dark"] body .hero-1 .hero-badge {color: #aab1bd}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) body .hero-1 .hero-badge {color: #aab1bd}}
+      body .hero-desc, body .bio .text {letter-spacing: -0.2px !important}
+      body header#lnb .brand, body .lnb .brand {letter-spacing: .4px !important}
+      /* 가로 3장 배치: 글 영역 폭을 "펼친 카드 폭"으로 고정. 카드가 줄어들 때 설명이 다시 줄바꿈되며 제목이 위로 튀던 것 방지 */
+    @media (hover: hover) and (min-width: 1181px) {
+      .pf-projects {container-type: inline-size}
+      body .pf-project .pf-body {right: auto; width: calc((100cqw - 48px) * 1.6 / 3.04)}
+    }
+      body .section.sc .sc-tl li, body .section.sc .sc-tl li .tl-t, body .section.sc .ace figcaption .ace-txt {font-size: 16px !important}
+    @media (max-width: 560px) {body .section.sc .ace figcaption .ace-txt {font-size: 16px !important}}
+      /* ACE 도식 축소: SKILL이 한 화면에 함께 보이도록. 글자는 줄어든 만큼 SVG 단위를 키워 읽히게 함 */
+    body .sc .ace .ace-box {max-width: 270px; margin-inline: auto}
+    body .sc .ace figcaption {margin-top: 12px}
+    body .sc .ace .ace-let {font-size: 26px}
+    body .sc .ace .ace-en {font-size: 21px}
+    body .sc .ace .ace-ko {font-size: 17px}
+        /* ACE < ··· > 버튼: 좁은 화면·터치 기기에서만 */
+    .ace-nav {display: none; align-items: center; justify-content: center; gap: 16px; margin-top: 8px}
+    .ace-arrow {width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--text-3); cursor: pointer}
+    .ace-arrow svg {width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round}
+    .ace-dots {display: flex; gap: 8px}
+    .ace-dots i {width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s ease}
+    .ace-dots i.on {background: var(--point)}
+    @media (max-width: 560px), (hover: none) {.ace-nav {display: flex}}
+      @media (max-width: 560px) {body .section.sc .ace figcaption .ace-txt, body .section.sc .ace figcaption .ace-txt * {font-size: 14px !important}}
+      /* 모바일 폭: 주요 프로젝트의 호버·누름 효과는 끄고 그림 확대만 둠(터치에서 호버가 남아 깜빡이던 것 방지) */
+    @media (max-width: 560px) {
+      body .pf-project .pf-body {animation: none !important}
+      body .pf-project .pf-more {max-height: none !important; margin-top: 10px !important; transition: none !important}
+      body .pf-project .pf-btn, body .pf-project .pf-btn:hover {background: rgba(255,255,255,.12) !important; border-color: rgba(188,194,204,.45) !important; transition: none !important}
+      body .pf-project .pf-btn::before {content: none !important}
+    }
+      /* A·C 설명: 좁은 화면에서만 지정한 자리(&#10;)에서 두 줄로 */
+    body .sc .ace figcaption .ace-txt span.m2 {white-space: normal}
+    @media (max-width: 560px) {body .sc .ace figcaption .ace-txt span.m2 {white-space: pre-line}}
+      /* 프로젝트 카드 버튼 두 개는 같은 크기(가장 긴 글에 맞춤) */
+    body .pf-project .pf-actions {display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: max-content; max-width: 100%}
+    @media (max-width: 560px) {body .pf-project .pf-actions {grid-auto-flow: row}}
+      /* Spacelog 카드: 마우스를 올리면 소개 영상 요약(약 45초)이 재생되고 버튼 아래에 진행 바가 보임(좁은 화면·움직임 줄이기 설정에서는 정지 그림) */
+    .pf-teaser {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 1%; background: #000; opacity: 0; pointer-events: none; transition: opacity .4s ease}
+    .pf-project.playing .pf-teaser {opacity: 1}
+    body header#lnb .lnb-links a {font-size: 14px !important}   /* 상단 메뉴 16px → 14px */
+      .pf-progress {height: 3px; margin-top: 2px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden}
+    .pf-progress i {display: block; height: 100%; background: var(--point); transform: scaleX(0); transform-origin: left}
+    @media (prefers-reduced-motion: reduce) {.pf-progress {display: none}}
+      /* 연혁 점: 하늘색 대신 연한 회색 */
+    body .sc .sc-tl {--tl-dot: #cbd1da}
+    :root[data-theme="dark"] body .sc .sc-tl {--tl-dot: #4b515b}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) body .sc .sc-tl {--tl-dot: #4b515b}}
+    body .sc .sc-tl li::before {border-color: var(--tl-dot)}
+    body .sc .sc-tl li:first-child::before {background: var(--tl-dot)}
+      /* 연혁 연도도 회색, ACE < > 버튼은 모든 화면에서 */
+    body .section.sc .sc-tl li .tl-y {color: var(--text-3) !important}
+    .ace-nav {display: flex}
+      /* ACE < > 화살표: 한 단계 연한 회색 */
+    body .ace-nav .ace-arrow {color: #b4bac4}
+    :root[data-theme="dark"] body .ace-nav .ace-arrow {color: #6b727e}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) body .ace-nav .ace-arrow {color: #6b727e}}
+      body .hero-desc, body .hero-desc * {font-size: 16px !important}
+      @media (max-width: 560px) {body .section.sc .sc-tl li, body .section.sc .sc-tl li .tl-t {font-size: 14px !important}}
+      body .mobile-menu a:last-of-type {border-bottom: 0}
+      @media (max-width: 560px) {body .pf-project .pf-teaser {translate: 0 10%}}   /* 위로 올린 썸네일에서 영상 윗부분이 잘리지 않게 */
+      /* 히어로 소개 두 문장: 화면에 들어가는 동안은 한 줄씩. 아주 좁을 때(387px 이하)만 정한 자리에서 나눔 */
+    @media (max-width: 560px) {body .hero-1 .hero-desc {max-width: calc(100vw - 16px) !important; flex-shrink: 0} body .hero-1 .hero-desc br.m {display: none}}
+    @media (max-width: 387px) {body .hero-1 .hero-desc br.m {display: inline}}
+    @media (min-width: 388px) and (max-width: 560px) {body .hero-desc .hero-gap {display: none}}   /* 문장 사이 간격은 2줄+2줄일 때만 */
+      /* 마무리 제목 밑 두 줄 */
+    .closing h2, .closing .cl-text {white-space: pre-line; word-break: keep-all}
+    body section.closing .cl-text {margin: -8px 0 0; color: var(--text-2); font-size: 16px; font-weight: 300; line-height: 1.8; letter-spacing: -0.2px}
+    @media (max-width: 560px) {body section.closing .cl-text {font-size: 14px}}
+      /* 카드 버튼 150×45, 마지막 영역 버튼 140×45 */
+    body section.closing .cl-btn, body .pf-project .pf-actions .pf-btn {box-sizing: border-box; width: 150px; min-width: 0; height: 45px; padding: 0 8px; justify-content: center; white-space: nowrap}
+    body .pf-project .pf-actions .pf-btn {display: inline-flex; align-items: center}
+      body section.closing .cl-btn {width: 140px}
+      /* 좁은 화면: 맨 위 전체 폭 바. 내리면 숨고 올리면 PC와 같은 반투명 배경·그림자로 나타남 */
+    @media (max-width: 900px) {
+      html body header#lnb, html body header#lnb.scrolled, html body header#lnb.menu-open {top: 0; width: 100%; height: calc(env(safe-area-inset-top, 0px) + 58px); padding: env(safe-area-inset-top, 0px) 18px 0 14px; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none}
+      html body header#lnb.scrolled, html body header#lnb.menu-open {background: var(--nav-glass); box-shadow: var(--nav-shadow); border-bottom: 1px solid var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px)}
+      html body header#lnb.hide:not(.menu-open):not(:focus-within) {translate: 0 calc(-100% - 4px); box-shadow: none}
+      body header#lnb .mobile-menu {left: 10px; right: 10px}
+    }
+      @media (max-width: 900px) {body .section.sc .sc-tl li, body .section.sc .sc-tl li .tl-t, body .section.sc .ace figcaption .ace-txt strong, body .section.sc .ace figcaption .ace-txt span {font-size: 14px !important}}
+      /* 뱃지 글자는 밝기·다크 모두 Seonyi Shin과 같은 색 */
+    html body .hero-1 .hero-badge, html body .hero-1 .hero-badge span {color: var(--point) !important; -webkit-text-fill-color: var(--point) !important}
+      html:not([lang="en"]) body .pf-head, html:not([lang="en"]) body .section.sc .sc-k[data-ko] {letter-spacing: -0.4px !important}   /* 한글 소제목만 */
+      /* 호버 전에 원을 도는 빛은 회색 */
+    html body .section.sc .ace .ace-glow {background-image: conic-gradient(from var(--ba), rgba(150,157,168,.14) 0deg, rgba(150,157,168,.14) 180deg, rgb(170,176,186) 270deg, rgba(150,157,168,.14) 360deg) !important}
+      /* 상단 버튼 호버는 강조색, 숨길 때는 더 빠르게 */
+    html body header#lnb .icon-btn:hover, html body header#lnb .icon-btn:focus-visible, html body header#lnb .icon-btn:hover *, html body header#lnb .icon-btn:focus-visible * {color: #31afee !important}
+    :root[data-theme="dark"] body header#lnb .icon-btn:hover, :root[data-theme="dark"] body header#lnb .icon-btn:hover * {color: #5cc4f5 !important}
+    @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) body header#lnb .icon-btn:hover, :root:not([data-theme="light"]) body header#lnb .icon-btn:hover * {color: #5cc4f5 !important}}
+      html body .section.sc .ace .ace-nav {margin-bottom: 10px}   /* < > 와 아래 설명 사이 */
+    html body dialog#pdfDialog p, html body dialog p {font-size: 16px !important}
   </style>
 </head>
 
@@ -1304,19 +1751,17 @@
       <a class="brand" href="#top">Seonyi Shin</a>
     </div>
     <nav class="lnb-links" aria-label="주요 메뉴">
-      <a href="#about" data-ko="소개" data-en="About">소개</a>
-      <a href="spacelog.html" data-ko="Spacelog" data-en="Spacelog">Spacelog</a>
-      <a href="betterfit.html" data-soon="BetterFit" data-ko="BetterFit" data-en="BetterFit">BetterFit</a>
-      <a href="yeokjeon.html" data-ko="역전 취업 코칭" data-en="Yeokjeon Career Coaching">역전 취업 코칭</a>
+      <a href="about.html" data-ko="소개" data-en="About">소개</a>
+      <a href="resume.html" data-ko="이력서" data-en="Resume">이력서</a>
+      <a href="projects.html" data-ko="프로젝트" data-en="Projects">프로젝트</a>
     </nav>
     <div class="lnb-controls">
       <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="다크 모드로 변경">
         <svg class="sun" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
-          <path
-            d="M7.99996 1.3328V2.66624M7.99996 13.3338V14.6672M3.28604 3.28608L4.22612 4.22616M11.7737 11.7737L12.7138 12.7138M1.33276 8H2.6662M13.3337 8H14.6672M4.22612 11.7737L3.28604 12.7138M12.7138 3.28608L11.7737 4.22616M10.6668 8C10.6668 9.47288 9.47284 10.6669 7.99996 10.6669C6.52709 10.6669 5.33308 9.47288 5.33308 8C5.33308 6.52712 6.52709 5.33312 7.99996 5.33312C9.47284 5.33312 10.6668 6.52712 10.6668 8Z"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        </svg>
+        <circle cx="8" cy="8" r="2.7" stroke="currentColor" stroke-width="1.5" />
+        <path d="M8 1.3v1.4M8 13.3v1.4M3.3 3.3l1 1M11.7 11.7l1 1M1.3 8h1.4M13.3 8h1.4M4.3 11.7l-1 1M12.7 3.3l-1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
         <svg class="moon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
           <path d="M13.8 9.6A6 6 0 0 1 6.4 2.2a6 6 0 1 0 7.4 7.4Z" stroke="currentColor" stroke-width="2"
@@ -1327,10 +1772,9 @@
           id="langIcon">A</span></button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#about" data-ko="소개" data-en="About">소개</a>
-      <a href="spacelog.html" data-ko="Spacelog" data-en="Spacelog">Spacelog</a>
-      <a href="betterfit.html" data-soon="BetterFit" data-ko="BetterFit" data-en="BetterFit">BetterFit</a>
-      <a href="yeokjeon.html" data-ko="역전 취업 코칭" data-en="Yeokjeon Career Coaching">역전 취업 코칭</a>
+      <a href="about.html" data-ko="소개" data-en="About">소개</a>
+      <a href="resume.html" data-ko="이력서" data-en="Resume">이력서</a>
+      <a href="projects.html" data-ko="프로젝트" data-en="Projects">프로젝트</a>
       <button class="mobile-close" id="mobileClose" type="button" data-ko="닫기" data-en="Close">닫기</button>
     </div>
   </header>
@@ -1339,11 +1783,12 @@
 
     <!-- Hero 1 -->
     <section class="hero hero-1" aria-label="인트로">
+      <canvas class="hero-water" aria-hidden="true"></canvas>
       <div></div>
       <div class="hero-block">
         <span class="hero-badge"><span data-ko="UX/UI · Contents Design" data-en="UX/UI · Contents Design">UX/UI · Contents Design</span></span>
-        <h1 class="hero-title grad-text">Good Attitude.<br>Better Decisions.</h1>
-        <p class="hero-desc">다양한 관점을 이해하는 태도로 가치를 확장하는 디자이너 <strong>신선이</strong>입니다.<br>사용자와 동료를 이해하며 더 나은 선택과 결정을 만들어 나가겠습니다.</p>
+        <h1 class="hero-title grad-text"><span class="l1">Good <span class="serif-it">Attitude.</span></span><br><span class="l2">Better Decisions.</span></h1>
+        <p class="hero-desc">사용자의 경험에서 가치를 <br class="m">만드는 디자이너 <strong>신선이</strong>입니다.<br><span class="hero-gap" aria-hidden="true"></span>과정을 이해하며 더 나은 선택과 <br class="m">결정을 만들어 나가겠습니다.</p>
       </div>
       <div class="scroll-cue" id="scrollCue" aria-hidden="true">
         <p>Scroll</p>
@@ -1361,62 +1806,172 @@
         <div class="about-split">
           <div class="bio">
             <div>
-              <p class="text">사용자와 동료의 관점을 존중하고, 문제의 맥락을 이해하며 더 나은 선택을 만들어갈 수 있도록<br> 누구나 쉽게 이해하고 공감할 수 있는 명확한 언어와 시각적 경험으로 연결해나가겠습니다.</p>
+              <p class="text">제품, 콘텐츠에서 UX/UI까지 폭넓은 경험을 바탕으로<br><span class="hero-gap" aria-hidden="true"></span>누구나 쉽게 이해하고 공감할 수 있는 <br class="nm">시각적 경험으로 연결합니다.</p>
             </div>
+            <ol class="path" aria-label="경험의 흐름">
+              <li><div class="step"><span class="dot" aria-hidden="true">1</span><b data-ko="제품" data-en="Product">제품</b><small data-ko="리빙 · 제품 패키지 디자인" data-en="Living product packaging">리빙 제품 · 패키지 디자인</small></div></li>
+              <li><div class="step"><span class="dot" aria-hidden="true">2</span><b data-ko="콘텐츠" data-en="Content">콘텐츠</b><small data-ko="상세페이지 · 홍보 콘텐츠" data-en="Product pages · Promotions">상세페이지 · 홍보 콘텐츠</small></div></li>
+              <li><div class="step"><span class="dot" aria-hidden="true">3</span><b data-ko="UX/UI" data-en="UX/UI">UX/UI</b><small data-ko="화면 설계 · 프로토타입" data-en="Screens · Prototypes">화면 설계 · 프로토타입</small></div></li>
+            </ol>
             <div class="actions bio-actions">
               <a class="btn" href="resume.html">이력서 확인하기
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
               </a>
-              <button class="btn" id="pdfBtn" type="button" aria-haspopup="dialog">PDF 포트폴리오 확인하기
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M2.5 7H11.5M7.5 3L11.5 7L7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </button>
+              <a class="btn" href="projects.html">프로젝트 목록보기
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+
     <!-- Projects (소개와 따로 둔 영역) -->
     <section class="section projects" aria-label="프로젝트">
       <div class="inner">
+        <h2 class="pf-head" data-ko="주요 프로젝트" data-en="Featured Projects">주요 프로젝트</h2>
         <div class="pf-projects" id="projects">
           <article class="pf-project">
-            <div class="pf-thumb up"><img src="images/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" loading="lazy" decoding="async"></div>
-            <a class="pf-cover" href="spacelog.html" aria-label="Spacelog 프로젝트 보기"></a>
+            <div class="pf-thumb up"><img src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" decoding="async"><video class="pf-teaser" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" src="images/spacelog/spacelog-teaser.mp4"></video></div>
             <div class="pf-body">
               <h3 class="pf-title">Spacelog</h3>
               <div class="pf-more">
                 <p class="pf-text">흩어진 기록을 한곳에 모으고 쉽게 찾게 해 주는 기록 수집 관리 서비스</p>
-                <div class="pf-actions"><a class="pf-btn primary" href="spacelog.html">프로젝트 확인하기</a><a class="pf-btn" href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 확인하기</a></div>
+                <div class="pf-actions"><a class="pf-btn primary" href="spacelog.html">프로젝트 설명보기</a><a class="pf-btn" href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 확인하기</a></div><div class="pf-progress" aria-hidden="true"><i></i></div>
               </div>
             </div>
           </article>
           <article class="pf-project">
-            <div class="pf-thumb"><img src="images/betterfit.webp" alt="BetterFit 모바일 화면" loading="lazy" decoding="async"></div>
-            <a class="pf-cover" href="betterfit.html" data-soon="BetterFit" aria-label="BetterFit 프로젝트 보기"></a>
+            <div class="pf-thumb"><img src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면" decoding="async"></div>
             <div class="pf-body">
               <h3 class="pf-title">BetterFit</h3>
               <div class="pf-more">
                 <p class="pf-text">운동 기록으로 지난주와 이번 주를 비교하는 모바일 웹앱</p>
-                <div class="pf-actions"><button class="pf-btn primary" type="button" data-soon="프로젝트">프로젝트 확인하기</button><button class="pf-btn" type="button" data-soon="서비스">서비스 확인하기</button></div>
+                <div class="pf-actions"><a class="pf-btn primary" href="betterfit.html">프로젝트 설명보기</a><a class="pf-btn" href="prototype/betterfit/index.html" target="_blank" rel="noopener">서비스 확인하기</a></div>
               </div>
             </div>
           </article>
           <article class="pf-project">
-            <div class="pf-thumb up" style="background:#d7ebfb"><img src="images/career-route.webp" alt="역전 취업 코칭 스플래시 화면" loading="lazy" decoding="async"></div>
-            <a class="pf-cover" href="yeokjeon.html" aria-label="역전 취업 코칭 프로젝트 보기"></a>
+            <div class="pf-thumb"><img src="images/career-route/career-route.webp" alt="Career Route 홈 화면 시안" decoding="async"></div>
             <div class="pf-body">
-              <h3 class="pf-title">역전 취업 코칭</h3>
+              <h3 class="pf-title">Career Route</h3>
               <div class="pf-more">
-                <p class="pf-text">면접으로 경험을 발견하는 AI 취업 코칭 서비스</p>
-                <div class="pf-actions"><a class="pf-btn primary" href="yeokjeon.html">프로젝트 확인하기</a><button class="pf-btn" type="button" data-soon="서비스">서비스 확인하기</button></div>
+                <p class="pf-text">경험을 기록하고 목표를 관리하는 커리어 서비스</p>
+                <div class="pf-actions"><a class="pf-btn primary" href="yeokjeon.html">프로젝트 설명보기</a><button class="pf-btn" type="button" data-soon="서비스">서비스 확인하기</button></div>
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 대표 역량 + 연락 -->
+    <section class="section sc" id="contact" aria-label="A-C-E Mindset과 연락">
+      <div class="inner">
+        <div class="sc-split">
+          <div>
+            <p class="sc-k" data-ko="핵심 역량" data-en="Core competencies">핵심 역량</p>
+            <figure class="ace">
+              <div class="ace-box">
+              <span class="ace-ring3 ace-glow" style="left:50.00%;top:48.77%" aria-hidden="true"></span>
+              <span class="ace-fan" data-zone="ai" aria-hidden="true"></span>
+              <span class="ace-fan" data-zone="connect" aria-hidden="true"></span>
+              <span class="ace-fan" data-zone="enable" aria-hidden="true"></span>
+              <svg class="ace-svg" viewBox="86 52 388 406" role="group" aria-label="A-C-E Mindset 도식. 시계 방향으로 A, C, E. 상단 Activate, 우측 하단 Connect, 좌측 하단 Enable">
+                <defs>
+                  <linearGradient id="aceRing" gradientUnits="userSpaceOnUse" x1="112" y1="82" x2="448" y2="418"><stop offset="0" class="ace-s1"/><stop offset="1" class="ace-s2"/></linearGradient>
+                  <linearGradient id="aceFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cbcf2"/><stop offset="1" stop-color="#259fe2"/></linearGradient>
+                  <linearGradient id="aceDiv0" gradientUnits="userSpaceOnUse" x1="280" y1="250" x2="134.51" y2="166.0"><stop offset="0" class="ace-s3"/><stop offset="1" class="ace-s3" stop-opacity=".25"/></linearGradient>
+                  <linearGradient id="aceDiv1" gradientUnits="userSpaceOnUse" x1="280" y1="250" x2="425.49" y2="166.0"><stop offset="0" class="ace-s3"/><stop offset="1" class="ace-s3" stop-opacity=".25"/></linearGradient>
+                  <linearGradient id="aceDiv2" gradientUnits="userSpaceOnUse" x1="280" y1="250" x2="280.0" y2="418.0"><stop offset="0" class="ace-s3"/><stop offset="1" class="ace-s3" stop-opacity=".25"/></linearGradient>
+                  <filter id="aceShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="8" stdDeviation="10" class="ace-shadow"/></filter>
+                </defs>
+                <circle class="ace-halo" cx="280" cy="250" r="192"/>
+                <circle class="ace-ring" cx="280" cy="250" r="168"/>
+                <path class="ace-zone" data-zone="ai" d="M280 250L134.51 166.0A168 168 0 0 1 425.49 166.0Z" tabindex="0" role="button" aria-label="Activate 설명 보기"/>
+                <path class="ace-zone" data-zone="connect" d="M280 250L425.49 166.0A168 168 0 0 1 280.0 418.0Z" tabindex="0" role="button" aria-label="Connect 설명 보기"/>
+                <path class="ace-zone" data-zone="enable" d="M280 250L280.0 418.0A168 168 0 0 1 134.51 166.0Z" tabindex="0" role="button" aria-label="Enable 설명 보기"/>
+                <line x1="280" y1="250" x2="134.51" y2="166.0" stroke="url(#aceDiv0)" class="ace-ln"/>
+                <line x1="280" y1="250" x2="425.49" y2="166.0" stroke="url(#aceDiv1)" class="ace-ln"/>
+                <line x1="280" y1="250" x2="280.0" y2="418.0" stroke="url(#aceDiv2)" class="ace-ln"/>
+                <g filter="url(#aceShadow)"><circle class="ace-node" cx="280" cy="250" r="48"/></g>
+                <text class="ace-c1" x="280" y="241">A·C·E</text>
+                <text class="ace-c2" x="280" y="264">Mindset</text>
+                <g filter="url(#aceShadow)"><circle class="ace-node" data-node="ai" cx="134.51" cy="166.0" r="27"/></g>
+                <g class="ace-hl" data-zone="ai"><circle class="ace-fill" cx="134.51" cy="166.0" r="27"/></g>
+                <text class="ace-let" data-zone="ai" x="134.1" y="165.7">A</text>
+                <g filter="url(#aceShadow)"><circle class="ace-node" data-node="connect" cx="425.49" cy="166.0" r="27"/></g>
+                <g class="ace-hl" data-zone="connect"><circle class="ace-fill" cx="425.49" cy="166.0" r="27"/></g>
+                <text class="ace-let" data-zone="connect" x="425.0" y="165.7">C</text>
+                <g filter="url(#aceShadow)"><circle class="ace-node" data-node="enable" cx="280.0" cy="418.0" r="27"/></g>
+                <g class="ace-hl" data-zone="enable"><circle class="ace-fill" cx="280.0" cy="418.0" r="27"/></g>
+                <text class="ace-let" data-zone="enable" x="279.3" y="417.7">E</text>
+                <g class="ace-lab" data-zone="ai"><text class="ace-en" x="280.0" y="144.0">Activate</text><text class="ace-ko" x="280.0" y="166.0" data-ko="탐색과 실행" data-en="Explore · Execute">탐색과 실행</text></g>
+                <g class="ace-lab" data-zone="connect"><text class="ace-en" x="373.53" y="294.0">Connect</text><text class="ace-ko" x="373.53" y="316.0" data-ko="이해와 연결" data-en="Understand · Connect">이해와 연결</text></g>
+                <g class="ace-lab" data-zone="enable"><text class="ace-en" x="186.47" y="294.0">Enable</text><text class="ace-ko" x="186.47" y="316.0" data-ko="의사결정 지원" data-en="Support decisions">의사결정 지원</text></g>
+              </svg>
+              <span class="ace-ring3 ace-orb" data-zone="ai" style="left:12.50%;top:28.08%" aria-hidden="true"></span>
+              <span class="ace-ring3 ace-orb" data-zone="connect" style="left:87.50%;top:28.08%" aria-hidden="true"></span>
+              <span class="ace-ring3 ace-orb" data-zone="enable" style="left:50.00%;top:90.15%" aria-hidden="true"></span>
+              </div>
+              <div class="ace-nav">
+                <button type="button" class="ace-arrow" data-step="-1" aria-label="이전 설명"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span class="ace-dots" aria-hidden="true"><i data-zone="ai"></i><i data-zone="connect"></i><i data-zone="enable"></i></span>
+                <button type="button" class="ace-arrow" data-step="1" aria-label="다음 설명"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
+              <figcaption aria-live="polite">
+                <div class="ace-txt on" data-zone=""><strong data-ko="ACE Mindset" data-en="ACE Mindset">ACE Mindset</strong><span data-ko="ACE Mindset은 탐색·실행, 이해·연결, 근거 있는&#10;의사결정을 돕는 핵심 역량이자 태도입니다." data-en="ACE Mindset is my core strength and attitude: exploring and executing, understanding and connecting, and supporting well-grounded decisions.">ACE Mindset은 탐색·실행, 이해·연결, 근거 있는&#10;의사결정을 돕는 핵심 역량이자 태도입니다.</span></div>
+                <div class="ace-txt" data-zone="ai"><strong data-ko="탐색과 실행" data-en="Explore and execute">탐색과 실행</strong><span class="m2" data-ko="AI와 프로토타이핑으로 아이디어를&#10;구체화하고 개선합니다." data-en="I use AI and prototyping to shape ideas and keep improving them.">AI와 프로토타이핑으로 아이디어를&#10;구체화하고 개선합니다.</span></div>
+                <div class="ace-txt" data-zone="connect"><strong data-ko="이해와 연결" data-en="Understand and connect">이해와 연결</strong><span class="m2" data-ko="복잡한 정보를 구조화해 사용자와&#10;비즈니스의 목표를 연결합니다." data-en="I structure complex information to connect user and business goals.">복잡한 정보를 구조화해 사용자와&#10;비즈니스의 목표를 연결합니다.</span></div>
+                <div class="ace-txt" data-zone="enable"><strong data-ko="의사결정 지원" data-en="Support decisions">의사결정 지원</strong><span data-ko="설계 근거를 정리해 더 나은 의사결정을 돕습니다." data-en="I support better decisions by laying out the reasoning behind each design.">설계 근거를 정리해 더 나은 의사결정을 돕습니다.</span></div>
+              </figcaption>
+            </figure>
+            <p class="sc-k sc-k2">SKILL</p>
+            <ul class="sc-tools">
+              <li><span class="sk-ic fig" title="Figma"><img src="icons/skills/figma.svg" alt="Figma" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic" title="Claude"><img src="icons/skills/claude.svg" alt="Claude" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic" title="Gemini"><img src="icons/skills/gemini.svg" alt="Gemini" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic" title="ChatGPT"><img src="icons/skills/chatgpt.svg" alt="ChatGPT" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic full" title="Illustrator"><img src="icons/skills/illustrator.svg" alt="Illustrator" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic full" title="Photoshop"><img src="icons/skills/photoshop.svg" alt="Photoshop" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic full" title="Premiere Pro"><img src="icons/skills/premiere.svg" alt="Premiere Pro" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic full" title="Rhino"><img src="icons/skills/rhino.png" alt="Rhino" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic ks" title="KeyShot"><img src="icons/skills/keyshot.png" alt="KeyShot" width="28" height="28" loading="lazy" decoding="async"></span></li>
+              <li><span class="sk-ic ks" title="Blender"><img src="icons/skills/blender.png" alt="Blender" width="28" height="28" loading="lazy" decoding="async"></span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="sc-k">WORK</p>
+            <ul class="sc-work sc-tl">
+              <li><span class="tl-y">2024 – 2025</span><span class="tl-t" data-ko="북미 수출업 화장품 패키지 디자인 (1년 4개월)" data-en="Package design for a North America cosmetics exporter (1 yr 4 mo)">북미 수출업 화장품 패키지 디자인 (1년 4개월)</span></li>
+              <li><span class="tl-y">2021 – 2022</span><span class="tl-t" data-ko="국내 안전유통 쇼핑몰 디자인 (1년 5개월)" data-en="Online shop design for a domestic safety-supplies distributor (1 yr 5 mo)">국내 안전유통 쇼핑몰 디자인 (1년 5개월)</span></li>
+              <li><span class="tl-y">2016 – 2017</span><span class="tl-t" data-ko="국내 학교기업 리빙 제품 디자인 (1년)" data-en="Living product design for a domestic school enterprise (1 yr)">국내 학교기업 리빙 제품 디자인 (1년)</span></li>
+            </ul>
+            <p class="sc-k sc-k2">TRAINING</p>
+            <ul class="sc-work sc-tl">
+              <li><span class="tl-y">2026 – 2027</span><span class="tl-t" data-ko="Wanted · AI Native Camp" data-en="Wanted · AI Native Camp">Wanted · AI Native Camp</span></li>
+              <li><span class="tl-y">2025 – 2026</span><span class="tl-t" data-ko="부트캠프 · 프론트엔드 기반 디자이너 과정" data-en="Bootcamp · Front-end based designer course">부트캠프 · 프론트엔드 기반 디자이너 과정</span></li>
+            </ul>
+            <p class="sc-k sc-k2">EDUCATION</p>
+            <ul class="sc-work sc-tl no-end">
+              <li><span class="tl-y">2019 – 2023</span><span class="tl-t" data-ko="대학원 산업디자인 (미술학 석사)" data-en="Graduate school, Industrial Design (M.F.A.)">대학원 산업디자인 (미술학 석사)</span></li>
+              <li><span class="tl-y">2014 – 2019</span><span class="tl-t" data-ko="대학교 산업디자인 (학사)" data-en="University, Industrial Design (B.A.)">대학교 산업디자인 (학사)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="마무리">
+      <div class="inner">
+        <p class="sc-k">CONTACT</p>
+        <h2 data-ko="함께 고민하고,&#10;더 나은 답을 찾겠습니다." data-en="Let’s think it through together&#10;and find a better answer.">함께 고민하고,
+더 나은 답을 찾겠습니다.</h2>
+        <p class="cl-text" data-ko="과정을 살피고 더 나은 결정을 돕는 일,&#10;그 바탕에 논리적 다정함을 잊지 않겠습니다." data-en="Looking closely at the process, helping better decisions.&#10;I will keep logical kindness at the heart of it.">과정을 살피고 더 나은 결정을 돕는 일,
+그 바탕에 논리적 다정함을 잊지 않겠습니다.</p>
+        <div class="cl-links">
+          <a class="cl-btn" href="https://github.com/shinseonyi" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="#111" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+          <button class="cl-btn" id="clMail" type="button" data-u="" data-d=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M2 6.5v11A1.5 1.5 0 0 0 3.5 19H6V9.9L2 6.5z" opacity="0"/><path fill="#4285F4" d="M2 7.2V18a1 1 0 0 0 1 1h3V10.2L2 7.2z"/><path fill="#34A853" d="M22 7.2V18a1 1 0 0 1-1 1h-3v-8.8l4-3z"/><path fill="#FBBC04" d="M18 5.2v5l4-3V6a2 2 0 0 0-3.2-1.6L18 5.2z"/><path fill="#EA4335" d="M6 10.2v-5l6 4.5 6-4.5v5l-6 4.5-6-4.5z"/><path fill="#C5221F" d="M2 6v1.2l4 3v-5L4.8 4.4A2 2 0 0 0 2 6z"/></svg><span>Gmail</span></button>
         </div>
       </div>
     </section>
@@ -1427,7 +1982,7 @@
   <footer class="footer">
     <div class="inner">
       <div class="f-bottom">
-        <b>Good Attitude.</b><b>Better Decisions.</b>
+        <b>Good Attitude.</b> <b>Better Decisions.</b>
         <p class="copy">© 2026 Seonyi Shin. All rights reserved.</p>
       </div>
     </div>
@@ -1461,9 +2016,12 @@
       /* LNB state: switches the moment scrolling begins (scrollY > 1) */
       var cue = document.getElementById('scrollCue');
       var toTopBtn = document.getElementById('toTop'), toBottomBtn = document.getElementById('toBottom');
+      var lastY = 0;
       function updateLnb() {
         var down = window.scrollY > 1;
         lnb.classList.toggle('scrolled', down);
+        var y = window.scrollY; var half = 40;   // 스크롤 한 번이면 메뉴를 숨김
+        if (y <= half) lnb.classList.remove('hide'); else if (y > lastY + 4) lnb.classList.add('hide'); else if (y < lastY - 4) lnb.classList.remove('hide'); lastY = y;
         cue.classList.toggle('is-hidden', down);
         var h = document.documentElement.scrollHeight - window.innerHeight;
         toTopBtn.classList.toggle('show', window.scrollY > 600);
@@ -1540,6 +2098,11 @@
           c.addEventListener('mouseenter', function () {c.classList.remove('leaving');});
           c.addEventListener('mouseleave', function () {c.classList.add('leaving'); clearTimeout(c._lv); c._lv = setTimeout(function () {c.classList.remove('leaving');}, 1700);});
         });
+        var clMail = document.getElementById('clMail');
+        if (clMail) clMail.addEventListener('click', function () {
+          var u = clMail.getAttribute('data-u'), d = clMail.getAttribute('data-d');
+          if (u && d) location.href = 'mailto:' + u + '@' + d; else openSoon('이메일');
+        });
         document.querySelectorAll('[data-soon]').forEach(function (b) {b.addEventListener('click', function (e) {e.preventDefault(); openSoon(b.getAttribute('data-soon'));});});
         pdfDlg.addEventListener('click', function (e) {if (e.target === pdfDlg) pdfDlg.close();});
       }
@@ -1550,8 +2113,133 @@
       }
     })();
   </script>
-  <script src="cursor-dot.js" defer></script>
-  <script src="hero-dots.js" defer></script>
+  <script src="assets/js/cursor-dot.js" defer></script>
+  <script>
+    (function () {
+      var path = document.querySelector('.path'); if (!path) return;
+      var items = path.querySelectorAll('li'), last = items.length - 1;
+      // p: 0~1. 선이 원에 닿는 순간 그 원이 켜지고, 끝에 도착하면 3번이 강조됨
+      function show(p) {
+        var span = items[last].offsetLeft - items[0].offsetLeft, len = span - 28;   // 선 길이: 3번은 도는 테두리 앞까지
+        for (var i = 0; i <= last; i++) {
+          var at = !i ? 0 : i === last || len <= 0 ? .97 : (span * i / last - 20) / len;   // 선이 가장자리에 닿는 지점
+          items[i].classList.toggle('on', p >= at);
+          items[i].classList.toggle('now', i === last && p >= at);
+        }
+        path.style.setProperty('--p', p);
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {show(1); return;}
+      new IntersectionObserver(function (en, ob) {
+        if (!en[0].isIntersecting) return;
+        ob.disconnect(); show(0);
+        var start = null, TIME = 1600;
+        requestAnimationFrame(function step(now) {
+          if (start === null) start = now + 150;
+          var t = Math.min(1, Math.max(0, (now - start) / TIME));
+          show(t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // S자 커브: 천천히 출발, 빨라졌다가 천천히 도착
+          if (t < 1) requestAnimationFrame(step);
+        });
+      }, {threshold: .3}).observe(path);
+    })();
+  </script>
+  <script src="assets/js/hero-water.js" defer></script>
+  <script src="assets/js/hero-dots.js" defer></script>
+  <script>
+    /* A-C-E 도식: 평소에는 강조 없이 큰 원의 빛만 돎. 마우스를 올린(누른) 영역만 강조하고 그 부채꼴을 빛이 돎 */
+    (function () {
+      var ace = document.querySelector('.ace'); if (!ace) return;
+      var glow = ace.querySelector('.ace-glow'), svg = ace.querySelector('svg');
+      var marks = ace.querySelectorAll('.ace-txt, .ace-lab, .ace-let, .ace-hl, .ace-orb, .ace-fan, .ace-dots i');
+      var manual = '';
+      function show(k) {
+        manual = k;
+        [].forEach.call(marks, function (el) {el.classList.toggle('on', el.getAttribute('data-zone') === k);});
+        glow.classList.toggle('on', !k);
+      }
+      [].forEach.call(ace.querySelectorAll('.ace-zone, .ace-node[data-node]'), function (z) {
+        var k = z.getAttribute('data-zone') || z.getAttribute('data-node');
+        ['pointerenter', 'focus', 'click'].forEach(function (t) {z.addEventListener(t, function () {show(k);});});
+        z.addEventListener('blur', function () {show('');});
+      });
+      /* < > 버튼으로 소개 → A → C → E 순서로 넘김 */
+      var order = ['', 'ai', 'connect', 'enable'];
+      [].forEach.call(ace.querySelectorAll('.ace-arrow'), function (b) {
+        b.addEventListener('click', function () {show(order[(order.indexOf(manual) + Number(b.getAttribute('data-step')) + order.length) % order.length]);});
+      });
+      svg.addEventListener('pointerleave', function (e) {if (e.pointerType === 'mouse') show('');});
+      document.addEventListener('pointerdown', function (e) {if (manual && !ace.contains(e.target)) show('');});
+      /* 도표가 보이면 3초 뒤부터 4초마다 소개 → A → C → E 자동 넘김. 직접 조작하면 멈추고, 화면에서 벗어났다 다시 들어오면 새로 시작 */
+      var timer = 0, cap = ace.querySelector('figcaption'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+      function halt() {clearTimeout(timer); timer = 0; cap.setAttribute('aria-live', 'polite');}
+      function advance(ms) {timer = setTimeout(function () {show(order[(order.indexOf(manual) + 1) % order.length]); advance(4000);}, ms);}
+      ['pointerdown', 'pointerover', 'focusin', 'keydown'].forEach(function (t) {
+        ace.addEventListener(t, function (e) {if (e.target.closest('.ace-zone, .ace-node[data-node], .ace-arrow')) halt();});
+      });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+        if (en[0].intersectionRatio >= .5) {if (!timer && !calm.matches) {cap.setAttribute('aria-live', 'off'); advance(3000);}}
+        else if (!en[0].isIntersecting) {halt(); show('');}
+      }, {threshold: [0, .5]}).observe(ace.querySelector('.ace-box'));
+      show('');
+    })();
+  </script>
+  <script>
+    /* 스크롤 리빌(첫 화면 아래부터). 화면 아래로 벗어나면 되돌려, 다시 내릴 때 또 등장. 등장이 끝나면 클래스를 떼어 기존 호버 효과에 영향이 없게 함 */
+    (function () {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = document.querySelectorAll('.about .bio-heading, .about .bio .text, .about .path > li, .about .bio-actions > *, .pf-head, .sc .sc-k, .sc .ace, .sc .sc-tools, .sc .sc-tl > li, .closing .sc-k, .closing h2, .closing .cl-text, .closing .cl-links > *' + (matchMedia('(max-width: 560px)').matches ? ', .pf-project .pf-title, .pf-project .pf-text, .pf-project .pf-actions' : ''));
+      var io = new IntersectionObserver(function (entries) {
+        entries.filter(function (e) {return e.isIntersecting;})
+          .map(function (e) {return e.target;})
+          .sort(function (a, b) {return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;})
+          .forEach(function (el, i) {
+            if (!el.classList.contains('rv-wait')) return;
+            el.style.setProperty('--rv-d', Math.min(i * .08, .64) + 's');
+            el.classList.add('rv-in'); el.classList.remove('rv-wait');
+            el.addEventListener('animationend', function done(ev) {
+              if (ev.target !== el || ev.animationName !== 'rv-up') return;
+              el.classList.remove('rv-in'); el.style.removeProperty('--rv-d'); el.removeEventListener('animationend', done);
+            });
+          });
+      }, {rootMargin: '0px 0px -6% 0px'});
+      // 위로 올려서 항목이 화면 아래로 완전히 빠지면 다시 대기 상태로(화면 위로 지나간 것은 그대로 둠)
+      var out = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting || e.boundingClientRect.top <= 0 || !e.boundingClientRect.height) return;
+          e.target.classList.remove('rv-in'); e.target.style.removeProperty('--rv-d'); e.target.classList.add('rv-wait');
+        });
+      });
+      els.forEach(function (el) {el.classList.add('rv-wait'); io.observe(el); out.observe(el);});
+    })();
+  </script>
+  <script>
+    /* 카드 영상: PC는 호버(또는 키보드 포커스) 동안, 좁은 화면·터치 기기는 카드가 떠올라 보이는 동안 재생. 벗어나면 처음으로 */
+    (function () {
+      var still = matchMedia('(prefers-reduced-motion: reduce)'), auto = matchMedia('(max-width: 560px), (hover: none)');
+      [].forEach.call(document.querySelectorAll('.pf-teaser'), function (v) {
+        var card = v.closest('.pf-project'), bar = card.querySelector('.pf-progress i'), raf = 0, seen = false, loaded = false;
+        function wanted() {return !still.matches && !document.hidden && (auto.matches ? seen : card.matches(':hover, :focus-within'));}
+        function tick() {if (v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')'; raf = requestAnimationFrame(tick);}
+        function load() {if (!loaded) {loaded = true; v.preload = 'auto'; v.load();}}
+        function start() {if (!wanted()) return; load(); v.muted = true; var p = v.play(); if (p) p.then(function () {if (wanted()) {card.classList.add('playing'); cancelAnimationFrame(raf); tick();} else stop();}).catch(function () {});}
+        function stop() {cancelAnimationFrame(raf); bar.style.transform = 'scaleX(0)'; card.classList.remove('playing'); v.pause(); if (v.readyState) v.currentTime = 0;}
+        function sync() {if (wanted()) start(); else stop();}
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en, ob) {if (en[0].isIntersecting && !still.matches) {load(); ob.disconnect();}}, {rootMargin: '200px'}).observe(card);
+          new IntersectionObserver(function (en) {
+            var r = en[0].intersectionRatio, was = seen;
+            if (r >= .6) seen = true; else if (r < .2) seen = false;
+            if (seen !== was && auto.matches) sync();
+          }, {threshold: [0, .2, .6]}).observe(card.querySelector('.pf-thumb'));
+        }
+        card.addEventListener('mouseenter', function () {if (!auto.matches) start();});
+        card.addEventListener('focusin', function () {if (!auto.matches) start();});
+        card.addEventListener('mouseleave', function () {if (!auto.matches) stop();});
+        card.addEventListener('focusout', function (e) {if (!auto.matches && !card.contains(e.relatedTarget)) stop();});
+        document.addEventListener('visibilitychange', sync);
+        if (auto.addEventListener) auto.addEventListener('change', sync);
+      });
+    })();
+  </script>
 </body>
 
 </html>
