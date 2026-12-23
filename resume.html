@@ -434,9 +434,9 @@
     :root[data-theme="dark"] body .hero-intro .hero-logo {filter: brightness(0) invert(.24)}
     @media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) body .hero-intro .hero-logo {filter: brightness(0) invert(.24)}}
     /* 로고: 연하늘색 */
-    html body .hero-intro span.hero-logo {filter: none; background: #a9dcf7; -webkit-mask: url('icons/favicon.svg') center / cover no-repeat; mask: url('icons/favicon.svg') center / cover no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact}
-    html:root[data-theme="dark"] body .hero-intro span.hero-logo {filter: none; background: #a9dcf7}
-    @media (prefers-color-scheme: dark) {html:root:not([data-theme="light"]) body .hero-intro span.hero-logo {filter: none; background: #a9dcf7}}
+    html body .hero-intro span.hero-logo {filter: none; background: var(--point); -webkit-mask: url('icons/favicon.svg') center / cover no-repeat; mask: url('icons/favicon.svg') center / cover no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact}
+    html:root[data-theme="dark"] body .hero-intro span.hero-logo {filter: none; background: var(--point)}
+    @media (prefers-color-scheme: dark) {html:root:not([data-theme="light"]) body .hero-intro span.hero-logo {filter: none; background: var(--point)}}
   </style>
   <link rel="stylesheet" href="assets/css/lnb-sub.css">
   <link rel="stylesheet" href="assets/css/type.css">

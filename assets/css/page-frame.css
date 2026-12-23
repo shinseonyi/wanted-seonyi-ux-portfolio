@@ -24,3 +24,6 @@
 .pf-frame .f-ic:hover, .pf-frame .f-ic:focus-visible {border-color: #31afee}
 .pf-frame .f-ic svg {width: 17px; height: 17px}
 .pf-frame .f-soon {position: absolute; right: 0; bottom: 44px; white-space: nowrap; font-size: 12px}
+
+/* 드래그한 글자: index 와 같은 하늘색 */
+::selection {background: rgba(49, 175, 238, .35); color: inherit}

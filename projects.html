@@ -147,12 +147,12 @@
     .tag {padding: 4px 12px; border-radius: 4px; background: var(--tag-bg); color: var(--tag-text); font-weight: 500; font-size: 15px}
     h1 {font-weight: 500; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.2; color: var(--title)}
     .lead {margin-top: 16px; max-width: 40em; font-size: clamp(18px, 2vw, 24px); color: var(--text-2)}
-    .meta {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line)}
+    .meta {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin-top: 48px; padding-top: 32px}
     .meta dt {font-size: 14px; font-weight: 600; color: var(--meta); margin-bottom: 6px}
     .meta dd {font-size: 16px; color: var(--text)}
 
     /* sections */
-    section.block {padding: 80px 0; border-top: 1px solid var(--line)}
+    section.block {padding: 80px 0}
     h2 {font-weight: 500; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; color: var(--title); max-width: 24em}
     .sec-lead {margin-top: 16px; max-width: 56em; font-size: 18px; color: var(--text-2)}
     .sub {margin-top: 48px; font-weight: 600; font-size: 20px; color: var(--title)}
@@ -263,7 +263,7 @@
     .orph {margin-top: 12px; display: grid; gap: 10px}
     .orph li {padding: 10px 14px; border-left: 3px solid var(--line); border-radius: 0 8px 8px 0; background: var(--surface); font-size: 14px; color: var(--text-2)}
 
-    .next {display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 48px 0 96px; border-top: 1px solid var(--line)}
+    .next {display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 48px 0 96px}
     .btn {
       display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px;
       background: linear-gradient(to bottom, var(--point), var(--point-deep)); color: var(--on-point); text-decoration: none; font-weight: 600; font-size: 16px;
@@ -312,7 +312,7 @@
     #r-jaso .rs-sec + .rs-sec {margin-top: 88px}
     .rs-list li::before {content: ""; position: absolute; left: 0; top: .8em; width: 5px; height: 5px; border-radius: 50%; background: var(--point)}
     .tl {margin-top: 32px; display: grid}
-    .tl-item {display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 32px; padding: 32px 0; border-top: 1px solid var(--line)}
+    .tl-item {display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 32px; padding: 32px 0}
     #r-career .tl-item, #r-train .tl-item, #r-award .tl-item, #r-act .tl-item, #r-etc .tl-item {padding-bottom: 56px}
     #r-career .tl-item:last-child, #r-train .tl-item:last-child, #r-award .tl-item:last-child, #r-act .tl-item:last-child, #r-etc .tl-item:last-child {padding-bottom: 32px}
     .tl .tl-item:first-child {border-top: 0}  /* 각 섹션의 맨 첫 항목 위 실선 없음 */
@@ -376,7 +376,7 @@
       .hero > .inner > .hero-head {position: static !important}
       /* About 소개 글 아래 선: 전체 폭 선 대신, UX/UI·경험·태도 사이의 선과 같은 모양(본문 폭, 위 72px·아래 40px) */
       #r-jaso {border-top: 0; padding-top: 0}
-      #r-jaso .rs-sec:first-of-type {margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line)}
+      #r-jaso .rs-sec:first-of-type {margin-top: 24px; padding-top: 40px}
     }
     @media (min-width: 1181px) {
       .block > .inner {display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 56px; align-items: start}
@@ -387,7 +387,7 @@
       #r-jaso .sec-head .sec-lead {font-size: 15px}
       #r-jaso > .inner {display: block}
       #r-jaso .rs-sec {display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 56px; align-items: start; margin-top: 0}
-      #r-jaso .rs-sec + .rs-sec {margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line)}
+      #r-jaso .rs-sec + .rs-sec {margin-top: 72px; padding-top: 40px}
       #r-jaso .rs-sec > .rs-k {grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 104px; margin: 0}
       #r-jaso .rs-sec > :not(.rs-k) {grid-column: 2; min-width: 0}
       .hero > .inner {display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 56px; align-items: start}
@@ -417,7 +417,7 @@
     .pj-head {padding: 72px 0 56px}
     .pj-k {font-family: 'Plus Jakarta Sans', var(--latin), sans-serif; font-weight: 600; font-size: 13px; letter-spacing: round(up, .12em, 0.4px); color: var(--point)}
     .pj-head h1 {margin-top: 20px; font-weight: 600; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.25; letter-spacing: round(-0.04em, 0.4px)}
-    .pj-more {padding: 120px 0 140px; border-top: 1px solid var(--line)}
+    .pj-more {padding: 120px 0 140px}
     .pj-body {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; padding: 96px 0 120px; min-height: calc(100vh - 72px - 260px)}
     .pj-list {display: flex; flex-direction: column; gap: 12px}
     .pj-item {display: flex; align-items: center; flex-wrap: nowrap; gap: 8px 20px; text-decoration: none; color: #cfcfcf; transition: color .25s ease}
@@ -487,7 +487,7 @@
     .pj-featwrap {padding: 96px 0 40px}
     .pj-featwrap .pj-feats {margin-top: 0}
     .pj-body {border-top: 1px solid var(--line)}
-    .pj-other {padding: 96px 0 140px; border-top: 1px solid var(--line)}
+    .pj-other {padding: 96px 0 140px}
     .pj-oh {margin-top: 20px; font-weight: 600; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.25; letter-spacing: round(-0.04em, 0.4px)}
     .pj-empty {margin-top: 32px; font-size: 16px; color: var(--meta)}
     .pj-other .pj-grid {margin-top: 40px}
@@ -529,11 +529,10 @@
     @keyframes pj-up {from {opacity: 0; translate: 0 32px; filter: blur(8px)}}
     @keyframes pj-rise {from {opacity: 0; translate: 0 110px; scale: .94; filter: blur(12px)}}
     body main .pj-feat {overflow: hidden}
-    @media (hover: hover) {.pj-go:hover {translate: 0 -2px} .pj-go {transition: translate .2s ease, border-color .2s ease}}
     /* 좌우 등장(PC): 각자 놓인 쪽에서 가운데로 */
     @media (min-width: 901px) {
-      .pj-feat .pj-info > .fx.in {animation-name: pj-r}
-      .pj-feat.rev .pj-info > .fx.in {animation-name: pj-l}
+      .pj-feat .pj-info > .fx.in {animation-name: pj-up}
+      .pj-feat.rev .pj-info > .fx.in {animation-name: pj-up}
       .pj-feat .pj-phone.fx.in {animation-name: pj-l-big}
       .pj-feat.rev .pj-phone.fx.in {animation-name: pj-r-big}
     }
@@ -570,6 +569,49 @@
     body .pdf-dlg form {margin: 0; display: flex; justify-content: flex-end}
     body .pdf-dlg .btn {min-width: 0; min-height: 0; width: auto; padding: 10px 24px; border: 0; border-radius: 30px; background: #31afee; color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -0.4px; cursor: pointer}
     html body dialog#pdfDialog p, html body dialog p {font-size: 16px !important}
+    /* 시안 A: 이미지는 왼쪽, 글은 오른쪽. 선으로 나누고 버튼은 기존 모양 */
+    html body main .pj-featwrap .pj-feats .pj-feat {display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 56px}
+    html body main .pj-featwrap .pj-feats .pj-feat .pj-phone {justify-content: center}
+    html body main .pj-featwrap .pj-feats .pj-feat .pj-info {justify-self: start; text-align: left; max-width: 480px}
+    html body main .pj-feat .pj-fd {margin-top: 20px}
+    html body main .pj-feat .pj-dec {margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--text); word-break: keep-all}
+    html body main .pj-feat .pj-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px}
+    @media (max-width: 900px) {html body main .pj-featwrap .pj-feats .pj-feat {grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 40px}}
+    html body main .inner.pj-body {padding-block: 16px 80px}
+    @media (max-width: 900px) {html body main .inner.pj-body {padding-block: 8px 56px}}
+    /* 제목은 화면에서 숨기고(스크린 리더에는 남김), 구분선은 없앤다 */
+    html body main .pj-head {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; margin: 0}
+    html body main .pj-body, html body main .pj-body .pj-list, html body main .pj-featwrap, html body main .pj-featwrap .inner, html body main .pj-feats, html body main .pj-feats .pj-feat {border: 0}
+    html body main .pj-body::before, html body main .pj-body::after, html body main .pj-featwrap::before, html body main .pj-featwrap .inner::before {display: none}
+    html body main .inner.pj-body {padding-top: 112px}
+    @media (max-width: 900px) {html body main .inner.pj-body {padding-top: 88px}}
+    html body main .pj-item .pj-name .pj-what {display: inline-block; margin-left: 12px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0; line-height: 1.5; color: #fff; background: #111; vertical-align: middle; white-space: nowrap; opacity: .25; transition: opacity .25s}
+    html body main .pj-feat .pj-info .pj-dec {margin-top: 16px; padding: 16px 20px; background: #fff; border-radius: 12px; box-shadow: 0 2px 16px rgba(0, 0, 0, .07)}
+    html[data-theme="dark"] body main .pj-feat .pj-info .pj-dec {background: #1c1c1c; box-shadow: 0 2px 16px rgba(0, 0, 0, .35)}
+    html body main .pj-item.on .pj-name .pj-what {opacity: 1}
+    html[data-theme="dark"] body main .pj-item .pj-name .pj-what {color: #111; background: #fff}
+    @media (max-width: 900px) {html body main .pj-item .pj-name .pj-what {opacity: 1}}
+    :root[data-theme="dark"] .pj-item.on, :root[data-theme="dark"] .pj-item:hover, :root[data-theme="dark"] .pj-item:focus-visible {color: var(--text)}
+    @media (max-width: 900px) {:root[data-theme="dark"] .pj-item {color: var(--text)}}
+    /* 상세 글 위계: 이름 30 > 핵심 16 굵게(카드) > 설명 16. 간격 16 / 16 / 24. type.css 의 !important 를 이 구역에서만 덮는다 */
+    html body main .pj-featwrap .pj-feats .pj-feat .pj-info {gap: 0; row-gap: 0}
+    html body main .pj-featwrap .pj-feats .pj-feat .pj-info > .pj-ft {margin: 0}
+    html body main .pj-featwrap .pj-feats .pj-feat .pj-info > p.pj-fd {margin: 16px 0 0; line-height: 1.6}
+    html body main .pj-featwrap .pj-feats .pj-feat .pj-info > p.pj-dec {margin: 16px 0 0; padding: 14px 18px; font-weight: 600 !important; line-height: 1.6}
+    html body main .pj-featwrap .pj-feats .pj-feat .pj-info > .pj-actions {margin: 24px 0 0}
+    /* 버튼 호버: index 와 같이 테두리를 따라 빛이 한 바퀴씩 돈다 */
+    @property --ba {syntax: '<angle>'; inherits: false; initial-value: 0deg}
+    html body main .pj-feat .pj-go {position: relative}
+    html body main .pj-feat .pj-go::before {content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .25s ease; background: conic-gradient(from var(--ba), transparent 0deg, transparent 200deg, #31afee 290deg, #31afee 340deg, transparent 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude}
+    html body main .pj-feat .pj-go:hover::before, html body main .pj-feat .pj-go:focus-visible::before {opacity: 1; animation: btn-orbit 2s linear infinite}
+    @keyframes btn-orbit {to {--ba: 360deg}}
+    @media (prefers-reduced-motion: reduce) {html body main .pj-feat .pj-go:hover::before, html body main .pj-feat .pj-go:focus-visible::before {animation: none}}
+    /* 좁은 화면: 맨 위 목록은 썸네일 없이 이름과 라벨만 */
+    @media (max-width: 900px) {html body main .pj-body .pj-item img.pj-m {display: none} html body main .pj-body .pj-list {gap: 4px; row-gap: 4px} html body main .pj-body .pj-list .pj-item {margin: 0; padding: 8px 0; min-height: 0; row-gap: 0} html body main .inner.pj-body {padding-bottom: 72px}}
+    /* 좁은 화면: 두 버튼을 한 줄에 나란히 */
+    @media (max-width: 900px) {html body main .pj-featwrap .pj-feats .pj-feat .pj-info > .pj-actions {display: flex; flex-wrap: nowrap; gap: 8px; width: 100%} html body main .pj-featwrap .pj-feats .pj-feat .pj-info > .pj-actions .pj-go {flex: 1 1 0; min-width: 0; margin: 0; padding: 12px 8px; font-size: 14px !important; line-height: 1.4; text-align: center; white-space: nowrap}}
+    @media (max-width: 360px) {html body main .pj-featwrap .pj-feats .pj-feat .pj-info > .pj-actions .pj-go {padding: 10px 4px; font-size: 13px !important}}
+    @media (max-width: 360px) {html body main .pj-item .pj-name {white-space: normal; min-width: 0} html body main .pj-item .pj-name .pj-what {margin-left: 8px; padding: 2px 8px; font-size: 12px}}
   </style>
   <link rel="stylesheet" href="assets/css/lnb-sub.css">
   <link rel="stylesheet" href="assets/css/type.css">
@@ -598,24 +640,32 @@
 
   <main class="pj">
     <section class="pj-head"><div class="inner">
-      <p class="pj-k">UX/UI PROJECTS</p>
-      <h1>경험을 설계한<br>다섯 가지 프로젝트</h1>
+      <h1>프로젝트</h1>
     </div></section>
+    <div class="inner pj-body">
+      <nav class="pj-list" aria-label="프로젝트 목록" id="pjList">
+        <a class="pj-item" href="spacelog.html" data-i="0"><span class="pj-name">Spacelog<small class="pj-what">기록 저장·관리 서비스</small></span><img class="pj-m" src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" loading="lazy"></a>
+        <a class="pj-item" href="betterfit.html" data-i="1"><span class="pj-name">BetterFit<small class="pj-what">운동 기록·비교 웹앱</small></span><img class="pj-m" src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면" loading="lazy"></a>
+        <a class="pj-item" href="career-route.html" data-i="2"><span class="pj-name">Career Route<small class="pj-what">커리어 기록·코칭 서비스</small></span><img class="pj-m" src="images/career-route/career-route.webp" alt="Career Route 홈 화면 시안" loading="lazy"></a>
+        <a class="pj-item" href="#" data-soon="1" data-i="3"><span class="pj-name">CareLink<small class="pj-what">외국인 의료 번역 서비스</small></span><img class="pj-m" src="images/carelink/carelink.webp" alt="CareLink 앱 화면: 언어 선택과 홈" loading="lazy"></a>
+        <a class="pj-item" href="#" data-soon="1" data-i="4"><span class="pj-name">동행<small class="pj-what">사후 행정 안내 서비스</small></span><img class="pj-m" src="images/donghaeng/donghaeng.webp" alt="동행 앱 화면: 시작 화면과 체크리스트" loading="lazy"></a>
+      </nav>
+      <div class="pj-thumbs" id="pjThumbs" aria-hidden="true"><img src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" class="on"><img src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면"><img src="images/career-route/career-route.webp" alt="Career Route 홈 화면 시안"><img src="images/carelink/carelink.webp" alt="CareLink 앱 화면"><img src="images/donghaeng/donghaeng.webp" alt="동행 앱 화면: 시작 화면과 체크리스트"></div>
+    </div>
     <section class="pj-featwrap" aria-label="UX/UI 프로젝트"><div class="inner">
         <div class="pj-feats">
           <article class="pj-feat">
             <div class="pj-phone pair"><img src="images/spacelog/ds-space.webp" alt="Spacelog 우주 화면" width="1440" height="810" loading="lazy" decoding="async"><img src="images/spacelog/ds-list.webp" alt="Spacelog 리스트 보기 화면" width="1440" height="810" loading="lazy" decoding="async"></div>
             <div class="pj-info">
-              <p class="pj-tagline">TEAM · UX/UI</p>
               <h3 class="pj-ft">Spacelog</h3>
               <p class="pj-fd">흩어진 기록을 한곳에 모으고 쉽게 찾게 해 주는 기록 수집 관리 서비스</p>
+              <p class="pj-dec">A/B 테스트에서 39명 중 22명이 고른 시안을 발전시켰습니다.</p>
               <div class="pj-actions"><a class="pj-go" href="spacelog.html">프로젝트 설명보기</a><a class="pj-go" href="https://web-ten-delta-98.vercel.app" target="_blank" rel="noopener">서비스 확인하기</a></div>
             </div>
           </article>
-          <article class="pj-feat rev">
+          <article class="pj-feat">
             <div class="pj-phone duo"><img src="images/betterfit/mock-bf-home.webp" alt="BetterFit 홈 화면" width="590" height="1209" loading="lazy" decoding="async"><img src="images/betterfit/mock-bf-rhythm.webp" alt="BetterFit 운동 리듬 화면" width="590" height="1209" loading="lazy" decoding="async"></div>
             <div class="pj-info">
-              <p class="pj-tagline">FINAL · MOBILE</p>
               <h3 class="pj-ft">BetterFit</h3>
               <p class="pj-fd">운동 기록으로 지난주와 이번 주를 비교하는 모바일 웹앱</p>
               <div class="pj-actions"><a class="pj-go" href="betterfit.html">프로젝트 설명보기</a><a class="pj-go" href="prototype/betterfit/index.html" target="_blank" rel="noopener">서비스 확인하기</a></div>
@@ -624,42 +674,32 @@
           <article class="pj-feat">
             <div class="pj-phone combo"><img class="pj-web" src="images/career-route/career-route-web.webp" alt="Career Route 웹 홈 화면 시안" width="1200" height="761" loading="lazy" decoding="async"><img src="images/career-route/mock-cr-home.webp" alt="Career Route 모바일 홈 화면 시안" width="590" height="1209" loading="lazy" decoding="async"></div>
             <div class="pj-info">
-              <p class="pj-tagline">WEB · MOBILE</p>
               <h3 class="pj-ft">Career Route</h3>
               <p class="pj-fd">경험을 기록하고 목표를 관리하는 커리어 서비스<br>면접으로 경험을 발견하는 코칭 기능도 있습니다.</p>
+              <p class="pj-dec">평가보다 발견을 먼저 두는 면접 방식으로 경험을 끌어냅니다.</p>
               <div class="pj-actions"><a class="pj-go" href="career-route.html">프로젝트 설명보기</a><button class="pj-go" type="button" data-soon="서비스">서비스 확인하기</button></div>
             </div>
           </article>
-          <article class="pj-feat rev">
+          <article class="pj-feat">
             <div class="pj-phone duo"><img src="images/carelink/mock-cl-lang.webp" alt="CareLink 언어 선택 화면" width="590" height="1209" loading="lazy" decoding="async"><img src="images/carelink/mock-cl-home.webp" alt="CareLink 홈 화면" width="590" height="1209" loading="lazy" decoding="async"></div>
             <div class="pj-info">
-              <p class="pj-tagline">HACKATHON · MOBILE</p>
               <h3 class="pj-ft">CareLink</h3>
               <p class="pj-fd">국내 거주 외국인을 위한 의료 맥락 번역 서비스</p>
+              <p class="pj-dec">진료 전·중·후로 나눠 끊긴 지점을 찾았고, 최우수상을 받았습니다.</p>
               <div class="pj-actions"><button class="pj-go" type="button" data-soon="설명">프로젝트 설명보기</button><button class="pj-go" type="button" data-soon="서비스">서비스 확인하기</button></div>
             </div>
           </article>
           <article class="pj-feat">
             <div class="pj-phone duo"><img src="images/donghaeng/phone-splash.webp" alt="동행 시작 화면" width="294" height="601" loading="lazy" decoding="async"><img src="images/donghaeng/phone-checklist.webp" alt="동행 체크리스트 화면" width="294" height="601" loading="lazy" decoding="async"></div>
             <div class="pj-info">
-              <p class="pj-tagline">TEAM · MOBILE</p>
               <h3 class="pj-ft">동행</h3>
               <p class="pj-fd">유족 행정 책임자를 위한 사후 행정 안내 서비스</p>
+              <p class="pj-dec">와이어프레임으로 팀 의견을 조율했고, 합반 프로젝트 대상을 받았습니다.</p>
               <div class="pj-actions"><button class="pj-go" type="button" data-soon="설명">프로젝트 설명보기</button><button class="pj-go" type="button" data-soon="서비스">서비스 확인하기</button></div>
             </div>
           </article>
         </div>
       </div></section>
-    <div class="inner pj-body">
-      <nav class="pj-list" aria-label="프로젝트 목록" id="pjList">
-        <a class="pj-item" href="spacelog.html" data-i="0"><span class="pj-name">Spacelog</span><span class="pj-tag"><span>TEAM · UX/UI</span></span><img class="pj-m" src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" loading="lazy"></a>
-        <a class="pj-item" href="betterfit.html" data-i="1"><span class="pj-name">BetterFit</span><span class="pj-tag"><span>FINAL · MOBILE</span></span><img class="pj-m" src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면" loading="lazy"></a>
-        <a class="pj-item" href="career-route.html" data-i="2"><span class="pj-name">Career Route</span><span class="pj-tag"><span>WEB · MOBILE</span></span><img class="pj-m" src="images/career-route/career-route.webp" alt="Career Route 홈 화면 시안" loading="lazy"></a>
-        <a class="pj-item" href="#" data-soon="1" data-i="3"><span class="pj-name">CareLink</span><span class="pj-tag"><span>HACKATHON · MOBILE</span></span><img class="pj-m" src="images/carelink/carelink.webp" alt="CareLink 앱 화면: 언어 선택과 홈" loading="lazy"></a>
-        <a class="pj-item" href="#" data-soon="1" data-i="4"><span class="pj-name">동행</span><span class="pj-tag"><span>TEAM · MOBILE</span></span><img class="pj-m" src="images/donghaeng/donghaeng.webp" alt="동행 앱 화면: 시작 화면과 체크리스트" loading="lazy"></a>
-      </nav>
-      <div class="pj-thumbs" id="pjThumbs" aria-hidden="true"><img src="images/spacelog/spacelog.webp" alt="Spacelog 소개 영상의 마지막 장면" class="on"><img src="images/betterfit/betterfit.webp" alt="BetterFit 모바일 화면"><img src="images/career-route/career-route.webp" alt="Career Route 홈 화면 시안"><img src="images/carelink/carelink.webp" alt="CareLink 앱 화면"><img src="images/donghaeng/donghaeng.webp" alt="동행 앱 화면: 시작 화면과 체크리스트"></div>
-    </div>
     <section class="pj-other" aria-label="그래픽 및 브랜딩 프로젝트" hidden>
       <div class="inner">
         <p class="pj-k">OTHER PROJECTS</p>
@@ -688,7 +728,7 @@
       items.forEach(function (a, i) {a.addEventListener('mouseenter', function () {show(i);}); a.addEventListener('focus', function () {show(i);});});
       show(0);
       var d = document.getElementById('pdfDialog');
-      items.forEach(function (a) {if (a.dataset.soon) a.addEventListener('click', function (e) {e.preventDefault(); d.querySelector('.pdf-label').textContent = a.querySelector('.pj-name').textContent; if (d.showModal) d.showModal();});});
+      items.forEach(function (a) {if (a.dataset.soon) a.addEventListener('click', function (e) {e.preventDefault(); d.querySelector('.pdf-label').textContent = a.querySelector('.pj-name').firstChild.textContent; if (d.showModal) d.showModal();});});
       d.addEventListener('click', function (e) {if (e.target === d) d.close();});
       [].forEach.call(document.querySelectorAll('button.pj-go[data-soon]'), function (b) {b.addEventListener('click', function () {var l = d.querySelector('.pdf-label'); l.textContent = b.closest('.pj-info').querySelector('.pj-ft').textContent; if (d.showModal) d.showModal();});});
       var bar = document.getElementById('lnb'); var last = 0; function b() {var y = window.scrollY; bar.classList.toggle('stuck', y > 8); if (y > last + 4 && y > 40) bar.classList.add('hide'); else if (y < last - 4 || y <= 8) bar.classList.remove('hide'); last = y;} bar.addEventListener('focusin', function () {bar.classList.remove('hide');}); window.addEventListener('scroll', b, {passive: true}); b();
@@ -705,6 +745,24 @@
         [].forEach.call(f.querySelectorAll('.pj-info > *'), function (el, i) {add(el, .15 + i * .1);});
       });
       [].forEach.call(document.querySelectorAll('.pj-item, .pj-other .inner > *'), function (el, i) {add(el, (i % 5) * .08);});
+    })();
+  </script>
+  <div class="fab">
+    <button class="to-top" id="toTop" type="button" aria-label="맨 위로">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 10l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <button class="to-top" id="toBottom" type="button" aria-label="맨 아래로">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var up = document.getElementById('toTop'), down = document.getElementById('toBottom');
+      function upd() {var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight; up.classList.toggle('show', y > 600); down.classList.toggle('show', h > 800 && y < h - 300);}
+      window.addEventListener('scroll', upd, {passive: true}); window.addEventListener('resize', upd); upd();
+      up.addEventListener('click', function () {window.scrollTo({top: 0, behavior: 'smooth'});});
+      down.addEventListener('click', function () {window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'smooth'});});
     })();
   </script>
   <script src="assets/js/cursor-dot.js" defer></script>
